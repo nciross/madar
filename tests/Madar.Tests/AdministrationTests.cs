@@ -1,0 +1,79 @@
+using System.Net;
+using System.Net.Http.Json;
+using Madar.Application.Administration;
+using Xunit;
+
+namespace Madar.Tests;
+
+public sealed class AdministrationTests : IDisposable
+{
+    private const string Url = "/api/admin/settings";
+    private const string Subscription = "11111111-1111-1111-1111-111111111111";
+
+    private readonly TestApp _app = new();
+
+    private static CancellationToken Cancellation => TestContext.Current.CancellationToken;
+
+    private HttpClient Admin => _app.ClientFor("admin", "Madar.Admin");
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("Madar.Reader")]
+    public async Task Only_admins_can_read_or_change_settings(string? role)
+    {
+        var employee = _app.ClientFor("employee", role is null ? [] : [role]);
+
+        using var read = await employee.GetAsync(Url, Cancellation);
+        using var write = await employee.PutAsJsonAsync(Url, Settings("contoso"), Cancellation);
+
+        Assert.Equal(HttpStatusCode.Forbidden, read.StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden, write.StatusCode);
+        Assert.Empty(await Saved());
+    }
+
+    [Fact]
+    public async Task Every_change_is_kept_with_its_author_newest_first()
+    {
+        using var first = await Admin.PutAsJsonAsync(Url, Settings("contoso"), Cancellation);
+        using var second = await _app.ClientFor("other-admin", "Madar.Admin")
+            .PutAsJsonAsync(Url, Settings("fabrikam"), Cancellation);
+
+        var saved = await Saved();
+
+        Assert.Equal(HttpStatusCode.OK, first.StatusCode);
+        Assert.Equal(HttpStatusCode.OK, second.StatusCode);
+        Assert.Equal(["fabrikam", "contoso"], saved.Select(settings => settings.DevOpsOrganization));
+        Assert.Equal(["other-admin", "admin"], saved.Select(settings => settings.ChangedBy));
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("-contoso")]
+    [InlineData("contoso/../evil")]
+    [InlineData("https://dev.azure.com/contoso")]
+    [InlineData("contoso\n")]
+    public async Task Unsafe_organization_names_are_rejected(string organization)
+    {
+        using var response = await Admin.PutAsJsonAsync(Url, Settings(organization), Cancellation);
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        Assert.Empty(await Saved());
+    }
+
+    [Fact]
+    public async Task An_empty_subscription_is_rejected()
+    {
+        using var response = await Admin.PutAsJsonAsync(
+            Url, new { azureSubscriptionId = Guid.Empty, devOpsOrganization = "contoso" }, Cancellation);
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+    }
+
+    public void Dispose() => _app.Dispose();
+
+    private static object Settings(string organization) =>
+        new { azureSubscriptionId = Subscription, devOpsOrganization = organization };
+
+    private async Task<List<PlatformSettingsDto>> Saved() =>
+        (await Admin.GetFromJsonAsync<List<PlatformSettingsDto>>(Url, Cancellation))!;
+}

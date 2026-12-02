@@ -1,0 +1,148 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font: 400 1rem / 1.5 var(--font-body);
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+p {
+  margin: 0;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-surface);
+}
+
+.page {
+  display: grid;
+  gap: var(--space-lg);
+  justify-items: start;
+  max-width: 40rem;
+  margin-inline: auto;
+  padding: var(--space-lg) var(--space-md);
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.25;
+}
+
+a {
+  color: var(--color-primary);
+}
+
+.brand {
+  color: var(--color-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.brand,
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+}
+
+.muted {
+  color: var(--color-text-muted);
+}
+
+.form-stack {
+  display: grid;
+  gap: var(--space-sm);
+  width: 100%;
+}
+
+.history {
+  width: 100%;
+}
+
+input {
+  min-height: var(--target);
+  padding: 0 var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font: inherit;
+}
+
+.button,
+.button-quiet {
+  min-height: var(--target);
+  padding: 0 var(--space-lg);
+  border: 0;
+  border-radius: var(--radius);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.button:hover {
+  background: var(--color-primary-strong);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.button-quiet {
+  background: transparent;
+  color: var(--color-primary);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.error {
+  color: var(--color-danger);
+}
+
+.list {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list li {
+  padding: var(--space-md) 0;
+  border-bottom: 1px solid var(--color-surface);
+  overflow-wrap: anywhere;
+}
+
+.form-stack .button {
+  justify-self: start;
+  margin-top: var(--space-sm);
+}

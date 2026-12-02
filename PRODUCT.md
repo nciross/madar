@@ -1,0 +1,60 @@
+# Product
+
+<!-- impeccable:product-schema 1 -->
+
+## Platform
+
+web
+
+## Stack
+
+.NET, React with TypeScript, Bun, EF Core, PostgreSQL and Aspire, on Azure. Decided by the owner.
+
+## Users
+
+Employees of the enterprise who have an idea for an app. They may have no development background (inferred from "every employee"). Colleagues take part by voting on ideas.
+
+## Product Purpose
+
+Be the enterprise's application factory: the single point where employees use AI to build apps and agents, with every step traced. Success is an app or agent deployed to test that was built, secured and tracked the same way as every other one.
+
+## Positioning
+
+A software factory that looks like a chat-and-preview builder but gives every app the enterprise's one stack and one process: its own Azure DevOps repository, board and pipeline, and security by design.
+
+## Operating Context
+
+- Employees sign in with SSO.
+- Azure DevOps is the system of record for repositories, tickets and pipelines. People can work from Madar or from Azure DevOps.
+- AI agents run on Azure AI Foundry.
+
+## Capabilities and Constraints
+
+- Create an app or an agent with a name and description. Agents are configured as a visual workflow, as in n8n.
+- Pitch an idea with text, animation and photo templates, and request votes. Both are optional and never block building.
+- Build by chatting with an agent beside a live preview.
+- Administrators configure the Azure subscription and the Azure DevOps organization in an administration panel. Every change is kept with its author.
+- See the repository, board and pipeline.
+- Apps deploy to test when their owner decides. Madar itself is delivered to production on every merge.
+- From idea to pull request: a spec, then one Azure Boards ticket per task, implemented one by one, each with a pull request that closes its ticket.
+- Each project has two repositories, code and GitOps, generated from one versioned template. Madar itself follows the same structure. Secrets are kept only in Azure Key Vault.
+- Undecided: production approval, how agents run, who can vote, Azure DevOps project layout, models and budget. See [docs/product-brief.md](docs/product-brief.md).
+
+## Brand Commitments
+
+The name is Madar. No logo, voice or palette has been chosen.
+
+## Evidence on Hand
+
+None yet. Do not invent customers, figures or testimonials.
+
+## Product Principles
+
+1. The idea is the employee's; the stack and process are the platform's.
+2. Optional steps stay optional.
+3. The owner decides when to deploy.
+4. Security is built in, not added by the employee.
+
+## Accessibility & Inclusion
+
+Mobile first. No accessibility standard has been chosen yet.
