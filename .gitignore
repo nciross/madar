@@ -15,3 +15,5 @@ TestResults/
 **/.impeccable/*.png
 **/.impeccable/review/
 **/.impeccable/live/cache/
+**/.impeccable/mocks/
+**/.impeccable/decision/

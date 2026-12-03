@@ -190,7 +190,6 @@ h3 > .lucide {
   display: inline-flex;
   align-items: center;
   gap: var(--space-sm);
-  margin-inline-start: auto;
 }
 
 .avatar {
@@ -222,7 +221,72 @@ h3 > .lucide {
 }
 
 .bar-button:hover {
-  background: var(--color-primary-strong);
+  background: var(--color-rail-active);
+}
+
+/* Light, dark or the device's choice. */
+.theme-switch {
+  display: inline-flex;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+}
+
+.bar .theme-switch {
+  margin-inline-start: auto;
+  border-color: color-mix(in srgb, var(--color-on-header) 25%, transparent);
+}
+
+.theme-switch button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 38px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.bar .theme-switch button {
+  color: var(--color-on-header-muted);
+}
+
+.theme-switch button[aria-pressed="true"] {
+  background: var(--color-selected);
+  color: var(--color-primary-strong);
+  font-weight: 600;
+}
+
+.bar .theme-switch button[aria-pressed="true"] {
+  background: var(--color-rail-active);
+  color: var(--color-on-header);
+}
+
+.theme-switch .lucide {
+  width: 16px;
+  height: 16px;
+}
+
+/* On a phone the icons carry it; the names stay for screen readers. */
+@media (max-width: 47.99rem) {
+  .theme-switch span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .theme-switch button {
+    padding: 0 8px;
+  }
 }
 
 /* Controls */
@@ -308,13 +372,14 @@ textarea {
   translate: 3px 0;
 }
 
+/* Golden actions. Gold is for actions and the star, nothing else. */
 .button {
-  background: var(--color-primary);
-  color: var(--color-on-primary);
+  background: var(--color-action);
+  color: var(--color-on-action);
 }
 
 .button:hover {
-  background: var(--color-primary-strong);
+  background: var(--color-action-strong);
 }
 
 .button-quiet {
@@ -393,8 +458,8 @@ textarea {
   display: flex;
   view-transition-name: side-nav;
   overflow-x: auto;
-  border-bottom: 1px solid var(--color-line);
-  background: var(--color-surface);
+  background: var(--color-header);
+  color: var(--color-on-header-muted);
 }
 
 .side-nav a {
@@ -406,12 +471,12 @@ textarea {
   gap: var(--space-sm);
   min-height: 48px;
   padding: 0 var(--space-md);
-  color: var(--color-text);
+  color: inherit;
   text-decoration: none;
 }
 
 .side-nav a:hover {
-  background: var(--color-background);
+  color: var(--color-on-header);
 }
 
 .side-marker {
@@ -419,13 +484,22 @@ textarea {
   z-index: -1;
   inset: 4px;
   border-radius: var(--radius);
-  background: var(--color-selected);
+  background: var(--color-rail-active);
   view-transition-name: side-marker;
 }
 
 .side-nav a[aria-current="page"] {
-  color: var(--color-primary-strong);
+  color: var(--color-on-header);
   font-weight: 600;
+}
+
+.side-nav :focus-visible {
+  outline-color: var(--color-on-header);
+}
+
+.side-nav .count {
+  background: color-mix(in srgb, var(--color-on-header) 12%, transparent);
+  color: inherit;
 }
 
 .side-nav :focus-visible {
@@ -630,7 +704,7 @@ textarea {
 
 .welcome {
   display: grid;
-  grid-template-rows: 1fr auto;
+  grid-template-rows: minmax(14rem, 40dvh) auto;
   min-height: 100dvh;
 }
 
@@ -657,17 +731,15 @@ textarea {
   font-size: 2.5rem;
 }
 
-.welcome-text p {
-  max-width: 24rem;
-  text-wrap: balance;
-}
-
 .welcome-text {
   display: grid;
-  gap: var(--space-md);
+  gap: var(--space-lg);
   align-content: center;
   justify-items: start;
-  padding: var(--space-xl) var(--space-md);
+  justify-self: center;
+  width: 100%;
+  max-width: 34rem;
+  padding: var(--space-md) var(--space-md) var(--space-xl);
 }
 
 /* Builder */
@@ -1263,14 +1335,12 @@ a.button {
 }
 
 /* Continue building: the owner's apps in progress, one click from the builder. */
+/* Ruled rows, not a box: the hairline system lists more without cards. */
 .continue {
   display: grid;
   margin: 0;
   padding: 0;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius);
-  background: var(--color-surface);
-  box-shadow: var(--shadow);
+  border-block: 1px solid var(--color-line);
   list-style: none;
 }
 
@@ -1386,6 +1456,197 @@ a.button {
   outline-offset: 1px;
 }
 
+/* The khatam star: an app's stage, one point at a time. */
+.stage-star {
+  flex: none;
+  overflow: visible;
+}
+
+.stage-point {
+  fill: transparent;
+  stroke: var(--color-action);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  transition: fill 320ms var(--ease);
+}
+
+.stage-point-on {
+  fill: var(--color-action);
+}
+
+.stage-core {
+  fill: var(--color-header);
+}
+
+.stage-production .stage-core {
+  fill: var(--color-terra);
+}
+
+/* Home: the idea first. */
+/* Centred, like a builder's first question should be. */
+.home {
+  display: grid;
+  gap: var(--space-lg);
+  justify-self: center;
+  width: 100%;
+  max-width: 56rem;
+  padding-top: var(--space-md);
+}
+
+.home h1 {
+  text-align: center;
+  font-size: clamp(1.75rem, 2.4vw + 1rem, 2.375rem);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  color: var(--color-primary-strong);
+}
+
+.idea-box {
+  display: grid;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow);
+  transition: border-color 150ms;
+}
+
+.idea-box:focus-within {
+  border-color: var(--color-action);
+}
+
+.idea-box textarea {
+  min-height: 5.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 1.125rem;
+  resize: none;
+}
+
+.idea-box textarea:focus-visible {
+  outline: none;
+}
+
+.idea-box-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm) var(--space-md);
+}
+
+.idea-box-hint {
+  flex: 1 1 14rem;
+  font-size: 0.875rem;
+}
+
+.idea-box-start .lucide {
+  transition: translate 200ms var(--ease);
+}
+
+.idea-box-start:hover:not(:disabled) .lucide {
+  translate: 3px 0;
+}
+
+/* A tinted well, not a box inside the idea box. */
+.segmented {
+  display: inline-flex;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--color-raised);
+}
+
+.segmented button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 40px;
+  padding: 0 var(--space-md);
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.segmented button[aria-pressed="true"] {
+  background: var(--color-selected);
+  color: var(--color-primary-strong);
+}
+
+/* The five stages, the same scale on every page. */
+.stages {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 0;
+  padding: var(--space-sm) 0;
+  border-block: 1px solid var(--color-line);
+  list-style: none;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.stages li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+@media (max-width: 37.49rem) {
+  .stages {
+    grid-template-columns: repeat(5, auto);
+    justify-content: space-between;
+  }
+
+  .stages li {
+    flex-direction: column;
+    gap: var(--space-sm);
+    font-size: 0.75rem;
+  }
+}
+
+.welcome-side {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  background: var(--color-background);
+}
+
+.welcome-side > .theme-switch {
+  justify-self: end;
+  margin: var(--space-md);
+}
+
+.welcome-steps {
+  display: grid;
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.welcome-steps li {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: var(--space-md);
+  align-items: center;
+}
+
+.welcome-action {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-sm);
+}
+
+.welcome-action p {
+  font-size: 0.875rem;
+}
+
 /* Phone first: one pane at a time. */
 .builder-body[data-pane="chat"] .builder-view,
 .builder-body[data-pane="view"] .chat {
@@ -1475,7 +1736,6 @@ a.button {
   border-spacing: 0;
   border-radius: var(--radius);
   background: var(--color-surface);
-  box-shadow: var(--shadow);
 }
 
 .table thead {

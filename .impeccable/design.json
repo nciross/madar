@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T16:30:00Z",
+  "title": "Design System: Madar",
+  "extensions": {
+    "colorMeta": {
+      "gold": { "role": "primary", "displayName": "Saffron Gold", "canonical": "light-dark(#c8952a, #e8c46c)" },
+      "indigo-rail": { "role": "primary", "displayName": "Zellige Indigo", "canonical": "light-dark(#1c2a52, #0a1020)" },
+      "cobalt": { "role": "secondary", "displayName": "Cobalt Glaze", "canonical": "light-dark(#2f4a8a, #a9bff2)" },
+      "terracotta": { "role": "tertiary", "displayName": "Terracotta", "canonical": "light-dark(#b4533a, #e88d72)" },
+      "lime-wash": { "role": "neutral", "displayName": "Lime Wash", "canonical": "light-dark(#eef1f5, #0e1424)" },
+      "tile-white": { "role": "neutral", "displayName": "Tile White", "canonical": "light-dark(#ffffff, #161e36)" },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "light-dark(#1b1f2e, #ece6d8)" },
+      "hairline": { "role": "neutral", "displayName": "Hairline", "canonical": "light-dark(#d8dde7, #28325a)" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The home question only." },
+      "wordmark": { "displayName": "Wordmark", "purpose": "The Madar wordmark only." }
+    },
+    "shadows": [
+      { "name": "surface-light", "value": "0 1px 2px rgb(28 42 82 / 6%), 0 10px 28px rgb(28 42 82 / 8%)", "purpose": "The idea box and panels in the light theme." },
+      { "name": "surface-dark", "value": "0 1px 0 rgb(0 0 0 / 40%)", "purpose": "The same surfaces in the dark theme, where colour carries depth." }
+    ],
+    "motion": [
+      { "name": "ease", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Every state transition, 120 to 320ms." },
+      { "name": "star-fill", "value": "fill 320ms, 40ms stagger per point", "purpose": "A stage star filling as an app moves on." },
+      { "name": "galaxy", "value": "1.6s formation, 240s turn", "purpose": "The sign-in galaxy, the one authored moment." }
+    ],
+    "breakpoints": [
+      { "name": "phone", "value": "30rem" },
+      { "name": "tablet", "value": "48rem" },
+      { "name": "builder-split", "value": "60rem" },
+      { "name": "panel-beside", "value": "80rem" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Every primary action: gold, near-black text.",
+      "html": "<button class=\"ds-btn-primary\">Start</button>",
+      "css": ".ds-btn-primary { background: var(--color-action, #c8952a); color: var(--color-on-action, #221804); min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; font: 600 1rem system-ui, sans-serif; cursor: pointer; transition: background 150ms; } .ds-btn-primary:hover { background: var(--color-action-strong, #b07f1a); } .ds-btn-primary:focus-visible { outline: 3px solid var(--color-primary, #2f4a8a); outline-offset: 2px; }"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Secondary actions such as Continue and Cancel.",
+      "html": "<button class=\"ds-btn-quiet\">Continue</button>",
+      "css": ".ds-btn-quiet { background: none; color: var(--color-primary, #2f4a8a); min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; font: 600 1rem system-ui, sans-serif; cursor: pointer; } .ds-btn-quiet:hover { background: var(--color-selected, #e2e8f4); } .ds-btn-quiet:focus-visible { outline: 3px solid var(--color-primary, #2f4a8a); outline-offset: 2px; }"
+    },
+    {
+      "name": "Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Text fields.",
+      "html": "<input class=\"ds-input\" placeholder=\"name@company.com\">",
+      "css": ".ds-input { min-height: 44px; padding: 0 16px; border: 1px solid var(--color-border, #7d8597); border-radius: 10px; background: var(--color-surface, #fff); color: var(--color-text, #1b1f2e); font: 1rem system-ui, sans-serif; } .ds-input:hover { border-color: var(--color-primary, #2f4a8a); } .ds-input:focus-visible { outline: 3px solid var(--color-primary, #2f4a8a); outline-offset: 2px; }"
+    },
+    {
+      "name": "Stage Star",
+      "kind": "custom",
+      "description": "An app's stage: the khatam star filled point by point (here: build, four of eight).",
+      "html": "<svg class=\"ds-star\" viewBox=\"0 0 48 48\" width=\"40\" height=\"40\" role=\"img\" aria-label=\"Stage: Build\"><g><path class=\"on\" d=\"M24 3l5.2 10.4H18.8z\"/><path class=\"on\" d=\"M38.8 9.2l-3.7 11-7.4-7.4z\"/><path class=\"on\" d=\"M45 24l-10.4 5.2V18.8z\"/><path class=\"on\" d=\"M38.8 38.8l-11-3.7 7.4-7.4z\"/><path d=\"M24 45l-5.2-10.4h10.4z\"/><path d=\"M9.2 38.8l3.7-11 7.4 7.4z\"/><path d=\"M3 24l10.4-5.2v10.4z\"/><path d=\"M9.2 9.2l11 3.7-7.4 7.4z\"/></g><circle cx=\"24\" cy=\"24\" r=\"8.5\"/></svg>",
+      "css": ".ds-star path { fill: transparent; stroke: var(--color-action, #c8952a); stroke-width: 1.4; stroke-linejoin: round; transition: fill 320ms; } .ds-star path.on { fill: var(--color-action, #c8952a); } .ds-star circle { fill: var(--color-header, #1c2a52); }"
+    },
+    {
+      "name": "Theme Switch",
+      "kind": "nav",
+      "description": "Light, Dark or System, chosen per person.",
+      "html": "<div class=\"ds-theme\"><button aria-pressed=\"false\">Light</button><button aria-pressed=\"true\">Dark</button><button aria-pressed=\"false\">System</button></div>",
+      "css": ".ds-theme { display: inline-flex; border: 1px solid var(--color-line, #d8dde7); border-radius: 10px; } .ds-theme button { min-height: 38px; padding: 0 12px; border: 0; border-radius: 8px; background: none; color: var(--color-text-muted, #535a6c); font: 0.875rem system-ui, sans-serif; cursor: pointer; } .ds-theme button[aria-pressed=\"true\"] { background: var(--color-selected, #e2e8f4); color: var(--color-primary-strong, #1c2a52); font-weight: 600; } .ds-theme button:focus-visible { outline: 3px solid var(--color-primary, #2f4a8a); outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Zellige and gold",
+    "overview": "Every app is one tile of the same pattern: its own colours, one shared geometry. Madar is where employees turn an idea into an app, and every app is built the same way. The interface says so with one motif, the eight-pointed khatam star of the logo, which fills point by point as an app moves through its five stages: idea, questions, build, test, production. It is a working tool first; the world enters through four things only: the indigo shell, golden actions, hairline-ruled lists, and the star. The galaxy that forms on the sign-in page is the one authored moment.",
+    "keyCharacteristics": [
+      "An indigo shell, the same in both themes: the top bar and the workspace rail.",
+      "Gold for actions and for the star, nothing else.",
+      "Lists as hairline-ruled rows, not stacks of cards.",
+      "The khatam star as the only motif."
+    ],
+    "rules": [
+      { "name": "The Gold Is Earned Rule", "body": "Gold marks what the person does next and how far an app has come: action buttons and the star. Never text, never decoration, never a background region.", "section": "colors" },
+      { "name": "The Same Shell Rule", "body": "The indigo top bar and rail do not change with the theme; only the work area does.", "section": "colors" },
+      { "name": "The Flat Lists Rule", "body": "Rows are separated by hairlines, never lifted.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do use gold (gold, night-gold) only for primary actions and the star.",
+      "Do pair the star with words: a stage is never shown by the star alone.",
+      "Do define every new colour once with `light-dark()`, and check it at 4.5:1 for text and 3:1 for control edges in both themes.",
+      "Do keep the galaxy on the sign-in page, and in the optional galaxy view, with its golden core."
+    ],
+    "donts": [
+      "Don't use mauve, purple gradients or gradient text.",
+      "Don't spread the zellige pattern beyond the star and the sign-in galaxy.",
+      "Don't fake material: no bevels, embossing or glazed edges in CSS.",
+      "Don't box each list item in its own card.",
+      "Don't make anything reachable only through the galaxy."
+    ]
+  }
+}

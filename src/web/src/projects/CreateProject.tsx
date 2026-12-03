@@ -6,12 +6,15 @@ import { getAccessToken } from "../app/auth";
 import { Switch } from "../ui/Switch";
 import type { Project } from "./types";
 
-type Props = { onCreated: (project: Project) => void; onCancel: () => void };
+/** An idea typed on the home page arrives here with its kind; only the name is still missing. */
+export type Draft = { description: string; agent: boolean };
 
-export function CreateProject({ onCreated, onCancel }: Props) {
+type Props = { draft?: Draft; onCreated: (project: Project) => void; onCancel: () => void };
+
+export function CreateProject({ draft, onCreated, onCancel }: Props) {
   const [name, setName] = useState("");
-  const [description, setDescription] = useState("");
-  const [agent, setAgent] = useState(false);
+  const [description, setDescription] = useState(draft?.description ?? "");
+  const [agent, setAgent] = useState(draft?.agent ?? false);
   const create = useMutation({
     mutationFn: () =>
       request<Project>("/api/projects", getAccessToken, {
@@ -46,6 +49,9 @@ export function CreateProject({ onCreated, onCancel }: Props) {
       <input
         id="name"
         value={name}
+        // With the idea already typed on the home page, the name is the one thing left to enter.
+        // biome-ignore lint/a11y/noAutofocus: the panel opened for this field
+        autoFocus={draft !== undefined}
         maxLength={60}
         required
         autoComplete="off"
