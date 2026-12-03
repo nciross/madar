@@ -1,5 +1,5 @@
 import { LayoutDashboard, Plus } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Link, navigate, usePath } from "../app/navigation";
 import { CreateProject } from "../projects/CreateProject";
 import { ProjectDetails } from "../projects/ProjectDetails";
@@ -19,6 +19,9 @@ export function Workspace({ userName }: { userName: string | undefined }) {
   const [bornId, setBornId] = useState<string>();
 
   const all = projects.data ?? [];
+  const firstName = userName?.split(/\s+/)[0];
+  // Below this width the panel is a drawer over the lists, so the lists step aside.
+  const drawer = useMedia("(max-width: 79.99rem)");
   const section = sections.find((candidate) => candidate.path === path);
   const selected = all.find((project) => project.id === selectedId);
   const panelOpen = creating || selected !== undefined;
@@ -69,7 +72,7 @@ export function Workspace({ userName }: { userName: string | undefined }) {
 
   return (
     <div className="workspace">
-      <nav className="side-nav" aria-label="Workspace">
+      <nav className="side-nav" aria-label="Workspace" inert={panelOpen && drawer}>
         <Link to="/" current={!section}>
           {!section && <span className="side-marker" />}
           <LayoutDashboard aria-hidden="true" />
@@ -86,8 +89,8 @@ export function Workspace({ userName }: { userName: string | undefined }) {
       </nav>
 
       <main className="workspace-main">
-        <header className="page-header">
-          <h1>{section?.title ?? (userName ? `Welcome, ${userName}` : "My dashboard")}</h1>
+        <header className="page-header" inert={panelOpen && drawer}>
+          <h1>{section?.title ?? (firstName ? `Welcome, ${firstName}` : "My dashboard")}</h1>
           <button type="button" className="button" onClick={() => setCreating(true)}>
             <Plus aria-hidden="true" />
             New project
@@ -95,7 +98,7 @@ export function Workspace({ userName }: { userName: string | undefined }) {
         </header>
 
         <div className={panelOpen ? "split split-open" : "split"}>
-          <div className="content">
+          <div className="content" inert={panelOpen && drawer}>
             {projects.isPending && <Skeleton label="Loading projects" />}
             {projects.isError && (
               <p className="error" role="alert">
@@ -122,6 +125,16 @@ export function Workspace({ userName }: { userName: string | undefined }) {
               ))}
           </div>
 
+          {panelOpen && drawer && (
+            // Escape closes the panel from the keyboard; the backdrop is for a pointer.
+            <button
+              type="button"
+              className="scrim"
+              tabIndex={-1}
+              aria-label="Close the panel"
+              onClick={close}
+            />
+          )}
           {panelOpen && (
             <aside
               ref={panel}
@@ -140,6 +153,18 @@ export function Workspace({ userName }: { userName: string | undefined }) {
         </div>
       </main>
     </div>
+  );
+}
+
+/** Whether a media query matches, following changes. */
+function useMedia(query: string) {
+  return useSyncExternalStore(
+    (notify) => {
+      const list = window.matchMedia(query);
+      list.addEventListener("change", notify);
+      return () => list.removeEventListener("change", notify);
+    },
+    () => window.matchMedia(query).matches,
   );
 }
 

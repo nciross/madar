@@ -1,4 +1,4 @@
-import { Eye, Monitor, RotateCw, Smartphone, TriangleAlert, Wrench } from "lucide-react";
+import { Eye, RotateCw, TriangleAlert, Wrench } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { Bundle, SourceFile } from "../preview/bundle";
 import { Empty } from "../ui/Empty";
@@ -70,30 +70,18 @@ export function Preview({ builder }: { builder: Builder }) {
     );
   }
   if (sources.data.length === 0) {
-    return <Empty icon={Eye} text="The preview appears after your first message." />;
+    return (
+      <Empty
+        icon={Eye}
+        text="Your app appears here, running, after your first message to the builder."
+      />
+    );
   }
 
   const shown = built?.problem ?? problem;
   const fixRequest = `The preview shows this error. Fix it: ${shown}`;
   return (
     <div className="preview">
-      <div className="toolbar">
-        <Switch label="Phone width" checked={phone} onChange={setPhone} />
-        {phone ? <Smartphone aria-hidden="true" /> : <Monitor aria-hidden="true" />}
-        <button
-          type="button"
-          className="icon-button"
-          aria-label="Restart the preview"
-          title="Restart the preview"
-          onClick={() => {
-            setProblem(undefined);
-            setRound((value) => value + 1);
-          }}
-        >
-          <RotateCw aria-hidden="true" />
-        </button>
-        <p className="muted preview-note">Temporary data. Signed in as a preview user.</p>
-      </div>
       {shown && (
         <p className="error run-error" role="alert">
           <TriangleAlert aria-hidden="true" />
@@ -112,14 +100,39 @@ export function Preview({ builder }: { builder: Builder }) {
         </p>
       )}
       {built?.bundle && (
-        <iframe
-          key={round}
-          ref={frame}
-          className={phone ? "preview-frame preview-phone" : "preview-frame"}
-          title={`Preview of ${builder.name}`}
-          src="/preview/index.html"
-          sandbox="allow-scripts allow-forms"
-        />
+        <figure className={phone ? "preview-window preview-phone" : "preview-window"}>
+          <figcaption className="preview-caption">
+            <span>
+              <strong>{builder.name}</strong>
+              <span className="muted"> · preview with temporary data</span>
+            </span>
+            <span className="preview-controls">
+              <span className="preview-width">
+                <Switch label="Phone width" checked={phone} onChange={setPhone} />
+              </span>
+              <button
+                type="button"
+                className="icon-button"
+                aria-label="Restart the preview"
+                title="Restart the preview"
+                onClick={() => {
+                  setProblem(undefined);
+                  setRound((value) => value + 1);
+                }}
+              >
+                <RotateCw aria-hidden="true" />
+              </button>
+            </span>
+          </figcaption>
+          <iframe
+            key={round}
+            ref={frame}
+            className="preview-frame"
+            title={`Preview of ${builder.name}`}
+            src="/preview/index.html"
+            sandbox="allow-scripts allow-forms"
+          />
+        </figure>
       )}
     </div>
   );

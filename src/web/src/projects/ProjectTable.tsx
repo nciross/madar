@@ -1,4 +1,5 @@
 import { ChevronRight } from "lucide-react";
+import { day } from "../ui/format";
 import { FavoriteButton } from "./FavoriteButton";
 import { KindIcon } from "./KindIcon";
 import { StatusBadge } from "./StatusBadge";
@@ -45,7 +46,7 @@ export function ProjectTable({ projects, selectedId, bornId, onSelect }: Props) 
               <StatusBadge project={project} />
             </td>
             <td data-label="Owner">{project.isMine ? "You" : (project.ownerName ?? "Unknown")}</td>
-            <td data-label="Created">{new Date(project.createdAt).toLocaleDateString()}</td>
+            <td data-label="Created">{day(project.createdAt)}</td>
             <td className="favorite-cell">
               <FavoriteButton project={project} />
             </td>

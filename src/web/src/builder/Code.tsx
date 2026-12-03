@@ -1,6 +1,7 @@
 import { Code as CodeIcon, ExternalLink, FileCode, GitCommitHorizontal } from "lucide-react";
 import { useState } from "react";
 import { Empty } from "../ui/Empty";
+import { when } from "../ui/format";
 import { Skeleton } from "../ui/Skeleton";
 import { Switch } from "../ui/Switch";
 import type { Builder, Commit } from "./types";
@@ -107,7 +108,7 @@ export function Code({ builder }: { builder: Builder }) {
                 ) : (
                   <code>{commit.id}</code>
                 )}{" "}
-                by {commit.author}, {new Date(commit.at).toLocaleString()}
+                by {commit.author}, <time dateTime={commit.at}>{when(commit.at)}</time>
               </div>
             </li>
           ))}

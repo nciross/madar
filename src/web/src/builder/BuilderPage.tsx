@@ -1,13 +1,22 @@
-import { ArrowLeft, Code as CodeIcon, Eye, Globe, Info, ListTodo, Workflow } from "lucide-react";
+import {
+  ArrowLeft,
+  Code as CodeIcon,
+  Eye,
+  Info,
+  ListTodo,
+  MessageSquare,
+  Workflow,
+} from "lucide-react";
+import { useState } from "react";
 import { Link } from "../app/navigation";
 import { Skeleton } from "../ui/Skeleton";
 import { Board } from "./Board";
 import { Chat } from "./Chat";
 import { Code } from "./Code";
+import { Delivery } from "./Delivery";
 import { Pipelines } from "./Pipelines";
 import { Preview } from "./Preview";
-import type { Builder, Live } from "./types";
-import { useBuilder, useView } from "./useBuilder";
+import { useBuilder } from "./useBuilder";
 
 const tabs = [
   { path: "", title: "Preview", icon: Eye, view: Preview },
@@ -16,12 +25,15 @@ const tabs = [
   { path: "/pipelines", title: "Pipelines", icon: Workflow, view: Pipelines },
 ] as const;
 
-type Props = { projectId: string; tab: string };
+type Props = { projectId: string; tab: string; isAdmin: boolean };
 
-export default function BuilderPage({ projectId, tab }: Props) {
+export default function BuilderPage({ projectId, tab, isAdmin }: Props) {
   const builder = useBuilder(projectId);
+  const [pane, setPane] = useState<"chat" | "view">("chat");
   const base = `/projects/${projectId}`;
-  const current = tabs.find((candidate) => candidate.path === tab) ?? tabs[0];
+  // Code, board and pipelines are for administrators; everyone else works from the chat and the preview.
+  const shown = isAdmin ? tabs : tabs.slice(0, 1);
+  const current = shown.find((candidate) => candidate.path === tab) ?? shown[0];
 
   return (
     <main className="builder">
@@ -30,15 +42,17 @@ export default function BuilderPage({ projectId, tab }: Props) {
           <ArrowLeft aria-hidden="true" />
         </Link>
         <h1>{builder.data?.name ?? "Builder"}</h1>
-        <nav className="tabs" aria-label="Project">
-          {tabs.map((entry) => (
-            <Link key={entry.title} to={`${base}${entry.path}`} current={entry === current}>
-              <entry.icon aria-hidden="true" />
-              <span>{entry.title}</span>
-            </Link>
-          ))}
-        </nav>
-        {builder.data && !builder.data.isLocal && <LiveLink builder={builder.data} />}
+        {builder.data && !builder.data.isLocal && <Delivery builder={builder.data} />}
+        {shown.length > 1 && (
+          <nav className="tabs" aria-label="Project">
+            {shown.map((entry) => (
+              <Link key={entry.title} to={`${base}${entry.path}`} current={entry === current}>
+                <entry.icon aria-hidden="true" />
+                <span>{entry.title}</span>
+              </Link>
+            ))}
+          </nav>
+        )}
       </header>
 
       {builder.isPending && <Skeleton label="Loading the builder" />}
@@ -48,30 +62,32 @@ export default function BuilderPage({ projectId, tab }: Props) {
         </p>
       )}
       {builder.data && (
-        <div className="builder-body">
-          <Chat builder={builder.data} />
-          <section className="builder-view" aria-label={current.title}>
-            {builder.data.isLocal && (
-              <p className="notice">
-                <Info aria-hidden="true" />
-                Development mode: this project is in a local folder, not in Azure DevOps.
-              </p>
-            )}
-            <current.view builder={builder.data} />
-          </section>
-        </div>
+        <>
+          <fieldset className="panes">
+            <legend className="visually-hidden">Show</legend>
+            <button type="button" aria-pressed={pane === "chat"} onClick={() => setPane("chat")}>
+              <MessageSquare aria-hidden="true" />
+              Chat
+            </button>
+            <button type="button" aria-pressed={pane === "view"} onClick={() => setPane("view")}>
+              <current.icon aria-hidden="true" />
+              {current.title}
+            </button>
+          </fieldset>
+          <div className="builder-body" data-pane={pane}>
+            <Chat builder={builder.data} onShowPreview={() => setPane("view")} />
+            <section className="builder-view" aria-label={current.title}>
+              {builder.data.isLocal && (
+                <p className="notice">
+                  <Info aria-hidden="true" />
+                  Development mode: this project is in a local folder, not in Azure DevOps.
+                </p>
+              )}
+              <current.view builder={builder.data} />
+            </section>
+          </div>
+        </>
       )}
     </main>
   );
-}
-
-/** Shown only when the last deployment succeeded and its address is known. */
-function LiveLink({ builder }: { builder: Builder }) {
-  const { data } = useView<Live>(builder.id, "live");
-  return data?.live?.status === "succeeded" && data.live.url ? (
-    <a className="button" href={data.live.url} target="_blank" rel="noreferrer">
-      <Globe aria-hidden="true" />
-      Open {data.live.version}
-    </a>
-  ) : null;
 }

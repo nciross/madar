@@ -25,8 +25,14 @@ export function Galaxy({ projects, selectedId, bornId, onSelect }: Props) {
             <li key={project.id} style={{ left: `${50 + x * 46}%`, top: `${50 + y * 46}%` }}>
               <button
                 type="button"
-                className={project.id === bornId ? "star star-born" : "star"}
-                aria-label={project.name}
+                className={[
+                  "star",
+                  project.id === bornId && "star-born",
+                  project.liveSince && "star-live",
+                ]
+                  .filter(Boolean)
+                  .join(" ")}
+                aria-label={`${project.name}, ${project.kind === "Agent" ? "agent" : "app"}, ${project.liveSince ? "live" : "in progress"}`}
                 aria-pressed={project.id === selectedId}
                 onClick={() => onSelect(project.id)}
               >

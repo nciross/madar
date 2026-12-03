@@ -4,6 +4,7 @@ import { lazy, Suspense, useEffect } from "react";
 import { AdminPage } from "../admin/AdminPage";
 import { Logo } from "../brand/Logo";
 import { Skeleton } from "../ui/Skeleton";
+import { Toasts } from "../ui/Toasts";
 import { Workspace } from "../workspace/Workspace";
 import { Avatar } from "./Avatar";
 import { request } from "./api";
@@ -47,18 +48,19 @@ function SignedIn() {
         <Link className="brand" to="/">
           <Logo />
         </Link>
-        <nav className="nav" aria-label="Main">
-          <Link to="/" current={!onAdminPage}>
-            <LayoutDashboard aria-hidden="true" />
-            <span>Workspace</span>
-          </Link>
-          {isAdmin && (
-            <Link to="/admin" current={onAdminPage}>
+        {/* One destination needs no menu. */}
+        {isAdmin && (
+          <nav className="nav" aria-label="Main">
+            <Link to="/" current={!onAdminPage} label="Workspace">
+              <LayoutDashboard aria-hidden="true" />
+              <span>Workspace</span>
+            </Link>
+            <Link to="/admin" current={onAdminPage} label="Administration">
               <Settings aria-hidden="true" />
               <span>Administration</span>
             </Link>
-          )}
-        </nav>
+          </nav>
+        )}
         <span className="who">
           {account?.name && <Avatar name={account.name} />}
           <span className="who-name">{account?.name}</span>
@@ -70,13 +72,14 @@ function SignedIn() {
       </header>
       {project?.[1] ? (
         <Suspense fallback={<Skeleton label="Loading the builder" />}>
-          <BuilderPage projectId={project[1]} tab={project[2] ?? ""} />
+          <BuilderPage projectId={project[1]} tab={project[2] ?? ""} isAdmin={isAdmin} />
         </Suspense>
       ) : onAdminPage ? (
         <AdminPage />
       ) : (
         <Workspace userName={account?.name} />
       )}
+      <Toasts />
     </>
   );
 }
