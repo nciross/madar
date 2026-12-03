@@ -21,7 +21,7 @@ export const sections = [
     path: "/live",
     title: "Live",
     icon: CircleCheck,
-    empty: "No project is live yet. Its owner marks it live in the project panel.",
+    empty: "No project is live yet. Its owner marks it live from the project's details.",
     includes: (project) => project.liveSince !== null,
   },
   {

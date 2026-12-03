@@ -34,6 +34,14 @@ dd {
   margin: 0;
 }
 
+/* No word left alone on the last line of a paragraph. */
+p,
+li,
+dd,
+blockquote {
+  text-wrap: pretty;
+}
+
 h1 {
   font-size: 1.75rem;
   font-weight: 600;
@@ -198,13 +206,14 @@ h3 > .lucide {
   font-weight: 600;
 }
 
+/* Signing out is rare, so it is quiet text rather than a second main action. */
 .bar-button {
   display: inline-flex;
   align-items: center;
   gap: var(--space-sm);
   min-height: var(--target);
-  padding: 0 var(--space-md);
-  border: 1px solid currentcolor;
+  padding: 0 12px;
+  border: 0;
   border-radius: var(--radius);
   background: none;
   color: inherit;
@@ -833,25 +842,97 @@ a.button {
   color: var(--color-on-primary);
 }
 
-.progress,
 .run-error {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-sm);
   overflow-wrap: anywhere;
+  color: var(--color-danger);
 }
 
+.run-error p {
+  flex: 1 1 12rem;
+}
+
+/* What the builder is doing: plain words in body color, with the plan's open tasks. */
 .progress {
+  display: grid;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-background);
+  overflow-wrap: anywhere;
+}
+
+.progress-tasks {
+  display: grid;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.progress-task,
+.progress-done {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.progress-task .lucide,
+.progress-done .lucide {
+  width: 18px;
+  height: 18px;
+  color: var(--color-primary);
+}
+
+.progress-new {
   color: var(--color-text-muted);
 }
 
-.progress-dot {
-  flex: none;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--color-primary);
-  animation: pulse 800ms ease-in-out infinite alternate;
+.progress-active {
+  font-weight: 600;
+}
+
+.chat-mark {
+  width: 48px;
+  overflow: visible;
+}
+
+.chat-mark .logo-orbit {
+  stroke: var(--color-border);
+}
+
+.chat-mark .logo-satellite {
+  fill: var(--color-primary);
+}
+
+.idea-card {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-sm);
+  margin: var(--space-sm) 0 0;
+  padding: var(--space-md);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-background);
+}
+
+.idea-card blockquote {
+  justify-self: stretch;
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.idea-card figcaption {
+  font-size: 0.875rem;
+}
+
+.chat-see {
+  justify-self: start;
 }
 
 .composer {
@@ -859,10 +940,28 @@ a.button {
   gap: var(--space-sm);
   padding: var(--space-md);
   border-top: 1px solid var(--color-line);
+  background: var(--color-surface);
 }
 
-.composer .button {
-  justify-self: end;
+.composer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-sm);
+}
+
+.composer-wait {
+  flex: 1 1 12rem;
+  font-size: 0.875rem;
+}
+
+.confirm-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-sm);
 }
 
 .preview {
@@ -870,17 +969,43 @@ a.button {
   gap: var(--space-md);
 }
 
-.preview-note {
+/* A window around the app, so its own header never reads as Madar's. */
+.preview-window {
+  display: grid;
+  width: 100%;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  box-shadow: var(--shadow);
+}
+
+.preview-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm) var(--space-md);
+  padding: var(--space-sm) var(--space-sm) var(--space-sm) var(--space-md);
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-selected);
   font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.preview-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
 }
 
 .preview-frame {
+  display: block;
   width: 100%;
   height: 70dvh;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius);
-  background: #ffffff;
-  box-shadow: var(--shadow);
+  border: 0;
+  background: var(--color-surface);
 }
 
 .preview-phone {
@@ -997,6 +1122,285 @@ a.button {
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-md);
+}
+
+.run-ok {
+  color: var(--color-live-ink);
+}
+
+.run-failed {
+  color: var(--color-danger);
+}
+
+/* Delivery: where the app runs, and the one action that moves it forward. */
+.delivery {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.delivery-place {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.delivery-label {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.confirm {
+  width: min(30rem, calc(100% - 2 * var(--space-md)));
+  padding: var(--space-lg);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow);
+}
+
+.confirm[open] {
+  display: grid;
+  gap: var(--space-md);
+  animation: page-in 200ms var(--ease);
+}
+
+.confirm::backdrop {
+  background: color-mix(in srgb, var(--color-text) 40%, transparent);
+}
+
+.confirm-box {
+  display: grid;
+  min-width: 0;
+  margin: 0;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-selected);
+}
+
+.confirm-box h2 {
+  font-size: 1rem;
+}
+
+.status-change {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-sm);
+}
+
+.field-help {
+  font-size: 0.875rem;
+}
+
+.changes {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.changes div {
+  display: grid;
+}
+
+.changes dt {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.changes dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  overflow-wrap: anywhere;
+}
+
+.changes del {
+  color: var(--color-text-muted);
+}
+
+.changes ins {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* On a phone the chat and the app each get the whole screen. */
+.panes {
+  display: flex;
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-surface);
+}
+
+.panes button {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: var(--target);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.panes button[aria-pressed="true"] {
+  border-color: var(--color-primary);
+  background: var(--color-selected);
+  color: var(--color-primary-strong);
+  font-weight: 600;
+}
+
+/* Continue building: the owner's apps in progress, one click from the builder. */
+.continue {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  box-shadow: var(--shadow);
+  list-style: none;
+}
+
+.continue li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md);
+}
+
+.continue li + li {
+  border-top: 1px solid var(--color-line);
+}
+
+.continue-text {
+  display: grid;
+  flex: 1 1 14rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.continue-description {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.continue-text .muted:last-child {
+  font-size: 0.875rem;
+}
+
+.continue-action {
+  flex: none;
+  text-decoration: none;
+}
+
+.toasts {
+  position: fixed;
+  z-index: 3;
+  inset: auto var(--space-md) var(--space-md);
+  display: grid;
+  justify-items: center;
+  gap: var(--space-sm);
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  max-width: 36rem;
+  padding: var(--space-sm) var(--space-sm) var(--space-sm) var(--space-md);
+  border-radius: var(--radius);
+  background: var(--color-text);
+  color: var(--color-surface);
+  box-shadow: var(--shadow);
+  pointer-events: auto;
+  animation: row-in 280ms var(--ease);
+}
+
+.toast-error {
+  background: var(--color-danger);
+}
+
+.toast-action,
+.toast-close {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  min-width: var(--target);
+  min-height: var(--target);
+  padding: 0 var(--space-sm);
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.toast-action {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.toast-action:hover,
+.toast-close:hover {
+  background: color-mix(in srgb, var(--color-surface) 15%, transparent);
+}
+
+.toast :focus-visible {
+  outline-color: var(--color-surface);
+}
+
+.scrim {
+  position: fixed;
+  z-index: 1;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: color-mix(in srgb, var(--color-text) 35%, transparent);
+  cursor: default;
+  animation: page-in 200ms var(--ease);
+}
+
+/* A live project wears a ring, so status reads without color alone. */
+.star-live .star-shape {
+  border-radius: 50%;
+  outline: 2px solid var(--color-sky-text);
+  outline-offset: 1px;
+}
+
+/* Phone first: one pane at a time. */
+.builder-body[data-pane="chat"] .builder-view,
+.builder-body[data-pane="view"] .chat {
+  display: none;
+}
+
+@media (max-width: 59.99rem) {
+  .chat-messages {
+    max-height: none;
+  }
+
+  .composer {
+    position: sticky;
+    bottom: 0;
+  }
 }
 
 /* Forms */
@@ -1380,7 +1784,11 @@ a.button {
   }
 
   .table th:nth-child(4) {
-    width: 7.5rem;
+    width: 8.5rem;
+  }
+
+  .table td:nth-child(4) {
+    white-space: nowrap;
   }
 
   .table th:nth-child(5) {
@@ -1434,16 +1842,25 @@ a.button {
 
   .bar-button span,
   .who-name,
-  .nav a .lucide {
+  .nav a span {
     display: none;
   }
 
-  .bar-button {
-    padding: 0 12px;
+  .preview-width {
+    display: none;
   }
 }
 
 @media (min-width: 60rem) {
+  .panes {
+    display: none;
+  }
+
+  .builder-body[data-pane] .chat,
+  .builder-body[data-pane] .builder-view {
+    display: grid;
+  }
+
   .builder {
     height: calc(100dvh - 60px);
   }
@@ -1643,8 +2060,14 @@ a.button {
   .table tbody tr,
   .message,
   .board-card,
+  .toast,
   .favorite-clicked[aria-pressed="true"] .lucide {
     animation: none;
+  }
+
+  .confirm[open],
+  .scrim {
+    animation: page-in 150ms;
   }
 
   .table tbody .row-born {

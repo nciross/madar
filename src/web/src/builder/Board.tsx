@@ -1,4 +1,4 @@
-import { CircleCheck, CircleDashed, ExternalLink, Hammer, ListTodo } from "lucide-react";
+import { CircleCheck, CircleDashed, CircleDot, ExternalLink, ListTodo } from "lucide-react";
 import { Empty } from "../ui/Empty";
 import { Skeleton } from "../ui/Skeleton";
 import type { Builder, WorkItem } from "./types";
@@ -6,7 +6,7 @@ import { useView } from "./useBuilder";
 
 const columns = [
   { state: "New", title: "To do", icon: CircleDashed },
-  { state: "Active", title: "In progress", icon: Hammer },
+  { state: "Active", title: "Doing", icon: CircleDot },
   { state: "Done", title: "Done", icon: CircleCheck },
 ] as const;
 

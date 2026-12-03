@@ -36,6 +36,12 @@ export function CreateProject({ onCreated, onCancel }: Props) {
         checked={agent}
         onChange={setAgent}
       />
+      {agent && (
+        <p className="notice">
+          You can create an agent and share it now. Its workflow editor is coming; until then only
+          apps have a builder.
+        </p>
+      )}
       <label htmlFor="name">Name</label>
       <input
         id="name"
@@ -52,8 +58,13 @@ export function CreateProject({ onCreated, onCancel }: Props) {
         maxLength={500}
         rows={5}
         required
+        aria-describedby="description-help"
         onChange={(event) => setDescription(event.target.value)}
       />
+      <p id="description-help" className="muted field-help">
+        In your own words, for example: “Let people request leave and see whether it is approved.”
+        The builder starts from this.
+      </p>
       <div className="actions">
         <button type="submit" className="button" disabled={create.isPending}>
           <Plus aria-hidden="true" />

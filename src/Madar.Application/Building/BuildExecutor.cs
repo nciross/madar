@@ -69,7 +69,7 @@ public sealed class BuildExecutor(
         }
         catch (BuildCancelledException)
         {
-            await SayAsync(run, "Stopped. What was already merged stays.", CancellationToken.None);
+            await SayAsync(run, "Stopped. The tasks already finished are kept.", CancellationToken.None);
             await FinishAsync(run, BuildStatus.Cancelled, null);
         }
         catch (Exception exception) when (exception is ModelException or DevOpsException)
@@ -163,7 +163,7 @@ public sealed class BuildExecutor(
         }
 
         var implementation = await AskAsync(run, task, files, [], cancellationToken);
-        await StepAsync(run, $"#{item.Id} Opening the pull request", cancellationToken);
+        await StepAsync(run, $"#{item.Id} Submitting the change", cancellationToken);
         var branch = $"task/{item.Id}-{Slug.From(task.Title)}";
         var pull = await repositories.OpenPullRequestAsync(
             project.Slug,
@@ -180,7 +180,7 @@ public sealed class BuildExecutor(
                 throw new DevOpsException($"The checks of #{item.Id} still fail: {failed.Problems[0]}");
             }
 
-            await StepAsync(run, $"#{item.Id} Repairing what the checks found", cancellationToken);
+            await StepAsync(run, $"#{item.Id} Fixing what the checks found", cancellationToken);
             Apply(files, implementation.Changes);
             implementation = await AskAsync(run, task, files, failed.Problems, cancellationToken);
             await repositories.UpdatePullRequestAsync(
@@ -246,7 +246,7 @@ public sealed class BuildExecutor(
                 throw new DevOpsException($"The pull request for #{item.Id} is still waiting for its checks.");
             }
 
-            await StepAsync(run, $"#{item.Id} Waiting for the checks of pull request {pull.Id}", cancellationToken);
+            await StepAsync(run, $"#{item.Id} Checking the change", cancellationToken);
             await Task.Delay(MergeCheck, clock, cancellationToken);
             pull = await repositories.GetPullRequestAsync(project.Slug, pull.Id, cancellationToken);
             if (pull.State == PullRequestState.Open && pull.Problems.Count > 0)

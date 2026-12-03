@@ -17,7 +17,12 @@ type Props = {
 
 export function SectionPage({ section, projects, selectedId, bornId, onSelect }: Props) {
   const [search, setSearch] = useState("");
-  const [galaxy, setGalaxy] = useState(false);
+  // The chosen view is remembered, so someone who prefers the galaxy keeps it.
+  const [galaxy, setGalaxyState] = useState(() => localStorage.getItem("madar:galaxy") === "on");
+  const setGalaxy = (on: boolean) => {
+    localStorage.setItem("madar:galaxy", on ? "on" : "off");
+    setGalaxyState(on);
+  };
 
   if (projects.length === 0) {
     return <Empty icon={section.icon} text={section.empty} />;

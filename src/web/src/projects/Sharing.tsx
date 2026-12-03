@@ -4,9 +4,12 @@ import { type FormEvent, useState } from "react";
 import { Avatar } from "../app/Avatar";
 import { request } from "../app/api";
 import { getAccessToken } from "../app/auth";
+import { toast } from "../ui/Toasts";
 import type { Share } from "./types";
 
-export function Sharing({ projectId }: { projectId: string }) {
+type Props = { projectId: string; projectName: string };
+
+export function Sharing({ projectId, projectName }: Props) {
   const [email, setEmail] = useState("");
   const queryClient = useQueryClient();
   const path = `/api/projects/${projectId}/shares`;
@@ -18,22 +21,30 @@ export function Sharing({ projectId }: { projectId: string }) {
     queryFn: () => request<Share[]>(path, getAccessToken),
   });
   const add = useMutation({
-    mutationFn: () =>
-      request<Share>(path, getAccessToken, { method: "POST", body: { email: email.trim() } }),
-    onSuccess: () => {
+    mutationFn: (address: string) =>
+      request<Share>(path, getAccessToken, { method: "POST", body: { email: address } }),
+    onSuccess: (person) => {
       setEmail("");
+      toast(`${person.name} can now see ${projectName}.`);
       return refresh();
     },
   });
   const remove = useMutation({
-    mutationFn: (userId: string) =>
-      request<void>(`${path}/${encodeURIComponent(userId)}`, getAccessToken, { method: "DELETE" }),
-    onSuccess: refresh,
+    mutationFn: (person: Share) =>
+      request<void>(`${path}/${encodeURIComponent(person.userId)}`, getAccessToken, {
+        method: "DELETE",
+      }),
+    onSuccess: (_, person) => {
+      toast(`${person.name} no longer sees ${projectName}.`, {
+        action: { label: "Undo", run: () => add.mutate(person.email) },
+      });
+      return refresh();
+    },
   });
 
   function submit(event: FormEvent) {
     event.preventDefault();
-    add.mutate();
+    add.mutate(email.trim());
   }
 
   return (
@@ -55,10 +66,10 @@ export function Sharing({ projectId }: { projectId: string }) {
             <button
               type="button"
               className="icon-button"
-              title="Remove"
+              title="Stop sharing"
               aria-label={`Stop sharing with ${person.name}`}
               disabled={remove.isPending}
-              onClick={() => remove.mutate(person.userId)}
+              onClick={() => remove.mutate(person)}
             >
               <UserMinus aria-hidden="true" />
             </button>
@@ -66,15 +77,20 @@ export function Sharing({ projectId }: { projectId: string }) {
         ))}
       </ul>
       <form className="share-form" onSubmit={submit}>
-        <label htmlFor="share-email">Colleague's email</label>
+        <label htmlFor="share-email">Share with a colleague</label>
         <input
           id="share-email"
           type="email"
           required
           value={email}
+          placeholder="name@company.com"
           autoComplete="off"
+          aria-describedby="share-help"
           onChange={(event) => setEmail(event.target.value)}
         />
+        <p id="share-help" className="muted field-help">
+          They see the project in their workspace. They must have signed in to Madar once.
+        </p>
         <button type="submit" className="button" disabled={add.isPending}>
           <UserPlus aria-hidden="true" />
           Share
