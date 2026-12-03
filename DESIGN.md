@@ -1,69 +1,64 @@
 ---
 name: Madar
-description: The enterprise's application factory, in zellige and gold.
+description: The enterprise's application factory, in a LinkedIn-like professional theme.
 colors:
-  lime-wash: "#eef1f5"
-  tile-white: "#ffffff"
-  wash-raised: "#f5f7fa"
-  ink: "#1b1f2e"
-  ink-muted: "#535a6c"
-  hairline: "#d8dde7"
-  control-edge: "#7d8597"
-  indigo-rail: "#1c2a52"
-  rail-active: "#2c3d71"
-  cobalt: "#2f4a8a"
-  wash-selected: "#e2e8f4"
-  gold: "#c8952a"
-  gold-strong: "#b07f1a"
-  on-gold: "#221804"
-  terracotta: "#b4533a"
-  danger: "#b3261e"
-  night-ground: "#0e1424"
-  night-tile: "#161e36"
-  night-raised: "#1b2443"
-  night-ink: "#ece6d8"
-  night-ink-muted: "#a9b0c6"
-  night-hairline: "#28325a"
-  night-rail: "#0a1020"
-  night-cobalt: "#a9bff2"
-  night-gold: "#e8c46c"
+  page-grey: "#f4f2ee"
+  card-white: "#ffffff"
+  wash: "#f3f6f8"
+  ink: "#191919"
+  ink-muted: "#5e5e5e"
+  hairline: "#e0dfdc"
+  control-edge: "#7f7f7f"
+  linkedin-blue: "#0a66c2"
+  linkedin-blue-deep: "#004182"
+  blue-wash: "#e8f1fb"
+  live-green: "#1d6b3a"
+  agent-amber: "#915907"
+  danger: "#b24020"
+  dark-page: "#000000"
+  dark-card: "#1b1f23"
+  dark-raised: "#22272c"
+  dark-ink: "#e9e6e1"
+  dark-ink-muted: "#a8a8a8"
+  dark-hairline: "#33383d"
+  dark-blue: "#71b7fb"
   sky: "#12172e"
-  galaxy-gold: "#f2c35b"
+  logo-gold: "#f2c35b"
 typography:
   display:
-    fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontFamily: "-apple-system, system-ui, Segoe UI, Roboto, Helvetica Neue, sans-serif"
     fontSize: "clamp(1.75rem, 2.4vw + 1rem, 2.375rem)"
     fontWeight: 600
     lineHeight: 1.2
     letterSpacing: "-0.015em"
   headline:
-    fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontFamily: "-apple-system, system-ui, Segoe UI, Roboto, Helvetica Neue, sans-serif"
     fontSize: "1.75rem"
     fontWeight: 600
     lineHeight: 1.2
   title:
-    fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontFamily: "-apple-system, system-ui, Segoe UI, Roboto, Helvetica Neue, sans-serif"
     fontSize: "1.25rem"
     fontWeight: 600
     lineHeight: 1.3
   body:
-    fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontFamily: "-apple-system, system-ui, Segoe UI, Roboto, Helvetica Neue, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.5
   label:
-    fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
-    fontSize: "0.875rem"
+    fontFamily: "-apple-system, system-ui, Segoe UI, Roboto, Helvetica Neue, sans-serif"
+    fontSize: "0.75rem"
     fontWeight: 400
-    lineHeight: 1.5
+    lineHeight: 1.33
   wordmark:
     fontFamily: "Reem Kufi Variable, system-ui, sans-serif"
     fontSize: "1.375rem"
     fontWeight: 600
     lineHeight: 1
 rounded:
-  md: "10px"
-  box: "14px"
+  card: "8px"
+  pill: "999px"
 spacing:
   sm: "8px"
   md: "16px"
@@ -71,29 +66,28 @@ spacing:
   xl: "40px"
 components:
   button-primary:
-    backgroundColor: "{colors.gold}"
-    textColor: "{colors.on-gold}"
-    rounded: "{rounded.md}"
-    padding: "0 16px"
+    backgroundColor: "{colors.linkedin-blue}"
+    textColor: "{colors.card-white}"
+    rounded: "{rounded.pill}"
+    padding: "0 20px"
     height: "44px"
   button-primary-hover:
-    backgroundColor: "{colors.gold-strong}"
+    backgroundColor: "{colors.linkedin-blue-deep}"
   button-quiet:
-    textColor: "{colors.cobalt}"
-    rounded: "{rounded.md}"
-    padding: "0 16px"
+    textColor: "{colors.linkedin-blue}"
+    rounded: "{rounded.pill}"
+    padding: "0 20px"
     height: "44px"
-  idea-box:
-    backgroundColor: "{colors.tile-white}"
-    rounded: "{rounded.box}"
-    padding: "16px"
-  rail:
-    backgroundColor: "{colors.indigo-rail}"
-    textColor: "{colors.tile-white}"
-  input:
-    backgroundColor: "{colors.tile-white}"
+  card:
+    backgroundColor: "{colors.card-white}"
+    rounded: "{rounded.card}"
+  top-bar:
+    backgroundColor: "{colors.card-white}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.md}"
+  input:
+    backgroundColor: "{colors.card-white}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.card}"
     height: "44px"
 ---
 
@@ -101,111 +95,96 @@ components:
 
 ## Overview
 
-**Creative North Star: "Zellige and gold"**
+**Creative North Star: "The professional network's feed"**
 
-Every app is one tile of the same pattern: its own colours, one shared geometry. Madar is where employees turn an idea into an app, and every app is built the same way. The interface says so with one motif, the eight-pointed khatam star of the logo, which fills point by point as an app moves through its five stages: idea, questions, build, test, production.
+The owner asked for Madar to look like LinkedIn: a place every employee already knows how to read. A light grey page, white rounded cards, a white top bar with icons above their labels, blue pill buttons, and a charcoal dark mode. Each person chooses a light, dark or system theme; every colour is defined once with both values.
 
-It is a working tool first. A person should know where everything is before noticing the world, which enters through four things only: the indigo shell, golden actions, hairline-ruled lists, and the star. The galaxy that forms on the sign-in page is the one authored moment. Each person chooses a light, dark or system theme; every colour is defined once with both values.
-
-The owner rejected mauve and asked for golden buttons and a dark theme alongside the light one.
+Madar keeps two things of its own: the gold logo star with its orbit, and the galaxy that forms on the sign-in page. The logo's eight-pointed star also shows each app's stage, filling point by point through idea, questions, build, test and production.
 
 **Key Characteristics:**
-- An indigo shell, the same in both themes: the top bar and the workspace rail.
-- Gold for actions and for the star, nothing else.
-- Lists as hairline-ruled rows, not stacks of cards.
-- The khatam star as the only motif.
+- Grey page, white cards with a hairline ring, 8px corners.
+- Blue pill buttons for actions; gold only in the logo.
+- A white top bar with icons above labels; the workspace menu as a card in the left column.
+- The stage star beside every app, always with a word.
 
 ## Colors
 
-Restrained: a cool lime-wash ground, tile-white surfaces, an indigo shell, gold actions, terracotta as the one second accent. Each token pairs a light and a dark value through `light-dark()`.
+Restrained, like LinkedIn: neutral grey and white, one blue for actions and links. Each token pairs a light and a dark value through `light-dark()`.
 
 ### Primary
-- **Saffron Gold** (gold; night-gold in dark): every primary action button, the Start of the idea box, and the filled points of the star. Its text is the near-black on-gold.
-- **Zellige Indigo** (indigo-rail; night-rail in dark): the top bar and the workspace rail, in both themes, and the core of the star.
+- **LinkedIn Blue** (linkedin-blue; dark-blue in dark): primary buttons, links, quiet buttons, focus rings, selected items, the person's own chat messages, and the filled points of the stage star.
 
 ### Secondary
-- **Cobalt Glaze** (cobalt; night-cobalt in dark): links, quiet buttons, icons, focus rings, and the person's own chat messages.
-
-### Tertiary
-- **Terracotta** (terracotta): the core of the star once an app is in production, and agent icons.
+- **Live Green** (live-green): the Live status chip. **Agent Amber** (agent-amber): agent icons and the star's core in production.
 
 ### Neutral
-- **Lime Wash** (lime-wash; night-ground): the page ground.
-- **Tile White** (tile-white; night-tile): surfaces: the idea box, panels, tables, inputs.
-- **Ink** (ink; night-ink) and **Muted Ink** (ink-muted; night-ink-muted): text, at 4.5:1 or more on every surface.
-- **Hairline** (hairline; night-hairline): rules between rows and around surfaces. **Control Edge** (control-edge): input borders at 3:1.
+- **Page Grey** (page-grey; dark-page): the page.
+- **Card White** (card-white; dark-card): cards, the top bar, panels, inputs.
+- **Ink** and **Muted Ink**: text, at 4.5:1 or more on every surface.
+- **Hairline** (hairline): rules between rows. **Control Edge** (control-edge): input borders at 3:1.
 
 ### Named Rules
-**The Gold Is Earned Rule.** Gold marks what the person does next and how far an app has come: action buttons and the star. Never text, never decoration, never a background region.
+**The One Blue Rule.** Blue means "you can act here": buttons, links, selection. Nothing decorative is blue.
 
-**The Same Shell Rule.** The indigo top bar and rail do not change with the theme; only the work area does.
+**The Gold Belongs To The Logo Rule.** Gold appears in the logo star and the sign-in galaxy only.
 
 ## Typography
 
-**Body Font:** the device's system font (system-ui, Segoe UI, Roboto).
+**Body Font:** the device's interface font (-apple-system, Segoe UI, Roboto).
 **Wordmark:** Reem Kufi, only in the Madar wordmark.
 
-**Character:** a working tool's voice: the system face at a clear scale, with one larger, tighter line for the home question.
-
 ### Hierarchy
-- **Display** (600, clamp 1.75rem to 2.375rem, 1.2, -0.015em): the home question, "What should we build, <name>?", centred.
-- **Headline** (600, 1.75rem, 1.2): page titles.
-- **Title** (600, 1.25rem, 1.3): section titles, led by an icon in cobalt.
-- **Body** (400, 1rem, 1.5): everything read; paragraphs avoid a lone last word (`text-wrap: pretty`).
-- **Label** (400, 0.875rem): hints, dates, captions, stage names.
+- **Display** (600, clamp 1.75rem to 2.375rem): the home question, centred, in ink.
+- **Headline** (600, 1.75rem): page titles.
+- **Title** (600, 1.25rem): card and section titles.
+- **Body** (400, 1rem, 1.5): everything read.
+- **Label** (400, 0.75rem): the top bar's labels under their icons; 0.875rem for hints and dates.
 
 ## Layout
 
-Mobile first. The workspace is the indigo rail and a work area; from 60rem the rail sits on the left at 15rem, below that it scrolls across the top. The home block is centred at 56rem: the question, the idea box, then the five-stage strip. The project panel sits beside the lists from 80rem and is a drawer with a backdrop below that. The builder puts the chat beside the preview from 60rem and switches between them on a phone.
-
-Spacing is one eight-point scale (8, 16, 24, 40px), the same grid as the star's geometry. Groups are tight (8px), sections generous (40px).
+Mobile first. From 60rem the workspace is a 17rem left column holding the menu card, beside the work area; below that the menu scrolls across the top. The home block is centred at 56rem. The project panel sits beside the lists from 80rem and is a drawer with a backdrop below that. Spacing is one scale: 8, 16, 24, 40px.
 
 ## Elevation & Depth
 
-Light theme: surfaces lift with one soft shadow (`0 1px 2px rgb(28 42 82 / 6%), 0 10px 28px rgb(28 42 82 / 8%)`) on the idea box and panels only. Dark theme: depth comes from the surface colours, with a one-pixel edge (`0 1px 0 rgb(0 0 0 / 40%)`) instead of a cast shadow. Lists and tables carry no shadow.
-
-**The Flat Lists Rule.** Rows are separated by hairlines, never lifted.
+Flat, like LinkedIn. Cards are separated from the grey page by a hairline ring (`0 0 0 1px rgb(140 140 140 / 20%)`), never a cast shadow. The top bar carries a bottom hairline.
 
 ## Shapes
 
-Gently rounded controls and surfaces (10px); the idea box is a touch softer (14px). Stage stars, avatars and switch thumbs are the only round or star shapes.
+Cards and inputs have 8px corners; buttons, the theme switch, segmented choices and chips are pills; icon buttons and avatars are round.
 
 ## Components
 
 ### Buttons
-- **Primary:** gold with near-black text, 44px tall, 10px radius, bold; the darker gold on hover; a 3px cobalt focus ring.
-- **Quiet:** cobalt text on no background, the selected wash on hover.
-- **Disabled:** 60% opacity.
+- **Primary:** LinkedIn blue, white text, pill, 44px tall, bold; deeper blue on hover.
+- **Quiet:** blue text, no background; a pale blue wash on hover; pill.
+
+### Top Bar
+White (charcoal in dark), the wordmark at the left; for administrators, Workspace and Administration as icons above 12px labels with an underline under the current one; then the theme switch, the person, and Sign out.
+
+### Workspace Menu
+A white card in the left column: icon, label and count per section; the current section in blue on a pale blue wash.
+
+### Cards and Lists
+White, 8px corners, hairline ring. "Continue building" is one card with ruled rows; tables are cards that become stacked facts below 44rem.
 
 ### Idea Box
-Tile-white, 14px radius, soft shadow; its border turns gold while it has focus. A borderless 1.125rem textarea, then the App/Agent segmented choice on a tinted well, a one-line hint, and the golden Start at the right edge.
-
-### Inputs / Fields
-Tile-white, control-edge border (3:1), 10px radius, 44px tall; the border turns cobalt on hover.
-
-### Navigation
-The top bar is indigo in both themes: wordmark, the administrator's menu, the theme switch, the person, quiet Sign out. The workspace rail continues it below: muted labels, the current item white on a lighter indigo marker that slides between items.
+A white card: a borderless 1.125rem textarea, the App/Agent pill choice, a one-line hint, and the blue Start pill. Its edge turns blue while it has focus.
 
 ### Theme Switch
-Three choices, Light, Dark and System, as a segmented control with icons; on a phone the icons alone, with the names kept for screen readers. The choice is kept on the device; System follows it.
+Light, Dark and System as a pill segmented control with icons; on a phone, icons alone with the names kept for screen readers.
 
 ### Stage Star
-The khatam star: eight gold-outlined points around an indigo core. It fills one, two, four, six and eight points for idea, questions, build, test and production, each point easing in with a 40ms stagger; in production the core turns terracotta. It leads every app row and the status badge, with a text label beside it.
-
-### Lists and Tables
-Hairline-ruled rows on the ground; tables keep a thin frame on a tile surface and become stacked cards of facts below 44rem.
+The logo's eight-pointed star, outlined in blue around a dark core: one, two, four, six or eight points filled for idea, questions, build, test and production; the core turns amber in production. Always paired with its word.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** use gold (gold, night-gold) only for primary actions and the star.
-- **Do** pair the star with words: a stage is never shown by the star alone.
-- **Do** define every new colour once with `light-dark()`, and check it at 4.5:1 for text and 3:1 for control edges in both themes.
-- **Do** keep the galaxy on the sign-in page, and in the optional galaxy view, with its golden core.
+- **Do** keep buttons as blue pills and cards as white 8px rectangles with a hairline ring.
+- **Do** define every new colour once with `light-dark()` and check it in both themes.
+- **Do** pair the stage star with its word.
 
 ### Don't:
 - **Don't** use mauve, purple gradients or gradient text.
-- **Don't** spread the zellige pattern beyond the star and the sign-in galaxy.
-- **Don't** fake material: no bevels, embossing or glazed edges in CSS.
-- **Don't** box each list item in its own card.
+- **Don't** use gold outside the logo star and the sign-in galaxy.
+- **Don't** cast shadows under cards; use the hairline ring.
 - **Don't** make anything reachable only through the galaxy.

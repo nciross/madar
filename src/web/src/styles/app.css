@@ -100,9 +100,18 @@ h3 > .lucide {
   gap: 0 var(--space-lg);
   min-height: 60px;
   padding: var(--space-sm) var(--space-md);
+  border-bottom: 1px solid var(--color-line);
   background: var(--color-header);
   color: var(--color-on-header);
   view-transition-name: bar;
+}
+
+.bar .logo-orbit {
+  stroke: var(--color-primary);
+}
+
+.bar .logo-satellite {
+  fill: var(--color-primary);
 }
 
 .bar :focus-visible {
@@ -159,16 +168,29 @@ h3 > .lucide {
 .nav a {
   position: relative;
   display: inline-flex;
+  flex-direction: column;
   align-items: center;
-  gap: var(--space-sm);
-  min-height: var(--target);
-  color: inherit;
+  justify-content: center;
+  min-width: 80px;
+  min-height: 52px;
+  color: var(--color-on-header-muted);
+  font-size: 0.75rem;
   text-decoration: none;
+}
+
+.nav a:hover,
+.nav a[aria-current="page"] {
+  color: var(--color-on-header);
+}
+
+.nav a .lucide {
+  width: 24px;
+  height: 24px;
 }
 
 .nav a::after {
   position: absolute;
-  inset: auto 0 4px;
+  inset: auto 0 -8px;
   height: 2px;
   border-radius: 1px;
   background: currentcolor;
@@ -231,12 +253,11 @@ h3 > .lucide {
   margin: 0;
   padding: 0;
   border: 1px solid var(--color-line);
-  border-radius: var(--radius);
+  border-radius: var(--radius-pill);
 }
 
 .bar .theme-switch {
   margin-inline-start: auto;
-  border-color: color-mix(in srgb, var(--color-on-header) 25%, transparent);
 }
 
 .theme-switch button {
@@ -246,7 +267,7 @@ h3 > .lucide {
   min-height: 38px;
   padding: 0 12px;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-pill);
   background: none;
   color: var(--color-text-muted);
   font: inherit;
@@ -254,19 +275,10 @@ h3 > .lucide {
   cursor: pointer;
 }
 
-.bar .theme-switch button {
-  color: var(--color-on-header-muted);
-}
-
 .theme-switch button[aria-pressed="true"] {
   background: var(--color-selected);
   color: var(--color-primary-strong);
   font-weight: 600;
-}
-
-.bar .theme-switch button[aria-pressed="true"] {
-  background: var(--color-rail-active);
-  color: var(--color-on-header);
 }
 
 .theme-switch .lucide {
@@ -326,9 +338,9 @@ textarea {
   justify-content: center;
   gap: var(--space-sm);
   min-height: var(--target);
-  padding: 0 var(--space-md);
+  padding: 0 20px;
   border: 0;
-  border-radius: var(--radius);
+  border-radius: var(--radius-pill);
   font: inherit;
   font-weight: 600;
   cursor: pointer;
@@ -351,7 +363,7 @@ textarea {
   height: var(--target);
   padding: 0;
   border: 0;
-  border-radius: var(--radius);
+  border-radius: 50%;
   background: none;
   color: var(--color-primary);
   cursor: pointer;
@@ -372,7 +384,7 @@ textarea {
   translate: 3px 0;
 }
 
-/* Golden actions. Gold is for actions and the star, nothing else. */
+/* Blue pill actions, as on LinkedIn. */
 .button {
   background: var(--color-action);
   color: var(--color-on-action);
@@ -458,8 +470,9 @@ textarea {
   display: flex;
   view-transition-name: side-nav;
   overflow-x: auto;
-  background: var(--color-header);
-  color: var(--color-on-header-muted);
+  background: var(--color-surface);
+  box-shadow: var(--shadow);
+  color: var(--color-text-muted);
 }
 
 .side-nav a {
@@ -476,7 +489,7 @@ textarea {
 }
 
 .side-nav a:hover {
-  color: var(--color-on-header);
+  color: var(--color-text);
 }
 
 .side-marker {
@@ -484,21 +497,17 @@ textarea {
   z-index: -1;
   inset: 4px;
   border-radius: var(--radius);
-  background: var(--color-rail-active);
+  background: var(--color-selected);
   view-transition-name: side-marker;
 }
 
 .side-nav a[aria-current="page"] {
-  color: var(--color-on-header);
+  color: var(--color-primary-strong);
   font-weight: 600;
 }
 
-.side-nav :focus-visible {
-  outline-color: var(--color-on-header);
-}
-
 .side-nav .count {
-  background: color-mix(in srgb, var(--color-on-header) 12%, transparent);
+  background: var(--color-raised);
   color: inherit;
 }
 
@@ -715,7 +724,11 @@ textarea {
   overflow: hidden;
   padding: var(--space-lg) var(--space-md);
   background: var(--color-sky);
-  color: var(--color-on-header);
+  color: var(--color-sky-text);
+}
+
+.welcome-sky .logo-satellite {
+  fill: var(--color-sky-text);
 }
 
 .welcome-sky .logo {
@@ -1335,12 +1348,13 @@ a.button {
 }
 
 /* Continue building: the owner's apps in progress, one click from the builder. */
-/* Ruled rows, not a box: the hairline system lists more without cards. */
 .continue {
   display: grid;
   margin: 0;
   padding: 0;
-  border-block: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  box-shadow: var(--shadow);
   list-style: none;
 }
 
@@ -1475,7 +1489,7 @@ a.button {
 }
 
 .stage-core {
-  fill: var(--color-header);
+  fill: var(--color-text);
 }
 
 .stage-production .stage-core {
@@ -1498,22 +1512,21 @@ a.button {
   font-size: clamp(1.75rem, 2.4vw + 1rem, 2.375rem);
   letter-spacing: -0.015em;
   text-wrap: balance;
-  color: var(--color-primary-strong);
 }
 
 .idea-box {
   display: grid;
   gap: var(--space-md);
   padding: var(--space-md);
-  border: 1px solid var(--color-line);
-  border-radius: 14px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
   background: var(--color-surface);
   box-shadow: var(--shadow);
   transition: border-color 150ms;
 }
 
 .idea-box:focus-within {
-  border-color: var(--color-action);
+  border-color: var(--color-primary);
 }
 
 .idea-box textarea {
@@ -1556,7 +1569,7 @@ a.button {
   margin: 0;
   padding: 0;
   border: 0;
-  border-radius: var(--radius);
+  border-radius: var(--radius-pill);
   background: var(--color-raised);
 }
 
@@ -1567,7 +1580,7 @@ a.button {
   min-height: 40px;
   padding: 0 var(--space-md);
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-pill);
   background: none;
   color: var(--color-text-muted);
   font: inherit;
@@ -1731,7 +1744,8 @@ a.button {
 
 .table {
   width: 100%;
-  border: 1px solid var(--color-line);
+  border: 0;
+  box-shadow: var(--shadow);
   border-collapse: separate;
   border-spacing: 0;
   border-radius: var(--radius);
@@ -2165,16 +2179,18 @@ a.button {
 
   .workspace {
     display: grid;
-    grid-template-columns: 15rem minmax(0, 1fr);
+    grid-template-columns: 17rem minmax(0, 1fr);
     min-height: calc(100dvh - 60px);
   }
 
+  /* A card in the left column, like LinkedIn's. */
   .side-nav {
     flex-direction: column;
+    align-self: start;
     gap: 4px;
-    padding: var(--space-lg) var(--space-sm);
-    border-inline-end: 1px solid var(--color-line);
-    border-bottom: 0;
+    margin: var(--space-lg) 0 var(--space-lg) var(--space-lg);
+    padding: var(--space-sm);
+    border-radius: var(--radius);
   }
 
   .side-nav a {
