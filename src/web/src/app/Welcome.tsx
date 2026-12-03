@@ -1,6 +1,6 @@
 import { LogIn } from "lucide-react";
 import { Logo } from "../brand/Logo";
-import { Dust } from "../galaxy/Dust";
+import { Sky } from "../galaxy/Sky";
 import { type Stage, StageIcon } from "../ui/StageIcon";
 import { ThemeSwitch } from "../ui/Theme";
 import { signIn } from "./auth";
@@ -22,7 +22,7 @@ export function Welcome() {
   return (
     <main className="welcome">
       <div className="welcome-sky">
-        <Dust />
+        <Sky />
         <Logo />
       </div>
       <div className="welcome-side">

@@ -53,6 +53,7 @@
   --color-logo: light-dark(#0f6cbd, #479ef5);
   --color-logo-ring: light-dark(#5aa8f0, #8cc4f7);
   --color-logo-on-sky: #5aa8f0;
+  --color-logo-cheek: #ffb3c7;
 
   /* Fixed values for the Preferences page's theme previews, whatever theme is showing. */
   --preview-light-page: #f5f5f5;

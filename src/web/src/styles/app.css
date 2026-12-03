@@ -114,8 +114,8 @@ h3 > .lucide {
   stroke: var(--color-on-header);
 }
 
-.bar .logo-eyes {
-  fill: var(--color-header);
+.bar .logo-face {
+  stroke: var(--color-header);
 }
 
 .bar .logo-ring {
@@ -163,8 +163,15 @@ h3 > .lucide {
 }
 
 /* The eyes are cut out of the head: they take the colour of what is behind it. */
-.logo-eyes {
-  fill: var(--color-surface);
+.logo-face {
+  stroke: var(--color-surface);
+}
+
+.logo-cheek {
+  fill: var(--color-logo-cheek);
+}
+
+.logo-spark {
   transform-box: fill-box;
   transform-origin: center;
 }
@@ -178,9 +185,9 @@ h3 > .lucide {
   stroke: var(--color-surface);
 }
 
-/* The robot blinks when the logo is pointed at. */
-.brand:hover .logo-eyes {
-  animation: blink 360ms var(--ease);
+/* The spark on the antenna twinkles when the logo is pointed at. */
+.brand:hover .logo-spark {
+  animation: twinkle 520ms var(--ease);
 }
 
 .nav {
@@ -1026,8 +1033,8 @@ textarea {
   stroke: var(--color-logo-on-sky);
 }
 
-.welcome-sky .logo-eyes {
-  fill: var(--color-sky);
+.welcome-sky .logo-face {
+  stroke: var(--color-sky);
 }
 
 .welcome-sky .logo-ring {
@@ -1037,6 +1044,74 @@ textarea {
 .welcome-sky .logo-moon {
   fill: var(--color-sky-text);
   stroke: var(--color-sky);
+}
+
+/* The sign-in sky: stars, and the robot flying after the pointer. */
+.sky {
+  position: absolute;
+  inset: 0;
+}
+
+.mascot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: clamp(120px, 18vw, 220px);
+  overflow: visible;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.mascot-head {
+  fill: var(--color-logo-on-sky);
+}
+
+.mascot-spark {
+  fill: var(--color-app);
+}
+
+.mascot-antenna {
+  stroke: var(--color-logo-on-sky);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.mascot-ring {
+  fill: none;
+  stroke: var(--color-sky-dust);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.mascot-eyes {
+  fill: var(--color-sky);
+}
+
+.mascot-eyes ellipse {
+  transform-box: fill-box;
+  transform-origin: center;
+  scale: 1 var(--blink, 1);
+}
+
+.mascot-glints {
+  fill: var(--color-sky-text);
+}
+
+.mascot-cheek {
+  fill: var(--color-logo-cheek);
+}
+
+.mascot-smile {
+  fill: none;
+  stroke: var(--color-sky);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+}
+
+.mascot-moon {
+  fill: var(--color-sky-text);
+  stroke: var(--color-sky);
+  stroke-width: 2.5;
 }
 
 .welcome-sky .logo {
@@ -2600,9 +2675,10 @@ a.button {
   }
 }
 
-@keyframes blink {
+@keyframes twinkle {
   50% {
-    scale: 1 0.15;
+    rotate: 45deg;
+    scale: 1.35;
   }
 }
 
@@ -2687,7 +2763,7 @@ a.button {
 
 /* Nothing travels; color and opacity still confirm what happened. */
 @media (prefers-reduced-motion: reduce) {
-  .brand:hover .logo-eyes,
+  .brand:hover .logo-spark,
   .star .star-companion,
   .star-born .star-shape,
   .table tbody tr,
