@@ -11,7 +11,7 @@ namespace Madar.Infrastructure.Templates;
 /// </summary>
 public sealed partial class TemplateGenerator : ITemplates
 {
-    private const string Resource = "Madar.Infrastructure.Templates.madar-template-0.4.1.zip";
+    private const string Resource = "Madar.Infrastructure.Templates.madar-template-0.4.2.zip";
     private const string TargetEnvironment = "test";
 
     public GeneratedProject Generate(string slug, string description)

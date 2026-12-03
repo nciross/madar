@@ -6,7 +6,7 @@ Read [docs/product-brief.md](docs/product-brief.md) before architecture work, [P
 
 ## Status
 
-Follows template v0.4.1. Built so far: the workspace (dashboard, in progress, live, my projects, favorites, shared with me), project creation and sharing, the builder (chat, preview, code, board, pipelines), and the administration panel. The builder has run end to end only with local folders and a scripted model: its Azure DevOps and Azure AI Foundry clients are tested against fakes, never against the real services. Madar ran in Azure (`rg-madar-factory`, `rg-madar-prod`) and was removed on 2026-12-03 to stop costs; `platform/deploy.sh`, `pipelines/deploy.sh` and `platform/devops.sh` in `madar-gitops` recreate it. There it created the first app's repositories, plan, work items and pull request against the real Azure DevOps and AI. The Azure DevOps organization is `madar-factory`, in the same Entra directory as the subscription. Apps are moving to one Azure DevOps project each; today the code still puts them in the `Madar` project.
+Follows template v0.4.2. Built so far: the workspace (dashboard, in progress, live, my projects, favorites, shared with me), project creation and sharing, the builder (chat, preview, code, board, pipelines), and the administration panel. The builder has run end to end only with local folders and a scripted model: its Azure DevOps and Azure AI Foundry clients are tested against fakes, never against the real services. Madar ran in Azure (`rg-madar-factory`, `rg-madar-prod`) and was removed on 2026-12-03 to stop costs; `platform/deploy.sh`, `pipelines/deploy.sh` and `platform/devops.sh` in `madar-gitops` recreate it. There it created the first app's repositories, plan, work items and pull request against the real Azure DevOps and AI. The Azure DevOps organization is `madar-factory`, in the same Entra directory as the subscription. Apps are moving to one Azure DevOps project each; today the code still puts them in the `Madar` project.
 
 ## Repositories
 
@@ -80,6 +80,7 @@ In production the API serves the built web app from `wwwroot`, so both share one
 - Platform settings are only ever added, never changed, so their history is the audit trail.
 - Never edit a migration that has been merged. Add a new one.
 - Mobile first. Use the tokens in `src/web/src/styles/tokens.css`, not literal colors.
+- Every pipeline runs gitleaks over the whole history and fails on a secret. Revoke the secret first; only then add the fingerprint gitleaks printed to `.gitleaksignore`, with the reason in the pull request. `gitleaks:allow` comments are ignored.
 - In `pipelines/ci.yml`, a job that runs application code holds no credentials, and a job that holds credentials never runs it.
 - Infrastructure and deployment live in `madar-gitops`, never here.
 - Before creating an app, Madar must check that its schema name and resource name are unique: different app names can produce the same ones. See `madar-template/AGENTS.md`.
