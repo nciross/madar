@@ -9,12 +9,16 @@ public sealed class PlatformSettings
         Guid id,
         Guid azureSubscriptionId,
         string devOpsOrganization,
+        string? aiEndpoint,
+        string? aiDeployment,
         string changedBy,
         DateTimeOffset changedAt)
     {
         Id = id;
         AzureSubscriptionId = azureSubscriptionId;
         DevOpsOrganization = devOpsOrganization;
+        AiEndpoint = aiEndpoint;
+        AiDeployment = aiDeployment;
         ChangedBy = changedBy;
         ChangedAt = changedAt;
     }
@@ -25,6 +29,11 @@ public sealed class PlatformSettings
 
     public string DevOpsOrganization { get; }
 
+    /// <summary>Address of the Azure AI Foundry resource. There is no key: Madar signs in with its identity.</summary>
+    public string? AiEndpoint { get; }
+
+    public string? AiDeployment { get; }
+
     public string ChangedBy { get; }
 
     public DateTimeOffset ChangedAt { get; }
@@ -32,6 +41,8 @@ public sealed class PlatformSettings
     public static PlatformSettings Create(
         Guid azureSubscriptionId,
         string devOpsOrganization,
+        string? aiEndpoint,
+        string? aiDeployment,
         string changedBy,
         DateTimeOffset changedAt)
     {
@@ -41,6 +52,12 @@ public sealed class PlatformSettings
         ArgumentException.ThrowIfNullOrWhiteSpace(changedBy);
 
         return new PlatformSettings(
-            Guid.CreateVersion7(changedAt), azureSubscriptionId, devOpsOrganization, changedBy, changedAt);
+            Guid.CreateVersion7(changedAt),
+            azureSubscriptionId,
+            devOpsOrganization,
+            aiEndpoint,
+            aiDeployment,
+            changedBy,
+            changedAt);
     }
 }

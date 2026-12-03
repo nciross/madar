@@ -6,7 +6,7 @@ Read [docs/product-brief.md](docs/product-brief.md) before architecture work, [P
 
 ## Status
 
-Generated from template v0.2.0. The administration panel is the only Madar feature so far; the template's `Notes` sample has been removed. The Azure DevOps organization does not exist yet, so nothing has been pushed and no pipeline has run.
+Follows template v0.4.0. Built so far: the workspace (dashboard, in progress, live, my projects, favorites, shared with me), project creation and sharing, the builder (chat, preview, code, board, pipelines), and the administration panel. The builder has run end to end only with local folders and a scripted model: its Azure DevOps and Azure AI Foundry clients are tested against fakes, never against the real services. Madar runs in Azure (`rg-madar-platform`, `rg-madar-prod`), deployed by hand with the scripts the pipelines use: `platform/deploy.sh` and `pipelines/deploy.sh` in `madar-gitops`. The Azure DevOps organization is `madar-platform`; until it is connected to the Entra directory nothing is pushed, no pipeline runs, and the builder cannot create repositories.
 
 ## Repositories
 
@@ -36,7 +36,7 @@ Run from the repository root unless a path is given. Requires the .NET 10 SDK, B
 | Web lint, test, build | `bun run lint`, `bun test`, `bun run build` in `src/web` |
 | One web test | `bun test -t "<name>"` in `src/web` |
 
-Run `dotnet tool restore` once for `dotnet ef`. Migration commands need `ASPNETCORE_ENVIRONMENT=Development`. Sign-in needs `AzureAd__TenantId` and `AzureAd__ClientId` as environment variables; they are not secrets.
+Run `dotnet tool restore` once for `dotnet ef`. Migration commands need `ASPNETCORE_ENVIRONMENT=Development`. Sign-in needs `AzureAd__TenantId`, `AzureAd__ClientId` and `AzureAd__Scope` as environment variables; they are not secrets.
 
 ## Architecture
 
@@ -53,16 +53,34 @@ Dependencies point inward: `Api` → `Infrastructure` → `Application` → `Dom
 
 In production the API serves the built web app from `wwwroot`, so both share one origin and CORS stays off. `Administration` is the slice to copy for a new feature.
 
+## Builder
+
+`specs/002-builder` holds its spec and plan.
+
+- A message creates a `BuildRun`. `BuildWorker` takes it with a lease, and `BuildExecutor` plans, creates work items, then implements one task at a time, each through its own pull request. Failed checks are repaired on the same branch at most twice.
+- `ChangePolicy` decides what generated code may touch. It is the security boundary of the builder: loosen it only with a reason in the pull request, and add a case to `BuilderTests`.
+- `IRepositories`, `IBoards`, `IPipelines` and `IPlatformProjects` have two implementations: `AzureDevOps`, and `LocalDevOps` (git folders, Development only, selected by `DevOps:Mode`, always labelled in the interface).
+- The preview runs generated code only in a sandboxed frame. `SecurityHeaders.PreviewPolicy` and the frame's `sandbox` attribute must both stay as strict as they are: no same-origin, no network, no navigation.
+- `src/web/public/preview/frame.js` is built by `bun run preview-frame`, which `dev` and `build` run first.
+- `Templates/madar-template-<version>.zip` is the tagged template. Changing it means releasing the template first, then replacing the file and the name in `TemplateGenerator`.
+
 ## Rules
 
-- **Secrets live in Azure Key Vault, with no exceptions in Azure.** The API refuses to start outside Development without `KeyVault:Uri`. Never put a secret in `appsettings*.json`, pipeline variables, Bicep parameters, `VITE_*` variables or the `/api/config` response.
+- **Secrets live in Azure Key Vault, with no exceptions in Azure.** The API refuses to start outside Development without `KeyVault:Uri`. **Prefer no secret at all**: PostgreSQL, Key Vault and the registry use the managed identity, and the API refuses a database password outside Development. Never put a secret in `appsettings*.json`, pipeline variables, Bicep parameters, `VITE_*` variables or the `/api/config` response.
 - Every endpoint requires sign-in by default. Making one anonymous means adding it to `SecurityTests.AnonymousRoutes`, which needs a reason in the pull request.
 - Filter every query by the signed-in user or an explicit permission. Take the user from `ICurrentUser`, never from request input.
 - Each command that takes input has a FluentValidation validator. Queries use `AsNoTracking` and limit the number of rows.
 - Administration endpoints require the Entra app role `Madar.Admin` (`Policies.Admin`). Hiding a link in the web app is not access control.
+- People see only the projects they own or that were shared with them (`ListProjects`). Only the owner manages sharing; for anyone else the API answers 404, as if the project did not exist.
+- A project is in progress until it has `LiveSince`. For now its owner sets that by hand; when deployment exists, the pipeline result must set it instead.
+- `ProjectsVisibleTo` is the one definition of what a person may see. Build every project query on it. A favorite is personal and gives no access.
+- Sharing finds a colleague by email among people who have signed in (`PUT /api/me`), then stores their Entra object ID. Never decide access on an email.
+- `Madar.Api provision-databases` gives each project its own database role, limited to its schema. It runs as a job from `madar-gitops/platform`, as the database administrator identity. The API itself never has that right.
+- Nothing may load from another origin or a `data:` URL; the content security policy blocks both. Fonts are self-hosted.
 - Platform settings are only ever added, never changed, so their history is the audit trail.
 - Never edit a migration that has been merged. Add a new one.
 - Mobile first. Use the tokens in `src/web/src/styles/tokens.css`, not literal colors.
+- In `pipelines/ci.yml`, a job that runs application code holds no credentials, and a job that holds credentials never runs it.
 - Infrastructure and deployment live in `madar-gitops`, never here.
 - Before creating an app, Madar must check that its schema name and resource name are unique: different app names can produce the same ones. See `madar-template/AGENTS.md`.
 - Employee-typed text, such as an app description, never goes into generated source code, pipelines or agent instructions.
@@ -93,4 +111,4 @@ The active feature comes from `.specify/feature.json` (git-ignored, per checkout
 python -m pip install specify-cli==1.4.7
 ```
 
-The Impeccable plugin adds hooks that run on session start, after edits and at stop.
+The Impeccable plugin adds hooks that run on session start, after edits and at stop. On Windows its engine installs with `scripts\impeccable.cmd engine-probe` from the plugin folder; the Git Bash launcher fails with curl error 43.

@@ -6,6 +6,8 @@ const api = process.env.services__api__http__0 ?? "http://localhost:5180";
 
 export default defineConfig({
   plugins: [react()],
+  // The content security policy blocks data: URLs, so nothing may be inlined.
+  build: { assetsInlineLimit: 0 },
   server: {
     port: Number(process.env.PORT ?? 5173),
     proxy: { "/api": api },

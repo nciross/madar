@@ -1,11 +1,15 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { History as HistoryIcon, Save } from "lucide-react";
 import { type FormEvent, useState } from "react";
 import { ApiError, request } from "../app/api";
 import { getAccessToken } from "../app/auth";
+import { Skeleton } from "../ui/Skeleton";
 
 type Settings = {
   azureSubscriptionId: string;
   devOpsOrganization: string;
+  aiEndpoint: string | null;
+  aiDeployment: string | null;
   changedBy: string;
   changedAt: string;
 };
@@ -23,7 +27,7 @@ export function AdminPage() {
   return (
     <main className="page">
       <h1>Administration</h1>
-      {saved.isPending && <p>Loading settings…</p>}
+      {saved.isPending && <Skeleton label="Loading settings" />}
       {saved.isError && (
         <p className="error" role="alert">
           {saved.error instanceof ApiError && saved.error.status === 403
@@ -44,12 +48,19 @@ export function AdminPage() {
 function SettingsForm({ current }: { current: Settings | undefined }) {
   const [subscription, setSubscription] = useState(current?.azureSubscriptionId ?? "");
   const [organization, setOrganization] = useState(current?.devOpsOrganization ?? "");
+  const [aiEndpoint, setAiEndpoint] = useState(current?.aiEndpoint ?? "");
+  const [aiDeployment, setAiDeployment] = useState(current?.aiDeployment ?? "");
   const queryClient = useQueryClient();
   const save = useMutation({
     mutationFn: () =>
       request<Settings>(path, getAccessToken, {
         method: "PUT",
-        body: { azureSubscriptionId: subscription, devOpsOrganization: organization },
+        body: {
+          azureSubscriptionId: subscription,
+          devOpsOrganization: organization,
+          aiEndpoint,
+          aiDeployment,
+        },
       }),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: settingsKey }),
   });
@@ -86,7 +97,33 @@ function SettingsForm({ current }: { current: Settings | undefined }) {
       <p id="organization-help" className="muted">
         The name after dev.azure.com/
       </p>
+      <label htmlFor="ai-endpoint">Azure AI Foundry address</label>
+      <input
+        id="ai-endpoint"
+        type="url"
+        value={aiEndpoint}
+        maxLength={200}
+        autoComplete="off"
+        spellCheck={false}
+        aria-describedby="ai-help"
+        onChange={(event) => setAiEndpoint(event.target.value.trim())}
+      />
+      <p id="ai-help" className="muted">
+        Such as https://name.openai.azure.com. Madar signs in with its own identity, so there is no
+        key to enter.
+      </p>
+      <label htmlFor="ai-deployment">Model deployment</label>
+      <input
+        id="ai-deployment"
+        value={aiDeployment}
+        maxLength={64}
+        required={aiEndpoint !== ""}
+        autoComplete="off"
+        spellCheck={false}
+        onChange={(event) => setAiDeployment(event.target.value.trim())}
+      />
       <button type="submit" className="button" disabled={save.isPending}>
+        <Save aria-hidden="true" />
         Save settings
       </button>
       {save.isError && (
@@ -102,13 +139,21 @@ function SettingsForm({ current }: { current: Settings | undefined }) {
 function History({ entries }: { entries: Settings[] }) {
   return (
     <section className="history">
-      <h2>Change history</h2>
+      <h2>
+        <HistoryIcon aria-hidden="true" />
+        Change history
+      </h2>
       {entries.length === 0 && <p>No settings saved yet.</p>}
       <ol className="list">
         {entries.map((entry) => (
           <li key={entry.changedAt}>
             <strong>{entry.devOpsOrganization}</strong>
             <div>{entry.azureSubscriptionId}</div>
+            {entry.aiEndpoint && (
+              <div>
+                {entry.aiEndpoint}, {entry.aiDeployment}
+              </div>
+            )}
             <div className="muted">
               {new Date(entry.changedAt).toLocaleString()} by {entry.changedBy}
             </div>

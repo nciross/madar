@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using System.Threading.RateLimiting;
 using Madar.Api.Endpoints;
 using Madar.Api.Security;
@@ -5,6 +6,7 @@ using Madar.Application;
 using Madar.Application.Common;
 using Madar.Infrastructure;
 using Madar.Infrastructure.Persistence;
+using Madar.Infrastructure.Provisioning;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
@@ -12,10 +14,17 @@ using Microsoft.Identity.Web;
 
 var builder = WebApplication.CreateBuilder(args);
 
+if (args is ["provision-databases"])
+{
+    await DatabaseProvisioner.RunAsync(builder.Configuration, allowDatabasePassword: builder.Environment.IsDevelopment());
+    return;
+}
+
 builder.AddKeyVaultSecrets();
 
 builder.Services.AddApplication();
-builder.Services.AddInfrastructure(builder.Configuration);
+builder.Services.AddInfrastructure(builder.Configuration, allowDatabasePassword: builder.Environment.IsDevelopment());
+builder.Services.AddBuilding(builder.Configuration, builder.Environment.IsDevelopment());
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<ICurrentUser, HttpCurrentUser>();
 
@@ -26,8 +35,12 @@ builder.Services.AddAuthorizationBuilder()
     .SetFallbackPolicy(new AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build())
     .AddPolicy(Policies.Admin, policy => policy.RequireAuthenticatedUser().RequireRole(Policies.AdminRole));
 
+builder.Services.ConfigureHttpJsonOptions(options =>
+    options.SerializerOptions.Converters.Add(new JsonStringEnumConverter(allowIntegerValues: false)));
+builder.Services.Configure<RouteHandlerOptions>(options => options.ThrowOnBadRequest = false);
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<ValidationExceptionHandler>();
+builder.Services.AddExceptionHandler<DevOpsExceptionHandler>();
 builder.Services.AddHealthChecks().AddDbContextCheck<AppDbContext>();
 builder.Services.AddRateLimiter(options =>
 {
@@ -35,7 +48,7 @@ builder.Services.AddRateLimiter(options =>
     options.GlobalLimiter = PartitionedRateLimiter.Create<HttpContext, string>(context =>
         RateLimitPartition.GetFixedWindowLimiter(
             context.User.GetObjectId() ?? context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
-            _ => new FixedWindowRateLimiterOptions { PermitLimit = 100, Window = TimeSpan.FromMinutes(1) }));
+            _ => new FixedWindowRateLimiterOptions { PermitLimit = 300, Window = TimeSpan.FromMinutes(1) }));
 });
 
 var app = builder.Build();
@@ -57,7 +70,7 @@ app.UseAuthorization();
 app.MapHealthChecks("/health").AllowAnonymous();
 app.MapHealthChecks("/alive", new() { Predicate = _ => false }).AllowAnonymous();
 app.MapClientConfig();
-app.MapAdministration();
+app.MapFeatures();
 app.MapFallbackToFile("index.html").AllowAnonymous();
 
 // The deployment runs the same image with "migrate" before it starts the new version.

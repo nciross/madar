@@ -20,6 +20,11 @@ public sealed class ListPlatformSettingsHandler(IAppDbContext db)
             .OrderByDescending(settings => settings.ChangedAt)
             .Take(PageSize)
             .Select(settings => new PlatformSettingsDto(
-                settings.AzureSubscriptionId, settings.DevOpsOrganization, settings.ChangedBy, settings.ChangedAt))
+                settings.AzureSubscriptionId,
+                settings.DevOpsOrganization,
+                settings.AiEndpoint,
+                settings.AiDeployment,
+                settings.ChangedBy,
+                settings.ChangedAt))
             .ToListAsync(cancellationToken);
 }

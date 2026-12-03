@@ -28,3 +28,10 @@ test("shows the first validation message", async () => {
   expect(error).toBeInstanceOf(ApiError);
   expect((error as ApiError).message).toBe("Text is too long.");
 });
+
+test("accepts an answer without a body", async () => {
+  globalThis.fetch = mock(() =>
+    Promise.resolve(new Response(null, { status: 202 })),
+  ) as unknown as typeof fetch;
+  expect(await request<void>("/api/x", token, { method: "POST", body: {} })).toBeUndefined();
+});

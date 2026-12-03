@@ -5,6 +5,7 @@ obj/
 node_modules/
 dist/
 wwwroot/
+src/web/public/preview/frame.js
 .env
 .env.*
 *.pfx

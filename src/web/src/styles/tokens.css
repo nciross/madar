@@ -1,19 +1,39 @@
 :root {
-  --color-primary: #0f5c4d;
-  --color-primary-strong: #0a4439;
+  color-scheme: light;
+
+  --color-background: #f7f5f9;
+  --color-surface: #ffffff;
+  --color-header: #7d4f93;
+  --color-on-header: #ffffff;
+  --color-text: #231a2b;
+  --color-text-muted: #5f5468;
+  --color-line: #ded7e4;
+  --color-border: #8d7f97;
+  --color-primary: #6d3f85;
+  --color-primary-strong: #54306a;
   --color-on-primary: #ffffff;
-  --color-background: #ffffff;
-  --color-surface: #f3f6f5;
-  --color-text: #16201d;
-  --color-text-muted: #4d5b56;
-  --color-border: #7a8984;
+  --color-selected: #f0e6f5;
+  --color-live-tint: #e3f0fb;
+  --color-live-ink: #1f5a8a;
+  --color-agent-tint: #fbe6f0;
+  --color-agent-ink: #93305f;
   --color-danger: #b3261e;
 
+  --color-sky: #2b1636;
+  --color-sky-text: #f5eefa;
+  --color-sky-dust: #c9b3d6;
+  --color-app: #ffc857;
+  --color-agent: #f2a0c4;
+
+  --font-brand: "Reem Kufi Variable", system-ui, sans-serif;
   --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   --space-sm: 8px;
   --space-md: 16px;
   --space-lg: 24px;
-  --radius: 8px;
+  --space-xl: 40px;
+  --radius: 10px;
+  --shadow: 0 1px 2px rgb(35 26 43 / 6%), 0 8px 24px rgb(35 26 43 / 6%);
   --target: 44px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }

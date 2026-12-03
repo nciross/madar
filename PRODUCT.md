@@ -32,8 +32,10 @@ A software factory that looks like a chat-and-preview builder but gives every ap
 
 - Create an app or an agent with a name and description. Agents are configured as a visual workflow, as in n8n.
 - Pitch an idea with text, animation and photo templates, and request votes. Both are optional and never block building.
-- Build by chatting with an agent beside a live preview.
+- Build by chatting with an agent beside a live preview, with the code, board and pipelines of the app one click away. No technical setup.
 - Administrators configure the Azure subscription and the Azure DevOps organization in an administration panel. Every change is kept with its author.
+- People see only their own projects and those a colleague shared with them. The owner decides who.
+- After sign-in, people land on their workspace: my dashboard, in progress, live, my projects, favorites, and shared with me.
 - See the repository, board and pipeline.
 - Apps deploy to test when their owner decides. Madar itself is delivered to production on every merge.
 - From idea to pull request: a spec, then one Azure Boards ticket per task, implemented one by one, each with a pull request that closes its ticket.
@@ -42,7 +44,9 @@ A software factory that looks like a chat-and-preview builder but gives every ap
 
 ## Brand Commitments
 
-The name is Madar. No logo, voice or palette has been chosen.
+- The name Madar means *orbit* in Arabic. The logo is a star with a satellite on its orbit.
+- The interface looks like an enterprise app, with a mauve header and switches instead of radio buttons. The galaxy is an optional view.
+- The owner rejected green and a dark galaxy as the main design.
 
 ## Evidence on Hand
 

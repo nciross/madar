@@ -60,6 +60,24 @@ public sealed class AdministrationTests : IDisposable
         Assert.Empty(await Saved());
     }
 
+    [Theory]
+    [InlineData("https://name.openai.azure.com", "gpt", HttpStatusCode.OK)]
+    [InlineData("", "", HttpStatusCode.OK)]
+    [InlineData("http://name.openai.azure.com", "gpt", HttpStatusCode.BadRequest)]
+    [InlineData("https://evil.example/.openai.azure.com", "gpt", HttpStatusCode.BadRequest)]
+    [InlineData("https://name.openai.azure.com.evil.example", "gpt", HttpStatusCode.BadRequest)]
+    [InlineData("https://user@name.openai.azure.com", "gpt", HttpStatusCode.BadRequest)]
+    [InlineData("https://name.openai.azure.com", "", HttpStatusCode.BadRequest)]
+    public async Task The_ai_connection_must_be_an_azure_resource(string endpoint, string deployment, HttpStatusCode expected)
+    {
+        using var response = await Admin.PutAsJsonAsync(
+            Url,
+            new { azureSubscriptionId = Subscription, devOpsOrganization = "contoso", aiEndpoint = endpoint, aiDeployment = deployment },
+            Cancellation);
+
+        Assert.Equal(expected, response.StatusCode);
+    }
+
     [Fact]
     public async Task An_empty_subscription_is_rejected()
     {

@@ -1,6 +1,9 @@
 using System.Net.Http.Headers;
 using System.Security.Claims;
 using System.Security.Cryptography;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using Madar.Application.Building;
 using Madar.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Hosting;
@@ -22,8 +25,15 @@ public sealed class TestApp : WebApplicationFactory<Program>
     private const string ClientId = "00000000-0000-0000-0000-000000000002";
     private const string Issuer = $"https://login.microsoftonline.com/{TenantId}/v2.0";
 
+    public static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web)
+    {
+        Converters = { new JsonStringEnumConverter() },
+    };
+
     private readonly RsaSecurityKey _key = new(RSA.Create(2048));
     private readonly string _database = Guid.NewGuid().ToString();
+
+    public ScriptedModel Model { get; } = new();
 
     public HttpClient ClientFor(string userId, params string[] roles) =>
         ClientWithToken(Token(_key, ClientId, userId, roles));
@@ -39,9 +49,12 @@ public sealed class TestApp : WebApplicationFactory<Program>
         .UseSetting("AzureAd:TenantId", TenantId)
         .UseSetting("AzureAd:ClientId", ClientId)
         .UseSetting("ConnectionStrings:appdb", "Host=unused")
+        .UseSetting("DevOps:Mode", "Local")
+        .UseSetting("DevOps:LocalPath", Path.Combine(Path.GetTempPath(), "madar-tests", _database))
         .ConfigureServices(services =>
         {
             services.RemoveAllOptions();
+            services.AddSingleton<IChatModel>(Model);
             services.AddDbContext<AppDbContext>(options => options.UseInMemoryDatabase(_database));
             services.PostConfigure<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme, options =>
             {
@@ -63,6 +76,8 @@ public sealed class TestApp : WebApplicationFactory<Program>
             Subject = new ClaimsIdentity(
                 roles.Select(role => new Claim("roles", role))
                     .Append(new Claim("oid", userId))
+                    .Append(new Claim("name", userId))
+                    .Append(new Claim("preferred_username", $"{userId}@example.com"))
                     .Append(new Claim("tid", TenantId))
                     .Append(new Claim("ver", "2.0"))
                     .Append(new Claim("scp", "access_as_user"))),

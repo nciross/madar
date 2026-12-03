@@ -29,5 +29,7 @@ export async function request<T>(
     throw new ApiError(response.status, details[0] ?? problem.title ?? "The request failed.");
   }
 
-  return (await response.json()) as T;
+  // Some answers have no body.
+  const text = await response.text();
+  return (text ? JSON.parse(text) : undefined) as T;
 }

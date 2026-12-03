@@ -23,7 +23,7 @@ Every employee in the enterprise can build an app, from idea to deployment, with
 |---|---|
 | Ideas | Pitch from templates, votes |
 | App creation | Two Azure DevOps repositories through the API (code and GitOps), database schema, pipelines |
-| Builder | Agent that builds, backed by Azure AI Foundry; live preview |
+| Builder | Chat, live preview, code, board, pipelines and deployment in one page, backed by Azure AI Foundry |
 | Agents | Visual workflow editor for agent configuration, as in n8n |
 | Delivery | A ticket and a pull request per task, pipeline, deployment to test |
 | Administration | Azure subscription and Azure DevOps organization, with change history |
@@ -33,7 +33,11 @@ Every employee in the enterprise can build an app, from idea to deployment, with
 ## Technical rules (decided)
 
 - .NET, React with TypeScript, Bun, EF Core, PostgreSQL and Aspire for Madar and for every app
-- All secrets in Azure Key Vault
+- No passwords between Azure services: managed identities for PostgreSQL, Key Vault and the registry. A secret that cannot be avoided goes in Key Vault.
+- Infrastructure as code creates everything, including the Entra app registration for SSO
+- Madar looks like an enterprise app, with a mauve header and switches instead of radio buttons. The galaxy, where each star is an app or an agent, is an optional view (assumed: the owner rejected it as the main design)
+- People see only their own projects and those shared with them
+- The page after sign-in is a workspace: my dashboard, in progress, live, my projects, favorites, shared with me
 - One template repository, `madar-template`, versioned with tags
 - Two repositories per project, code and GitOps. Madar follows exactly the same structure.
 - .NET for everything; Rust was considered and not chosen
@@ -49,7 +53,11 @@ Every employee in the enterprise can build an app, from idea to deployment, with
 ## Assumed
 
 - **Hosting: Azure Container Apps.** The recommendation was followed by a "yes" that may have answered something else. The GitOps template uses it. Deployment is run by a pipeline when a pull request merges in the GitOps repository.
-- **Bicep** for infrastructure as code. The owner asked for the best choice; the GitOps template uses it.
+- **Bicep** for infrastructure as code. The owner asked for the best choice, then asked why not Terraform. Bicep needs no state file and covers the Entra app registrations. Terraform would be better only if Azure DevOps objects should be declared as code too.
+- **Region**: France Central, except the database in North Europe, because France Central refused its smallest size and West Europe takes no new customers.
+- **Cost first**: no private network (it adds a load balancer and public IP addresses), smallest database, scale to zero. The database has a public endpoint open to Azure services, with Entra sign-in only and TLS required. Revisit before real company data.
+- **Scale to zero and the builder**: a run is interrupted if nobody has Madar open for several minutes.
+- **Live** is set by the project's owner until deployments exist and can set it.
 
 ## Proposed
 
@@ -67,7 +75,7 @@ Every employee in the enterprise can build an app, from idea to deployment, with
 2. **Agents**: what runs an agent's workflow? Proposed: the workflow is a versioned JSON file in the agent's code repository, executed by a .NET engine that the template provides, calling Azure AI Foundry. That gives agents the same two repositories, tickets and pull requests as apps. Embedding n8n itself would break the one-stack rule and needs a license check.
 3. **Database**: does Madar share the apps' database in its own schema, or have a separate one?
 4. **Production for apps**: they stop at test. Who approves production, and how?
-5. **Voting**: who can vote, and does the vote count change anything besides visibility?
+5. **Voting**: projects are private unless shared, so can only people it is shared with vote? Otherwise who can vote, and does the vote count change anything besides visibility?
 6. **Azure DevOps layout**: one project with many repositories, or a project per app? This drives board and permission design.
 7. **Agent scope**: which Azure AI Foundry models, and what budget per app?
 

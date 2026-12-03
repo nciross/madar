@@ -7,6 +7,7 @@ var database = builder.AddPostgres("postgres")
 
 var api = builder.AddProject<Projects.Madar_Api>("api")
     .WithEnvironment("ApplyMigrations", "true")
+    .WithEnvironment("DevOps__Mode", "Local")
     .WithReference(database)
     .WaitFor(database)
     .WithHttpHealthCheck("/health");
