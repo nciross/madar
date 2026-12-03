@@ -21,6 +21,10 @@ variables:
     value: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
   - name: targetEnvironment # prod delivers every merge; test waits for the owner
     value: prod
+  - name: sonarOrganization # SonarQube Cloud organization key. Empty skips the analysis.
+    value: ''
+  - name: sonarProject
+    value: madar
 
 resources:
   repositories:
@@ -152,6 +156,50 @@ jobs:
           echo "##vso[task.logissue type=error]The model changed without a migration."
           exit 1
         displayName: Refuse a missing migration
+
+  # Sends Madar's code to SonarQube Cloud and fails on its quality gate. The job holds the analysis
+  # token, read from the pipeline vault, so it builds the code but never runs or tests it.
+  - job: quality
+    dependsOn: verify
+    condition: and(succeeded(), ne(variables.sonarOrganization, ''))
+    steps:
+      - checkout: self
+        fetchDepth: 0 # blame information for new code
+        persistCredentials: false
+
+      - task: UseDotNet@2
+        displayName: Install .NET
+        inputs:
+          useGlobalJson: true
+
+      - task: AzureCLI@2
+        displayName: Read the analysis token
+        inputs:
+          azureSubscription: madar-quality
+          scriptType: bash
+          scriptLocation: inlineScript
+          inlineScript: |
+            set -euo pipefail
+            token=$(az keyvault secret show --vault-name "$(pipelineVaultName)" --name sonar-token --query value --output tsv)
+            echo "##vso[task.setvariable variable=sonarToken;issecret=true]$token"
+
+      - script: |
+          set -euo pipefail
+          review=()
+          if [ "$BUILD_REASON" = PullRequest ]; then
+            review=("/d:sonar.pullrequest.key=$SYSTEM_PULLREQUEST_PULLREQUESTID"
+              "/d:sonar.pullrequest.branch=${SYSTEM_PULLREQUEST_SOURCEBRANCH#refs/heads/}"
+              "/d:sonar.pullrequest.base=${SYSTEM_PULLREQUEST_TARGETBRANCH#refs/heads/}")
+          fi
+          dotnet tool restore
+          dotnet sonarscanner begin /k:"$(sonarProject)" /o:"$(sonarOrganization)" \
+            /d:sonar.host.url=https://sonarcloud.io /d:sonar.token="$SONAR_TOKEN" /d:sonar.qualitygate.wait=true \
+            /d:sonar.exclusions="**/Persistence/Migrations/**,src/web/public/preview/**" "${review[@]}"
+          dotnet build --configuration Release --no-incremental
+          dotnet sonarscanner end /d:sonar.token="$SONAR_TOKEN"
+        displayName: Analyse
+        env:
+          SONAR_TOKEN: $(sonarToken)
 
   - job: publish
     dependsOn: verify
