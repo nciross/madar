@@ -155,6 +155,12 @@ public sealed partial class AzureDevOps(
         IReadOnlyList<FileChange> changes,
         CancellationToken cancellationToken)
     {
+        // A retried build finds the pull request it opened before, and continues with that one.
+        if (await FindOpenPullRequestAsync(slug, branch, cancellationToken) is { } open)
+        {
+            return ToPullRequest(slug, open, [], await RootAsync(cancellationToken));
+        }
+
         var existing = (await ListPathsAsync(slug, cancellationToken)).ToHashSet(StringComparer.Ordinal);
         var refs = await CallAsync(
             HttpMethod.Get, $"{Repository(slug, "/refs")}?filter=heads/main&{Version}", null, cancellationToken);
@@ -175,28 +181,32 @@ public sealed partial class AzureDevOps(
             workItemRefs = new[] { new { id = workItemId.ToString(System.Globalization.CultureInfo.InvariantCulture) } },
         }, cancellationToken);
 
-        // Azure DevOps can ignore workItemRefs. The link on the work item is what CI checks and what
-        // closes the work item when the pull request completes.
+        // Azure DevOps sometimes ignores workItemRefs and sometimes honours them. The link on the work
+        // item is what CI checks and what closes the work item, so it is added when it is missing:
+        // adding it twice is refused.
         var repository = pull["repository"]!;
-        await CallAsync(
-            HttpMethod.Patch,
-            $"wit/workitems/{workItemId}?{Version}",
-            new[]
-            {
-                new
+        var link = $"vstfs:///Git/PullRequestId/{repository["project"]!["id"]}%2F{repository["id"]}%2F{pull["pullRequestId"]}";
+        var item = await CallAsync(
+            HttpMethod.Get, $"wit/workitems/{workItemId}?$expand=relations&{Version}", null, cancellationToken);
+        var linked = (item["relations"]?.AsArray() ?? [])
+            .Any(relation => string.Equals(relation?["url"]?.GetValue<string>(), link, StringComparison.OrdinalIgnoreCase));
+        if (!linked)
+        {
+            await CallAsync(
+                HttpMethod.Patch,
+                $"wit/workitems/{workItemId}?{Version}",
+                new[]
                 {
-                    op = "add",
-                    path = "/relations/-",
-                    value = new
+                    new
                     {
-                        rel = "ArtifactLink",
-                        url = $"vstfs:///Git/PullRequestId/{repository["project"]!["id"]}%2F{repository["id"]}%2F{pull["pullRequestId"]}",
-                        attributes = new { name = "Pull Request" },
+                        op = "add",
+                        path = "/relations/-",
+                        value = new { rel = "ArtifactLink", url = link, attributes = new { name = "Pull Request" } },
                     },
                 },
-            },
-            cancellationToken,
-            "application/json-patch+json");
+                cancellationToken,
+                "application/json-patch+json");
+        }
 
         // Completes by itself once the branch policies pass, and closes the work item.
         await CallAsync(
@@ -380,10 +390,17 @@ public sealed partial class AzureDevOps(
             ["environment"] = "test",
             ["appRoles"] = new JsonArray(),
         });
+        // A registration already waiting for review is not opened again, nor given a second work item.
+        var branch = $"register/{slug}";
+        if (await FindOpenPullRequestAsync(options.PlatformRepository, branch, cancellationToken) is not null)
+        {
+            return;
+        }
+
         var item = await CreateAsync(slug, $"Register {slug}", "Create its identity, schema and sign-in.", cancellationToken);
         await OpenPullRequestAsync(
             options.PlatformRepository,
-            $"register/{slug}",
+            branch,
             $"Register {slug}",
             item.Id,
             [new(path, projects.ToJsonString(Indented) + "\n")],
@@ -426,6 +443,17 @@ public sealed partial class AzureDevOps(
 
     private static string PlainText(string? html) =>
         WebUtility.HtmlDecode(Tags().Replace(html ?? string.Empty, " ")).Trim();
+
+    private async Task<JsonNode?> FindOpenPullRequestAsync(string slug, string branch, CancellationToken cancellationToken)
+    {
+        var source = Uri.EscapeDataString($"refs/heads/{branch}");
+        var pulls = await CallAsync(
+            HttpMethod.Get,
+            $"{Repository(slug, "/pullrequests")}?searchCriteria.sourceRefName={source}&searchCriteria.status=active&{Version}",
+            null,
+            cancellationToken);
+        return Values(pulls).FirstOrDefault();
+    }
 
     private static PullRequest ToPullRequest(string slug, JsonNode pull, IReadOnlyList<string> problems, string root)
     {
@@ -579,7 +607,7 @@ public sealed partial class AzureDevOps(
         return (await response.Content.ReadFromJsonAsync<JsonNode>(cancellationToken))!;
     }
 
-    private static Task<bool> SucceededAsync(HttpResponseMessage response, CancellationToken cancellationToken)
+    private static async Task<bool> SucceededAsync(HttpResponseMessage response, CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
 
@@ -590,9 +618,29 @@ public sealed partial class AzureDevOps(
             throw new DevOpsException("Madar does not have access to the Azure DevOps organization.");
         }
 
-        return response.IsSuccessStatusCode
-            ? Task.FromResult(true)
-            : throw new DevOpsException($"Azure DevOps refused the request ({(int)response.StatusCode}).");
+        if (response.IsSuccessStatusCode)
+        {
+            return true;
+        }
+
+        // Its own explanation says what to fix; the status code alone does not.
+        var reason = await ReasonAsync(response, cancellationToken);
+        throw new DevOpsException(
+            $"Azure DevOps refused the request ({(int)response.StatusCode}){(reason is null ? "." : $": {reason}")}");
+    }
+
+    private static async Task<string?> ReasonAsync(HttpResponseMessage response, CancellationToken cancellationToken)
+    {
+        try
+        {
+            var body = await response.Content.ReadFromJsonAsync<JsonNode>(cancellationToken);
+            var message = body?["message"]?.GetValue<string>();
+            return string.IsNullOrWhiteSpace(message) ? null : message.Length > 300 ? $"{message[..300]}…" : message;
+        }
+        catch (Exception exception) when (exception is JsonException or InvalidOperationException or NotSupportedException)
+        {
+            return null;
+        }
     }
 
     [GeneratedRegex("<[^>]+>")]
