@@ -4,6 +4,7 @@ import { lazy, Suspense, useEffect } from "react";
 import { AdminPage } from "../admin/AdminPage";
 import { Logo } from "../brand/Logo";
 import { Skeleton } from "../ui/Skeleton";
+import { ThemeSwitch } from "../ui/Theme";
 import { Toasts } from "../ui/Toasts";
 import { Workspace } from "../workspace/Workspace";
 import { Avatar } from "./Avatar";
@@ -61,6 +62,7 @@ function SignedIn() {
             </Link>
           </nav>
         )}
+        <ThemeSwitch />
         <span className="who">
           {account?.name && <Avatar name={account.name} />}
           <span className="who-name">{account?.name}</span>

@@ -4,9 +4,13 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./app/App";
 import { createAuth } from "./app/auth";
+import { applyTheme } from "./ui/Theme";
 import "@fontsource-variable/reem-kufi";
 import "./styles/tokens.css";
 import "./styles/app.css";
+
+// Before the first render, so a chosen theme never flashes the other one.
+applyTheme();
 
 const root = document.getElementById("root");
 if (!root) {

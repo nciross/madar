@@ -1,30 +1,41 @@
 ---
 name: Madar
-description: A sober enterprise workspace with a mauve header.
+description: The enterprise's application factory, in zellige and gold.
 colors:
-  background: "#f7f5f9"
-  surface: "#ffffff"
-  header: "#7d4f93"
-  on-header: "#ffffff"
-  text: "#231a2b"
-  text-muted: "#5f5468"
-  line: "#ded7e4"
-  border: "#8d7f97"
-  primary: "#6d3f85"
-  primary-strong: "#54306a"
-  on-primary: "#ffffff"
-  selected: "#f0e6f5"
-  live-tint: "#e3f0fb"
-  live-ink: "#1f5a8a"
-  agent-tint: "#fbe6f0"
-  agent-ink: "#93305f"
+  lime-wash: "#eef1f5"
+  tile-white: "#ffffff"
+  wash-raised: "#f5f7fa"
+  ink: "#1b1f2e"
+  ink-muted: "#535a6c"
+  hairline: "#d8dde7"
+  control-edge: "#7d8597"
+  indigo-rail: "#1c2a52"
+  rail-active: "#2c3d71"
+  cobalt: "#2f4a8a"
+  wash-selected: "#e2e8f4"
+  gold: "#c8952a"
+  gold-strong: "#b07f1a"
+  on-gold: "#221804"
+  terracotta: "#b4533a"
   danger: "#b3261e"
-  sky: "#2b1636"
-  sky-text: "#f5eefa"
-  sky-dust: "#c9b3d6"
-  app: "#ffc857"
-  agent: "#f2a0c4"
+  night-ground: "#0e1424"
+  night-tile: "#161e36"
+  night-raised: "#1b2443"
+  night-ink: "#ece6d8"
+  night-ink-muted: "#a9b0c6"
+  night-hairline: "#28325a"
+  night-rail: "#0a1020"
+  night-cobalt: "#a9bff2"
+  night-gold: "#e8c46c"
+  sky: "#12172e"
+  galaxy-gold: "#f2c35b"
 typography:
+  display:
+    fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontSize: "clamp(1.75rem, 2.4vw + 1rem, 2.375rem)"
+    fontWeight: 600
+    lineHeight: 1.2
+    letterSpacing: "-0.015em"
   headline:
     fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
     fontSize: "1.75rem"
@@ -40,95 +51,161 @@ typography:
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.5
+  label:
+    fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 400
+    lineHeight: 1.5
+  wordmark:
+    fontFamily: "Reem Kufi Variable, system-ui, sans-serif"
+    fontSize: "1.375rem"
+    fontWeight: 600
+    lineHeight: 1
 rounded:
   md: "10px"
+  box: "14px"
 spacing:
   sm: "8px"
   md: "16px"
   lg: "24px"
   xl: "40px"
 components:
-  header:
-    backgroundColor: "{colors.header}"
-    textColor: "{colors.on-header}"
-  button:
-    backgroundColor: "{colors.primary}"
-    textColor: "{colors.on-primary}"
+  button-primary:
+    backgroundColor: "{colors.gold}"
+    textColor: "{colors.on-gold}"
     rounded: "{rounded.md}"
     padding: "0 16px"
     height: "44px"
-  button-hover:
-    backgroundColor: "{colors.primary-strong}"
+  button-primary-hover:
+    backgroundColor: "{colors.gold-strong}"
   button-quiet:
-    textColor: "{colors.primary}"
-    height: "44px"
-  panel:
-    backgroundColor: "{colors.surface}"
+    textColor: "{colors.cobalt}"
     rounded: "{rounded.md}"
-    padding: "24px"
-  row-selected:
-    backgroundColor: "{colors.selected}"
+    padding: "0 16px"
+    height: "44px"
+  idea-box:
+    backgroundColor: "{colors.tile-white}"
+    rounded: "{rounded.box}"
+    padding: "16px"
+  rail:
+    backgroundColor: "{colors.indigo-rail}"
+    textColor: "{colors.tile-white}"
+  input:
+    backgroundColor: "{colors.tile-white}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.md}"
+    height: "44px"
 ---
 
 # Design System: Madar
 
 ## Overview
 
-An enterprise work tool: familiar, quiet and quick to scan. The owner asked for an enterprise look with a mauve header and rejected an earlier dark galaxy interface. The galaxy remains only as an optional view.
+**Creative North Star: "Zellige and gold"**
+
+Every app is one tile of the same pattern: its own colours, one shared geometry. Madar is where employees turn an idea into an app, and every app is built the same way. The interface says so with one motif, the eight-pointed khatam star of the logo, which fills point by point as an app moves through its five stages: idea, questions, build, test, production.
+
+It is a working tool first. A person should know where everything is before noticing the world, which enters through four things only: the indigo shell, golden actions, hairline-ruled lists, and the star. The galaxy that forms on the sign-in page is the one authored moment. Each person chooses a light, dark or system theme; every colour is defined once with both values.
+
+The owner rejected mauve and asked for golden buttons and a dark theme alongside the light one.
+
+**Key Characteristics:**
+- An indigo shell, the same in both themes: the top bar and the workspace rail.
+- Gold for actions and for the star, nothing else.
+- Lists as hairline-ruled rows, not stacks of cards.
+- The khatam star as the only motif.
 
 ## Colors
 
+Restrained: a cool lime-wash ground, tile-white surfaces, an indigo shell, gold actions, terracotta as the one second accent. Each token pairs a light and a dark value through `light-dark()`.
+
 ### Primary
-- **Mauve** (#7d4f93): the header, and nothing else at that size.
-- **Deep Mauve** (#6d3f85): buttons, switches that are on, links, focus.
+- **Saffron Gold** (gold; night-gold in dark): every primary action button, the Start of the idea box, and the filled points of the star. Its text is the near-black on-gold.
+- **Zellige Indigo** (indigo-rail; night-rail in dark): the top bar and the workspace rail, in both themes, and the core of the star.
+
+### Secondary
+- **Cobalt Glaze** (cobalt; night-cobalt in dark): links, quiet buttons, icons, focus rings, and the person's own chat messages.
+
+### Tertiary
+- **Terracotta** (terracotta): the core of the star once an app is in production, and agent icons.
 
 ### Neutral
-- Pale mauve-gray ground (#f7f5f9), white surfaces, thin lines (#ded7e4). Control borders are darker (#8d7f97) so they reach 3:1.
-- The dark sky colors belong to the galaxy view.
+- **Lime Wash** (lime-wash; night-ground): the page ground.
+- **Tile White** (tile-white; night-tile): surfaces: the idea box, panels, tables, inputs.
+- **Ink** (ink; night-ink) and **Muted Ink** (ink-muted; night-ink-muted): text, at 4.5:1 or more on every surface.
+- **Hairline** (hairline; night-hairline): rules between rows and around surfaces. **Control Edge** (control-edge): input borders at 3:1.
+
+### Named Rules
+**The Gold Is Earned Rule.** Gold marks what the person does next and how far an app has come: action buttons and the star. Never text, never decoration, never a background region.
+
+**The Same Shell Rule.** The indigo top bar and rail do not change with the theme; only the work area does.
 
 ## Typography
 
-The device's system font. Reem Kufi appears only in the Madar wordmark.
+**Body Font:** the device's system font (system-ui, Segoe UI, Roboto).
+**Wordmark:** Reem Kufi, only in the Madar wordmark.
+
+**Character:** a working tool's voice: the system face at a clear scale, with one larger, tighter line for the home question.
+
+### Hierarchy
+- **Display** (600, clamp 1.75rem to 2.375rem, 1.2, -0.015em): the home question, "What should we build, <name>?", centred.
+- **Headline** (600, 1.75rem, 1.2): page titles.
+- **Title** (600, 1.25rem, 1.3): section titles, led by an icon in cobalt.
+- **Body** (400, 1rem, 1.5): everything read; paragraphs avoid a lone last word (`text-wrap: pretty`).
+- **Label** (400, 0.875rem): hints, dates, captions, stage names.
 
 ## Layout
 
-Mobile first. Mauve header, workspace menu, page title with one main action, then the lists. The menu is a row that scrolls on a phone and a column from 60rem. A chosen project opens in a panel: beside the lists from 80rem, a drawer over them below that. Tables follow the width of their own area: columns from 44rem, short blocks below that.
+Mobile first. The workspace is the indigo rail and a work area; from 60rem the rail sits on the left at 15rem, below that it scrolls across the top. The home block is centred at 56rem: the question, the idea box, then the five-stage strip. The project panel sits beside the lists from 80rem and is a drawer with a backdrop below that. The builder puts the chat beside the preview from 60rem and switches between them on a phone.
+
+Spacing is one eight-point scale (8, 16, 24, 40px), the same grid as the star's geometry. Groups are tight (8px), sections generous (40px).
 
 ## Elevation & Depth
 
-Surfaces are white with a thin line and one soft shadow. The drawer casts a deeper one to the side it came from.
+Light theme: surfaces lift with one soft shadow (`0 1px 2px rgb(28 42 82 / 6%), 0 10px 28px rgb(28 42 82 / 8%)`) on the idea box and panels only. Dark theme: depth comes from the surface colours, with a one-pixel edge (`0 1px 0 rgb(0 0 0 / 40%)`) instead of a cast shadow. Lists and tables carry no shadow.
+
+**The Flat Lists Rule.** Rows are separated by hairlines, never lifted.
 
 ## Shapes
 
-Controls and surfaces use a 10px radius. In lists, an app is a window icon on mauve and an agent a robot icon on rose. In the galaxy, an app is an eight-pointed star and an agent the same star with a companion.
+Gently rounded controls and surfaces (10px); the idea box is a touch softer (14px). Stage stars, avatars and switch thumbs are the only round or star shapes.
 
 ## Components
 
-- **Switch**: for every choice between two states, with both states named when on and off are not enough (App, Agent). Radio buttons are not used.
-- **Table**: the default view of projects. The name opens the project.
-- **Dashboard**: the latest five of each section, with a link to the rest. No counters or charts without a decision behind them.
-- **Favorite**: a bookmark, outlined or filled, with a pressed state.
-- **Status**: an icon and a word, mauve for in progress and blue for live. Never color alone.
-- **Panel**: create form, or a project's facts and sharing.
-- **Builder**: conversation on the left, one view at a time on the right. On a phone the view follows the conversation. A notice states when nothing is connected.
-- **Galaxy view**: optional, off by default, inside its own dark surface.
-- **Icons**: Lucide only, one stroke, 20px. Decorative beside a label; an icon-only button has an accessible name.
-- **Logo**: star, tilted orbit, satellite. The satellite travels once when the page opens.
+### Buttons
+- **Primary:** gold with near-black text, 44px tall, 10px radius, bold; the darker gold on hover; a 3px cobalt focus ring.
+- **Quiet:** cobalt text on no background, the selected wash on hover.
+- **Disabled:** 60% opacity.
 
-### Motion
+### Idea Box
+Tile-white, 14px radius, soft shadow; its border turns gold while it has focus. A borderless 1.125rem textarea, then the App/Agent segmented choice on a tinted well, a one-line hint, and the golden Start at the right edge.
 
-One authored moment: the galaxy forms on the sign-in page. Everywhere else motion shows state and lasts 120 to 320ms:
+### Inputs / Fields
+Tile-white, control-edge border (3:1), 10px radius, 44px tall; the border turns cobalt on hover.
 
-- The menu marker slides to the chosen section and the page cross-fades (view transitions).
-- Rows arrive in order, at most 120ms apart in total. The panel slides in. A new project's row lights up.
-- A bookmark pops only when clicked; a count lights up only when it changes.
-- Loading shows placeholder rows.
+### Navigation
+The top bar is indigo in both themes: wordmark, the administrator's menu, the theme switch, the person, quiet Sign out. The workspace rail continues it below: muted labels, the current item white on a lighter indigo marker that slides between items.
 
-With reduced motion nothing travels; color and opacity still confirm what happened.
+### Theme Switch
+Three choices, Light, Dark and System, as a segmented control with icons; on a phone the icons alone, with the names kept for screen readers. The choice is kept on the device; System follows it.
+
+### Stage Star
+The khatam star: eight gold-outlined points around an indigo core. It fills one, two, four, six and eight points for idea, questions, build, test and production, each point easing in with a 40ms stagger; in production the core turns terracotta. It leads every app row and the status badge, with a text label beside it.
+
+### Lists and Tables
+Hairline-ruled rows on the ground; tables keep a thin frame on a tile surface and become stacked cards of facts below 44rem.
 
 ## Do's and Don'ts
 
-- Do keep text at 4.5:1 and control borders at 3:1.
-- Do honor reduced motion.
-- Don't use radio buttons, green, gradient text, purple gradients or decorative shadows.
-- Don't make anything reachable only through the galaxy.
+### Do:
+- **Do** use gold (gold, night-gold) only for primary actions and the star.
+- **Do** pair the star with words: a stage is never shown by the star alone.
+- **Do** define every new colour once with `light-dark()`, and check it at 4.5:1 for text and 3:1 for control edges in both themes.
+- **Do** keep the galaxy on the sign-in page, and in the optional galaxy view, with its golden core.
+
+### Don't:
+- **Don't** use mauve, purple gradients or gradient text.
+- **Don't** spread the zellige pattern beyond the star and the sign-in galaxy.
+- **Don't** fake material: no bevels, embossing or glazed edges in CSS.
+- **Don't** box each list item in its own card.
+- **Don't** make anything reachable only through the galaxy.

@@ -1,7 +1,7 @@
 import { LayoutDashboard, Plus } from "lucide-react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Link, navigate, usePath } from "../app/navigation";
-import { CreateProject } from "../projects/CreateProject";
+import { CreateProject, type Draft } from "../projects/CreateProject";
 import { ProjectDetails } from "../projects/ProjectDetails";
 import type { Project } from "../projects/types";
 import { useProjects, useRefreshProjects } from "../projects/useProjects";
@@ -15,6 +15,7 @@ export function Workspace({ userName }: { userName: string | undefined }) {
   const projects = useProjects();
   const refresh = useRefreshProjects();
   const [creating, setCreating] = useState(false);
+  const [draft, setDraft] = useState<Draft>();
   const [selectedId, setSelectedId] = useState<string>();
   const [bornId, setBornId] = useState<string>();
 
@@ -54,7 +55,14 @@ export function Workspace({ userName }: { userName: string | undefined }) {
 
   function close() {
     setCreating(false);
+    setDraft(undefined);
     setSelectedId(undefined);
+  }
+
+  function start(idea?: Draft) {
+    setSelectedId(undefined);
+    setDraft(idea);
+    setCreating(true);
   }
 
   // A panel left open would cover the section just chosen on a small screen.
@@ -89,13 +97,16 @@ export function Workspace({ userName }: { userName: string | undefined }) {
       </nav>
 
       <main className="workspace-main">
-        <header className="page-header" inert={panelOpen && drawer}>
-          <h1>{section?.title ?? (firstName ? `Welcome, ${firstName}` : "My dashboard")}</h1>
-          <button type="button" className="button" onClick={() => setCreating(true)}>
-            <Plus aria-hidden="true" />
-            New project
-          </button>
-        </header>
+        {/* The home page opens with the idea box instead; section pages keep their title. */}
+        {section && (
+          <header className="page-header" inert={panelOpen && drawer}>
+            <h1>{section.title}</h1>
+            <button type="button" className="button" onClick={() => start()}>
+              <Plus aria-hidden="true" />
+              New project
+            </button>
+          </header>
+        )}
 
         <div className={panelOpen ? "split split-open" : "split"}>
           <div className="content" inert={panelOpen && drawer}>
@@ -117,6 +128,8 @@ export function Workspace({ userName }: { userName: string | undefined }) {
                 />
               ) : (
                 <Dashboard
+                  firstName={firstName}
+                  onStart={start}
                   projects={all}
                   selectedId={selectedId}
                   bornId={bornId}
@@ -144,7 +157,12 @@ export function Workspace({ userName }: { userName: string | undefined }) {
               onKeyDown={(event) => event.key === "Escape" && close()}
             >
               {creating ? (
-                <CreateProject onCreated={created} onCancel={close} />
+                <CreateProject
+                  key={draft?.description ?? "blank"}
+                  draft={draft}
+                  onCreated={created}
+                  onCancel={close}
+                />
               ) : (
                 selected && <ProjectDetails key={selected.id} project={selected} onClose={close} />
               )}

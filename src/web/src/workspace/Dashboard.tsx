@@ -1,10 +1,12 @@
 import { ArrowRight, Hammer, Wrench } from "lucide-react";
 import { Link } from "../app/navigation";
-import { KindIcon } from "../projects/KindIcon";
+import type { Draft } from "../projects/CreateProject";
 import { ProjectTable } from "../projects/ProjectTable";
 import type { Project } from "../projects/types";
 import { Empty } from "../ui/Empty";
 import { when } from "../ui/format";
+import { StageStar, stages } from "../ui/StageStar";
+import { IdeaBox } from "./IdeaBox";
 import { sections } from "./sections";
 
 const PREVIEW = 5;
@@ -13,6 +15,8 @@ const PREVIEW = 5;
 const order = ["/favorites", "/live", "/shared"];
 
 type Props = {
+  firstName: string | undefined;
+  onStart: (idea: Draft) => void;
   projects: Project[];
   selectedId: string | undefined;
   bornId: string | undefined;
@@ -20,7 +24,7 @@ type Props = {
 };
 
 /** What to pick up next, then the rest of the workspace without repeating a project. */
-export function Dashboard({ projects, selectedId, bornId, onSelect }: Props) {
+export function Dashboard({ firstName, onStart, projects, selectedId, bornId, onSelect }: Props) {
   const building = projects.filter((project) => project.isMine && project.liveSince === null);
   const placed = new Set(building.map((project) => project.id));
   const rest = order.flatMap((path) => {
@@ -39,6 +43,19 @@ export function Dashboard({ projects, selectedId, bornId, onSelect }: Props) {
 
   return (
     <div className="dashboard">
+      <section className="home" aria-labelledby="home-title">
+        <h1 id="home-title">What should we build{firstName ? `, ${firstName}` : ""}?</h1>
+        <IdeaBox onStart={onStart} />
+        <ol className="stages" aria-label="Every app goes through these stages">
+          {stages.map((stage) => (
+            <li key={stage.id}>
+              <StageStar stage={stage.id} size={22} />
+              {stage.title}
+            </li>
+          ))}
+        </ol>
+      </section>
+
       <section aria-labelledby="continue-title">
         <header className="section-header">
           <h2 id="continue-title">
@@ -47,12 +64,12 @@ export function Dashboard({ projects, selectedId, bornId, onSelect }: Props) {
           </h2>
         </header>
         {building.length === 0 ? (
-          <Empty icon={Hammer} text="Nothing in progress. Create a project to start building." />
+          <Empty icon={Hammer} text="Nothing in progress yet. Describe an idea above to start." />
         ) : (
           <ul className="continue">
             {building.map((project) => (
               <li key={project.id}>
-                <KindIcon kind={project.kind} />
+                <StageStar stage="build" size={40} />
                 <span className="continue-text">
                   <strong>{project.name}</strong>
                   <span className="muted continue-description">{project.description}</span>
