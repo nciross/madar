@@ -4,6 +4,9 @@
 
 *Madar* (مدار) means *orbit* in Arabic: every app turns around the same center.
 
+![The builder: a conversation with the AI on the left, and the app it builds running in a live preview on the right](docs/screenshots/builder-preview.png)
+<sub>Sample data from a local run.</sub>
+
 ## The idea
 
 Inside a company, an idea for a small internal app usually ends in one of two places. It waits in an IT backlog, or someone builds it alone, on a stack nobody else will maintain, with secrets in a config file. Madar removes that choice. Anyone can build, and the safe, standard, traceable way is the only way:
@@ -29,6 +32,19 @@ flowchart LR
   template[[madar-template]] -->|generates| devops
   devops -->|pipelines| azure[Azure Container Apps<br/>PostgreSQL, Key Vault]
 ```
+
+## Screens
+
+These screenshots come from a local run with sample projects, people and conversation; none of them are real. The preview shows the template's starter app, compiled in the browser.
+
+| | |
+|---|---|
+| ![Sign-in page with the Madar galaxy](docs/screenshots/sign-in.png) | ![Workspace: projects in progress and live, with owners and favorites](docs/screenshots/workspace.png) |
+| **Sign in** with the company account | **Workspace**: in progress, live, mine, favorites, shared with me |
+| ![Builder board: the AI's plan as Azure Boards work items, to do, in progress and done](docs/screenshots/builder-board.png) | ![Project panel: details, status and the colleagues it is shared with](docs/screenshots/project-sharing.png) |
+| **Board**: the AI's plan, one Azure Boards work item per task | **Sharing**: only the owner decides who can see a project |
+
+<p align="center"><img src="docs/screenshots/workspace-phone.png" width="300" alt="The workspace on a phone, with the project list as cards"><br><em>Mobile first: the same workspace on a phone</em></p>
 
 ## Every app is built the same way
 
