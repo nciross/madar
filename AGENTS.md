@@ -81,7 +81,7 @@ In production the API serves the built web app from `wwwroot`, so both share one
 - Never edit a migration that has been merged. Add a new one.
 - Mobile first. Use the tokens in `src/web/src/styles/tokens.css`, not literal colors.
 - Every pipeline runs gitleaks over the whole history and fails on a secret. Revoke the secret first; only then add the fingerprint gitleaks printed to `.gitleaksignore`, with the reason in the pull request. `gitleaks:allow` comments are ignored.
-- In `pipelines/ci.yml`, a job that runs application code holds no credentials, and a job that holds credentials never runs it.
+- In `pipelines/ci.yml`, a job that runs application code holds no credentials, and a job that holds credentials never runs it. The `quality` job holds only the SonarQube Cloud analysis token: it builds the code but never runs or tests it. The token lives in the pipeline vault of `madar-gitops` and only Madar's pipeline may read it; generated apps have no SonarQube analysis.
 - Infrastructure and deployment live in `madar-gitops`, never here.
 - Before creating an app, Madar must check that its schema name and resource name are unique: different app names can produce the same ones. See `madar-template/AGENTS.md`.
 - Employee-typed text, such as an app description, never goes into generated source code, pipelines or agent instructions.
