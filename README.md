@@ -128,3 +128,7 @@ Next:
 ## Author
 
 Designed and built by **Mohamed Ncir**.
+
+## License
+
+[MIT](LICENSE)
