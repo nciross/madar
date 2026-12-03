@@ -1,35 +1,42 @@
 /**
- * Madar means orbit: a planet on its orbit, carrying the apps the factory builds as a stack of
- * tiles. Flat, rounded and friendly; its colours come from where it sits.
+ * Madar means orbit: a friendly robot, the AI that builds the apps, with its orbit around it and a
+ * moon riding on it. Flat and rounded; its colours come from where it sits.
  */
 export function Mark({ className = "logo-mark" }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 72 56" aria-hidden="true">
-      {/* The far side of the orbit, behind the planet. */}
+      {/* The far side of the orbit, behind the robot. */}
       <path
         className="logo-ring"
-        d="M5.6 41.2C3 35 26 26 46 25.4c12-.4 20 2.2 20.6 5.6"
+        d="M4.05 41.63A34 13-20 0 1 67.95 18.37"
         fill="none"
         strokeWidth="4"
         strokeLinecap="round"
       />
-      <circle className="logo-planet" cx="34" cy="38" r="16" />
+      <line
+        className="logo-antenna"
+        x1="36"
+        y1="15"
+        x2="36"
+        y2="8"
+        strokeWidth="3.5"
+        strokeLinecap="round"
+      />
+      <circle className="logo-head" cx="36" cy="7" r="3.6" />
+      <rect className="logo-head" x="20" y="14" width="32" height="30" rx="10" />
+      <g className="logo-eyes">
+        <circle cx="30" cy="28" r="3.6" />
+        <circle cx="42" cy="28" r="3.6" />
+      </g>
       {/* The near side of the orbit, in front of it. */}
       <path
         className="logo-ring"
-        d="M66.6 31c2.4 6-20.6 15.6-40.6 16.4-12 .4-20-2.2-20.4-6.2"
+        d="M67.95 18.37A34 13-20 0 1 4.05 41.63"
         fill="none"
         strokeWidth="4"
         strokeLinecap="round"
       />
-      <g className="logo-tiles">
-        <rect x="21" y="12" width="8.6" height="8.6" rx="2" />
-        <rect x="30.7" y="12" width="8.6" height="8.6" rx="2" />
-        <rect x="40.4" y="12" width="8.6" height="8.6" rx="2" />
-        <rect x="25.85" y="2.3" width="8.6" height="8.6" rx="2" />
-        <rect x="35.55" y="2.3" width="8.6" height="8.6" rx="2" />
-      </g>
-      <circle className="logo-moon" cx="66.6" cy="31" r="4.2" strokeWidth="2" />
+      <circle className="logo-moon" cx="4.05" cy="41.63" r="4.4" strokeWidth="2" />
     </svg>
   );
 }

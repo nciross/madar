@@ -114,7 +114,7 @@ components:
 
 The owner asked for Madar to look like the Outlook app: the Microsoft 365 tool every employee opens each morning. A blue header edge to edge, pill tabs with the current one white, white rows that each start with a coloured initials avatar, Fluent's small-cornered buttons, and a charcoal dark mode. Each person chooses a light, dark or system theme; every colour is defined once with both values.
 
-Madar keeps two things of its own: the logo, a planet on its orbit carrying a stack of app tiles (in the flat, rounded spirit of a developer-tool mark), and the galaxy that forms on the sign-in page. Each app's stage (idea, questions, build, test, production) is shown with a standard icon from the same set as every other icon.
+Madar keeps two things of its own: the logo, a friendly robot inside its orbit with a moon riding on it (flat and rounded, in the spirit of a developer-tool mark), and the galaxy that forms on the sign-in page. Each app's stage (idea, questions, build, test, production) is shown with a standard icon from the same set as every other icon.
 
 **Key Characteristics:**
 - A blue header in light, charcoal in dark, with white text.

@@ -66,7 +66,7 @@ function SignedIn() {
         <AccountMenu name={account?.name} email={account?.username} />
       </header>
       {project?.[1] ? (
-        <Suspense fallback={<Skeleton label="Loading the builder" />}>
+        <Suspense fallback={<Skeleton label="Loading the studio" />}>
           <BuilderPage projectId={project[1]} tab={project[2] ?? ""} isAdmin={isAdmin} />
         </Suspense>
       ) : onAdminPage ? (

@@ -106,9 +106,16 @@ h3 > .lucide {
 }
 
 /* On the blue header the mark is white, like Docker's on its blue. */
-.bar .logo-planet,
-.bar .logo-tiles {
+.bar .logo-head {
   fill: var(--color-on-header);
+}
+
+.bar .logo-antenna {
+  stroke: var(--color-on-header);
+}
+
+.bar .logo-eyes {
+  fill: var(--color-header);
 }
 
 .bar .logo-ring {
@@ -147,9 +154,19 @@ h3 > .lucide {
   letter-spacing: -0.01em;
 }
 
-.logo-planet,
-.logo-tiles {
+.logo-head {
   fill: var(--color-logo);
+}
+
+.logo-antenna {
+  stroke: var(--color-logo);
+}
+
+/* The eyes are cut out of the head: they take the colour of what is behind it. */
+.logo-eyes {
+  fill: var(--color-surface);
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
 .logo-ring {
@@ -161,9 +178,9 @@ h3 > .lucide {
   stroke: var(--color-surface);
 }
 
-/* The stack of apps hops once when the logo is pointed at. */
-.brand:hover .logo-tiles {
-  animation: stack 420ms var(--ease);
+/* The robot blinks when the logo is pointed at. */
+.brand:hover .logo-eyes {
+  animation: blink 360ms var(--ease);
 }
 
 .nav {
@@ -1001,9 +1018,16 @@ textarea {
   color: var(--color-sky-text);
 }
 
-.welcome-sky .logo-planet,
-.welcome-sky .logo-tiles {
+.welcome-sky .logo-head {
   fill: var(--color-logo-on-sky);
+}
+
+.welcome-sky .logo-antenna {
+  stroke: var(--color-logo-on-sky);
+}
+
+.welcome-sky .logo-eyes {
+  fill: var(--color-sky);
 }
 
 .welcome-sky .logo-ring {
@@ -1076,6 +1100,15 @@ a.button {
   min-width: 0;
   font-size: 1.25rem;
   overflow-wrap: anywhere;
+}
+
+/* Where an app or agent is made: the studio, named above the project. */
+.studio-kind {
+  display: block;
+  color: var(--color-primary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
 }
 
 .builder-problem {
@@ -2567,9 +2600,9 @@ a.button {
   }
 }
 
-@keyframes stack {
-  40% {
-    translate: 0 -3px;
+@keyframes blink {
+  50% {
+    scale: 1 0.15;
   }
 }
 
@@ -2654,7 +2687,7 @@ a.button {
 
 /* Nothing travels; color and opacity still confirm what happened. */
 @media (prefers-reduced-motion: reduce) {
-  .brand:hover .logo-tiles,
+  .brand:hover .logo-eyes,
   .star .star-companion,
   .star-born .star-shape,
   .table tbody tr,

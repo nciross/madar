@@ -10,7 +10,7 @@ const steps: { stage: Stage; text: string }[] = [
   { stage: "idea", text: "Describe your idea in your own words." },
   {
     stage: "build",
-    text: "The builder writes the app and shows it running beside the conversation.",
+    text: "The studio writes the app and shows it running beside the conversation.",
   },
   {
     stage: "test",

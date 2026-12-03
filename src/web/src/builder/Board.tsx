@@ -24,7 +24,7 @@ export function Board({ builder }: { builder: Builder }) {
     );
   }
   if (items.data.length === 0) {
-    return <Empty icon={ListTodo} text="Tasks appear here when the builder plans your request." />;
+    return <Empty icon={ListTodo} text="Tasks appear here when the studio plans your request." />;
   }
 
   return (

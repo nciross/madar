@@ -73,7 +73,7 @@ export function Preview({ builder }: { builder: Builder }) {
     return (
       <Empty
         icon={Eye}
-        text="Your app appears here, running, after your first message to the builder."
+        text="Your app appears here, running, after your first message to the studio."
       />
     );
   }
@@ -94,7 +94,7 @@ export function Preview({ builder }: { builder: Builder }) {
               onClick={() => fix.mutate({ text: fixRequest })}
             >
               <Wrench aria-hidden="true" />
-              Ask the builder to fix it
+              Ask the studio to fix it
             </button>
           )}
         </p>

@@ -51,7 +51,7 @@ export function IdeaBox({ onStart }: { onStart: (idea: Draft) => void }) {
         <p className="muted idea-box-hint">
           {agent
             ? "Agents are kept with your idea until their workflow editor arrives."
-            : "Next, name it. The builder then writes it and shows it running."}
+            : "Next, name it. The studio then writes it and shows it running."}
         </p>
         <button type="submit" className="button idea-box-start" disabled={!text.trim()}>
           Start

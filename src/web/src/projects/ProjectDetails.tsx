@@ -21,7 +21,7 @@ export function ProjectDetails({ project, onClose }: { project: Project; onClose
       {project.kind === "App" && (
         <Link to={`/projects/${project.id}`} className="button">
           <Wrench aria-hidden="true" />
-          Open the builder
+          Open in Studio
         </Link>
       )}
       <p className="description">{project.description}</p>
@@ -77,7 +77,7 @@ function StatusChange({ project }: { project: Project }) {
         {isLive
           ? `Move ${project.name} back to In progress?`
           : `Mark ${project.name} as live? It moves to Live for you and the people it is shared with.`}{" "}
-        This changes its label only; deploying happens in the builder.
+        This changes its label only; deploying happens in the studio.
       </p>
       <div className="actions">
         <button

@@ -68,7 +68,7 @@ export function Chat({ builder, onShowPreview }: Props) {
     ?.text.replace(/^(Try again: )+/, "");
 
   return (
-    <section className="chat" aria-label="Conversation with the builder">
+    <section className="chat" aria-label="Conversation with the studio">
       <div className="chat-messages">
         {conversation.isPending && <Skeleton label="Loading the conversation" />}
         {conversation.data && messages.length === 0 && <Start builder={builder} onDraft={draft} />}
@@ -76,7 +76,7 @@ export function Chat({ builder, onShowPreview }: Props) {
           {messages.map((message) => (
             <li key={message.id} className={`message message-${message.author.toLowerCase()}`}>
               <span className="visually-hidden">
-                {message.author === "Person" ? "You: " : "Builder: "}
+                {message.author === "Person" ? "You: " : "Studio: "}
               </span>
               {message.text}
             </li>
@@ -86,7 +86,7 @@ export function Chat({ builder, onShowPreview }: Props) {
         {run?.status === "Failed" && (
           <div className="run-error" role="alert">
             <TriangleAlert aria-hidden="true" />
-            <p>{run.error ?? "The builder stopped on an error."}</p>
+            <p>{run.error ?? "The studio stopped on an error."}</p>
             {builder.isMine && lastRequest && (
               <button
                 type="button"
@@ -118,7 +118,7 @@ export function Chat({ builder, onShowPreview }: Props) {
         <form className="composer" onSubmit={submit}>
           <textarea
             ref={field}
-            aria-label="Message to the builder"
+            aria-label="Message to the studio"
             aria-describedby={isWorking(run) ? "composer-wait" : undefined}
             placeholder="Describe a change…"
             rows={2}
@@ -186,7 +186,7 @@ function Start({ builder, onDraft }: { builder: Builder; onDraft: (text: string)
       <Mark className="chat-mark" />
       <h2>Let's build {builder.name}</h2>
       <p className="muted">
-        Describe what it should do in your own words. The builder plans the work, writes the app and
+        Describe what it should do in your own words. The studio plans the work, writes the app and
         shows it in the preview.
       </p>
       {builder.isMine && description && (

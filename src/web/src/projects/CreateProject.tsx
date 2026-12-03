@@ -42,7 +42,7 @@ export function CreateProject({ draft, onCreated, onCancel }: Props) {
       {agent && (
         <p className="notice">
           You can create an agent and share it now. Its workflow editor is coming; until then only
-          apps have a builder.
+          apps have a studio.
         </p>
       )}
       <label htmlFor="name">Name</label>
@@ -69,7 +69,7 @@ export function CreateProject({ draft, onCreated, onCancel }: Props) {
       />
       <p id="description-help" className="muted field-help">
         In your own words, for example: “Let people request leave and see whether it is approved.”
-        The builder starts from this.
+        The studio starts from this.
       </p>
       <div className="actions">
         <button type="submit" className="button" disabled={create.isPending}>

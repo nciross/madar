@@ -41,7 +41,10 @@ export default function BuilderPage({ projectId, tab, isAdmin }: Props) {
         <Link to="/" className="icon-button" label="Back to the workspace">
           <ArrowLeft aria-hidden="true" />
         </Link>
-        <h1>{builder.data?.name ?? "Builder"}</h1>
+        <h1 className="studio-title">
+          <span className="studio-kind">Studio</span>
+          {builder.data?.name ?? ""}
+        </h1>
         {builder.data && !builder.data.isLocal && <Delivery builder={builder.data} />}
         {shown.length > 1 && (
           <nav className="tabs" aria-label="Project">
@@ -55,7 +58,7 @@ export default function BuilderPage({ projectId, tab, isAdmin }: Props) {
         )}
       </header>
 
-      {builder.isPending && <Skeleton label="Loading the builder" />}
+      {builder.isPending && <Skeleton label="Loading the studio" />}
       {builder.isError && (
         <p className="error builder-problem" role="alert">
           {builder.error.message}

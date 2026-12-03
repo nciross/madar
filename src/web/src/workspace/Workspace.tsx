@@ -84,7 +84,7 @@ export function Workspace({ userName }: { userName: string | undefined }) {
         <Link to="/" current={!section}>
           {!section && <span className="side-marker" />}
           <LayoutDashboard aria-hidden="true" />
-          <span>My dashboard</span>
+          <span>Workspace</span>
         </Link>
         {sections.map((entry) => (
           <Link key={entry.path} to={entry.path} current={entry === section}>
