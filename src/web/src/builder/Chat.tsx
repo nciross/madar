@@ -62,7 +62,10 @@ export function Chat({ builder, onShowPreview }: Props) {
     });
   }
 
-  const lastRequest = messages.findLast((message) => message.author === "Person")?.text;
+  // Trying again sends the same request again, word for word; earlier versions prefixed it.
+  const lastRequest = messages
+    .findLast((message) => message.author === "Person")
+    ?.text.replace(/^(Try again: )+/, "");
 
   return (
     <section className="chat" aria-label="Conversation with the builder">
@@ -89,7 +92,7 @@ export function Chat({ builder, onShowPreview }: Props) {
                 type="button"
                 className="button-quiet"
                 disabled={working}
-                onClick={() => send.mutate({ text: `Try again: ${lastRequest}` })}
+                onClick={() => send.mutate({ text: lastRequest })}
               >
                 <RotateCw aria-hidden="true" />
                 Try again

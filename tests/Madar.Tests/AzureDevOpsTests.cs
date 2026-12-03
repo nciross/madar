@@ -43,8 +43,10 @@ public sealed class AzureDevOpsTests : IDisposable
         _server.Answer("GET git/repositories/demo/refs", """{ "value": [ { "objectId": "abc" } ] }""");
         _server.Answer("POST git/repositories/demo/refs", """{ "value": [] }""");
         _server.Answer("POST git/repositories/demo/pushes", "{}");
+        _server.Answer("GET git/repositories/demo/pullrequests", """{ "value": [] }""");
         _server.Answer("POST git/repositories/demo/pullrequests", """{ "pullRequestId": 5, "title": "T", "status": "active", "repository": { "id": "r1", "project": { "id": "p1" } }, "createdBy": { "id": "me" } }""");
         _server.Answer("PATCH git/repositories/demo/pullrequests/5", "{}");
+        _server.Answer("GET wit/workitems/9", """{ "id": 9, "relations": [] }""");
         _server.Answer("PATCH wit/workitems/9", "{}");
 
         var pull = await DevOps().OpenPullRequestAsync(
@@ -60,6 +62,44 @@ public sealed class AzureDevOpsTests : IDisposable
         var completion = _server.Bodies("PATCH git/repositories/demo/pullrequests/5")[0];
         Assert.Equal("me", completion["autoCompleteSetBy"]!["id"]!.GetValue<string>());
         Assert.True(completion["completionOptions"]!["transitionWorkItems"]!.GetValue<bool>());
+    }
+
+    [Fact]
+    public async Task A_link_Azure_DevOps_already_made_is_not_added_again()
+    {
+        _server.Answer("GET git/repositories/demo/items", """{ "value": [] }""");
+        _server.Answer("GET git/repositories/demo/refs", """{ "value": [ { "objectId": "abc" } ] }""");
+        _server.Answer("POST git/repositories/demo/refs", """{ "value": [] }""");
+        _server.Answer("POST git/repositories/demo/pushes", "{}");
+        _server.Answer("GET git/repositories/demo/pullrequests", """{ "value": [] }""");
+        _server.Answer("POST git/repositories/demo/pullrequests", """{ "pullRequestId": 5, "title": "T", "status": "active", "repository": { "id": "r1", "project": { "id": "p1" } }, "createdBy": { "id": "me" } }""");
+        _server.Answer("PATCH git/repositories/demo/pullrequests/5", "{}");
+        _server.Answer("GET wit/workitems/9", """{ "id": 9, "relations": [ { "rel": "ArtifactLink", "url": "vstfs:///Git/PullRequestId/p1%2fr1%2f5" } ] }""");
+
+        await DevOps().OpenPullRequestAsync("demo", "task/9-t", "T", 9, [new("a.txt", "x")], Cancellation);
+
+        Assert.Empty(_server.Bodies("PATCH wit/workitems/9"));
+    }
+
+    [Fact]
+    public async Task A_retry_continues_with_the_pull_request_it_already_opened()
+    {
+        _server.Answer("GET git/repositories/demo/pullrequests", """{ "value": [ { "pullRequestId": 5, "title": "T", "status": "active" } ] }""");
+
+        var pull = await DevOps().OpenPullRequestAsync("demo", "task/9-t", "T", 9, [new("a.txt", "x")], Cancellation);
+
+        Assert.Equal(5, pull.Id);
+        Assert.Empty(_server.Bodies("POST git/repositories/demo/refs"));
+    }
+
+    [Fact]
+    public async Task A_refusal_carries_the_reason_Azure_DevOps_gives()
+    {
+        _server.Answer("GET git/repositories/demo", """{ "message": "TF401179: An active pull request already exists." }""", HttpStatusCode.Conflict);
+
+        var error = await Assert.ThrowsAsync<DevOpsException>(() => DevOps().ExistsAsync("demo", Cancellation));
+
+        Assert.Equal("Azure DevOps refused the request (409): TF401179: An active pull request already exists.", error.Message);
     }
 
     [Theory]
@@ -106,8 +146,10 @@ public sealed class AzureDevOpsTests : IDisposable
         _server.Answer("GET git/repositories/madar-gitops/refs", """{ "value": [ { "objectId": "abc" } ] }""");
         _server.Answer("POST git/repositories/madar-gitops/refs", "{}");
         _server.Answer("POST git/repositories/madar-gitops/pushes", "{}");
+        _server.Answer("GET git/repositories/madar-gitops/pullrequests", """{ "value": [] }""");
         _server.Answer("POST git/repositories/madar-gitops/pullrequests", """{ "pullRequestId": 5, "title": "T", "repository": { "id": "r1", "project": { "id": "p1" } }, "createdBy": { "id": "me" } }""");
         _server.Answer("PATCH git/repositories/madar-gitops/pullrequests/5", "{}");
+        _server.Answer("GET wit/workitems/4", """{ "id": 4 }""");
         _server.Answer("PATCH wit/workitems/4", "{}");
 
         await DevOps().RegisterAsync("leave-planner", Cancellation);
@@ -118,6 +160,18 @@ public sealed class AzureDevOpsTests : IDisposable
         var added = JsonNode.Parse(content)!.AsArray()[1]!;
         Assert.Equal("leave-planner", added["name"]!.GetValue<string>());
         Assert.Equal("leave_planner", added["schema"]!.GetValue<string>());
+    }
+
+    [Fact]
+    public async Task A_registration_waiting_for_review_is_not_opened_again()
+    {
+        _server.Answer("GET git/repositories/madar-gitops/items", """{ "value": [ { "path": "/platform/projects.json", "gitObjectType": "blob" } ], "content": "[ { \"name\": \"madar\" } ]" }""");
+        _server.Answer("GET git/repositories/madar-gitops/pullrequests", """{ "value": [ { "pullRequestId": 22, "title": "Register review", "status": "active" } ] }""");
+
+        await DevOps().RegisterAsync("review", Cancellation);
+
+        Assert.Empty(_server.Bodies("POST wit/workitems/$Task"));
+        Assert.Empty(_server.Bodies("POST git/repositories/madar-gitops/refs"));
     }
 
     [Fact]
