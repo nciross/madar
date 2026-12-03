@@ -30,7 +30,10 @@ colors:
   dark-ink-muted: "#adadad"
   dark-blue: "#479ef5"
   sky: "#12172e"
-  logo-gold: "#f2c35b"
+  logo: "#0f6cbd"
+  dark-logo: "#479ef5"
+  logo-ring: "#5aa8f0"
+  galaxy-gold: "#f2c35b"
 typography:
   display:
     fontFamily: "Segoe UI, -apple-system, system-ui, Roboto, Helvetica Neue, sans-serif"
@@ -111,7 +114,7 @@ components:
 
 The owner asked for Madar to look like the Outlook app: the Microsoft 365 tool every employee opens each morning. A blue header edge to edge, pill tabs with the current one white, white rows that each start with a coloured initials avatar, Fluent's small-cornered buttons, and a charcoal dark mode. Each person chooses a light, dark or system theme; every colour is defined once with both values.
 
-Madar keeps two things of its own: the gold logo star with its orbit, and the galaxy that forms on the sign-in page. Each app's stage (idea, questions, build, test, production) is shown with a standard icon from the same set as every other icon.
+Madar keeps two things of its own: the logo, a planet on its orbit carrying a stack of app tiles (in the flat, rounded spirit of a developer-tool mark), and the galaxy that forms on the sign-in page. Each app's stage (idea, questions, build, test, production) is shown with a standard icon from the same set as every other icon.
 
 **Key Characteristics:**
 - A blue header in light, charcoal in dark, with white text.
@@ -139,7 +142,7 @@ Outlook's: neutral greys and white, one blue for the header and every action. Ea
 ### Named Rules
 **The One Blue Rule.** The header and everything you can act on share one blue; nothing decorative is blue.
 
-**The Gold Belongs To The Logo Rule.** Gold appears in the logo star and the sign-in galaxy only.
+**The Gold Belongs To The Galaxy Rule.** Gold appears in the sign-in galaxy only. The logo is Outlook blue, white on the header.
 
 ## Typography
 
@@ -201,6 +204,6 @@ Standard Lucide icons, the same set as every other icon: a lightbulb for idea, a
 
 ### Don't:
 - **Don't** use mauve, purple gradients or gradient text.
-- **Don't** use gold outside the logo star and the sign-in galaxy.
+- **Don't** use gold outside the sign-in galaxy.
 - **Don't** use pill shapes for action buttons; actions have 4px corners, tabs are pills.
 - **Don't** make anything reachable only through the galaxy.

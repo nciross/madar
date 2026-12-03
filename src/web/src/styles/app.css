@@ -105,12 +105,19 @@ h3 > .lucide {
   view-transition-name: bar;
 }
 
-.bar .logo-orbit {
+/* On the blue header the mark is white, like Docker's on its blue. */
+.bar .logo-planet,
+.bar .logo-tiles {
+  fill: var(--color-on-header);
+}
+
+.bar .logo-ring {
   stroke: var(--color-on-header-muted);
 }
 
-.bar .logo-satellite {
+.bar .logo-moon {
   fill: var(--color-on-header);
+  stroke: var(--color-header);
 }
 
 .bar :focus-visible {
@@ -130,33 +137,33 @@ h3 > .lucide {
 }
 
 .logo-mark {
-  width: 36px;
+  width: 44px;
   overflow: visible;
 }
 
+/* Lowercase and heavy, friendly like Docker's wordmark. */
 .logo-word {
-  font: 600 1.375rem / 1 var(--font-brand);
+  font: 700 1.5rem / 1 var(--font-brand);
+  letter-spacing: -0.01em;
 }
 
-.logo-orbit {
-  fill: none;
-  stroke: var(--color-sky-dust);
-  stroke-width: 2;
+.logo-planet,
+.logo-tiles {
+  fill: var(--color-logo);
 }
 
-.logo-star {
-  fill: var(--color-app);
+.logo-ring {
+  stroke: var(--color-logo-ring);
 }
 
-.logo-satellite {
-  fill: var(--color-on-header);
-  offset-path: path("M44 24A20 9 0 1 1 4 24A20 9 0 1 1 44 24");
-  offset-rotate: 0deg;
-  animation: orbit 1.8s var(--ease);
+.logo-moon {
+  fill: var(--color-logo);
+  stroke: var(--color-surface);
 }
 
-.brand:hover .logo-satellite {
-  animation-name: orbit-again;
+/* The stack of apps hops once when the logo is pointed at. */
+.brand:hover .logo-tiles {
+  animation: stack 420ms var(--ease);
 }
 
 .nav {
@@ -994,8 +1001,18 @@ textarea {
   color: var(--color-sky-text);
 }
 
-.welcome-sky .logo-satellite {
+.welcome-sky .logo-planet,
+.welcome-sky .logo-tiles {
+  fill: var(--color-logo-on-sky);
+}
+
+.welcome-sky .logo-ring {
+  stroke: var(--color-sky-dust);
+}
+
+.welcome-sky .logo-moon {
   fill: var(--color-sky-text);
+  stroke: var(--color-sky);
 }
 
 .welcome-sky .logo {
@@ -1004,7 +1021,7 @@ textarea {
 }
 
 .welcome-sky .logo-mark {
-  width: 72px;
+  width: 88px;
 }
 
 .welcome-sky .logo-word {
@@ -1249,16 +1266,8 @@ a.button {
 }
 
 .chat-mark {
-  width: 48px;
+  width: 56px;
   overflow: visible;
-}
-
-.chat-mark .logo-orbit {
-  stroke: var(--color-border);
-}
-
-.chat-mark .logo-satellite {
-  fill: var(--color-primary);
 }
 
 .idea-card {
@@ -2558,15 +2567,9 @@ a.button {
   }
 }
 
-@keyframes orbit {
-  from {
-    offset-distance: -100%;
-  }
-}
-
-@keyframes orbit-again {
-  from {
-    offset-distance: -100%;
+@keyframes stack {
+  40% {
+    translate: 0 -3px;
   }
 }
 
@@ -2651,8 +2654,7 @@ a.button {
 
 /* Nothing travels; color and opacity still confirm what happened. */
 @media (prefers-reduced-motion: reduce) {
-  .logo-satellite,
-  .brand:hover .logo-satellite,
+  .brand:hover .logo-tiles,
   .star .star-companion,
   .star-born .star-shape,
   .table tbody tr,

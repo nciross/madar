@@ -135,7 +135,7 @@
   ],
   "narrative": {
     "northStar": "Your inbox for ideas",
-    "overview": "The owner asked for Madar to look like the Outlook app: the Microsoft 365 tool every employee opens each morning. A blue header edge to edge, pill tabs with the current one white, white rows that each start with a coloured initials avatar, Fluent's small-cornered buttons, and a charcoal dark mode. Madar keeps the gold logo star, the sign-in galaxy, and shows each app's stage with a standard icon.",
+    "overview": "The owner asked for Madar to look like the Outlook app: the Microsoft 365 tool every employee opens each morning. A blue header edge to edge, pill tabs with the current one white, white rows that each start with a coloured initials avatar, Fluent's small-cornered buttons, and a charcoal dark mode. Madar keeps its own logo (a planet on its orbit carrying a stack of app tiles), the sign-in galaxy, and shows each app's stage with a standard icon.",
     "keyCharacteristics": [
       "A blue header in light, charcoal in dark, with white text.",
       "Pill tabs; the current one white with blue text.",
@@ -149,8 +149,8 @@
         "section": "colors"
       },
       {
-        "name": "The Gold Belongs To The Logo Rule",
-        "body": "Gold appears in the logo star and the sign-in galaxy only.",
+        "name": "The Gold Belongs To The Galaxy Rule",
+        "body": "Gold appears in the sign-in galaxy only. The logo is Outlook blue, white on the header.",
         "section": "colors"
       }
     ],
@@ -161,7 +161,7 @@
     ],
     "donts": [
       "Don't use mauve, purple gradients or gradient text.",
-      "Don't use gold outside the logo star and the sign-in galaxy.",
+      "Don't use gold outside the sign-in galaxy.",
       "Don't use pill shapes for action buttons; actions have 4px corners, tabs are pills.",
       "Don't make anything reachable only through the galaxy."
     ]
