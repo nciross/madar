@@ -43,8 +43,9 @@ public sealed class AzureDevOpsTests : IDisposable
         _server.Answer("GET git/repositories/demo/refs", """{ "value": [ { "objectId": "abc" } ] }""");
         _server.Answer("POST git/repositories/demo/refs", """{ "value": [] }""");
         _server.Answer("POST git/repositories/demo/pushes", "{}");
-        _server.Answer("POST git/repositories/demo/pullrequests", """{ "pullRequestId": 5, "title": "T", "status": "active", "createdBy": { "id": "me" } }""");
+        _server.Answer("POST git/repositories/demo/pullrequests", """{ "pullRequestId": 5, "title": "T", "status": "active", "repository": { "id": "r1", "project": { "id": "p1" } }, "createdBy": { "id": "me" } }""");
         _server.Answer("PATCH git/repositories/demo/pullrequests/5", "{}");
+        _server.Answer("PATCH wit/workitems/9", "{}");
 
         var pull = await DevOps().OpenPullRequestAsync(
             "demo", "task/9-t", "T", 9, [new("a.txt", "x"), new("b.txt", "y"), new("c.txt", null)], Cancellation);
@@ -54,6 +55,8 @@ public sealed class AzureDevOpsTests : IDisposable
         Assert.Equal(["edit", "add", "delete"], changes.Select(change => change!["changeType"]!.GetValue<string>()));
         var opened = _server.Bodies("POST git/repositories/demo/pullrequests")[0];
         Assert.Equal("9", opened["workItemRefs"]![0]!["id"]!.GetValue<string>());
+        var link = _server.Bodies("PATCH wit/workitems/9")[0][0]!["value"]!;
+        Assert.Equal("vstfs:///Git/PullRequestId/p1%2Fr1%2F5", link["url"]!.GetValue<string>());
         var completion = _server.Bodies("PATCH git/repositories/demo/pullrequests/5")[0];
         Assert.Equal("me", completion["autoCompleteSetBy"]!["id"]!.GetValue<string>());
         Assert.True(completion["completionOptions"]!["transitionWorkItems"]!.GetValue<bool>());
@@ -103,8 +106,9 @@ public sealed class AzureDevOpsTests : IDisposable
         _server.Answer("GET git/repositories/madar-gitops/refs", """{ "value": [ { "objectId": "abc" } ] }""");
         _server.Answer("POST git/repositories/madar-gitops/refs", "{}");
         _server.Answer("POST git/repositories/madar-gitops/pushes", "{}");
-        _server.Answer("POST git/repositories/madar-gitops/pullrequests", """{ "pullRequestId": 5, "title": "T", "createdBy": { "id": "me" } }""");
+        _server.Answer("POST git/repositories/madar-gitops/pullrequests", """{ "pullRequestId": 5, "title": "T", "repository": { "id": "r1", "project": { "id": "p1" } }, "createdBy": { "id": "me" } }""");
         _server.Answer("PATCH git/repositories/madar-gitops/pullrequests/5", "{}");
+        _server.Answer("PATCH wit/workitems/4", "{}");
 
         await DevOps().RegisterAsync("leave-planner", Cancellation);
         await DevOps().RegisterAsync("madar", Cancellation);

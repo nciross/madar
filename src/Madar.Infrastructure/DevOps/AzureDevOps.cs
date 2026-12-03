@@ -175,6 +175,29 @@ public sealed partial class AzureDevOps(
             workItemRefs = new[] { new { id = workItemId.ToString(System.Globalization.CultureInfo.InvariantCulture) } },
         }, cancellationToken);
 
+        // Azure DevOps can ignore workItemRefs. The link on the work item is what CI checks and what
+        // closes the work item when the pull request completes.
+        var repository = pull["repository"]!;
+        await CallAsync(
+            HttpMethod.Patch,
+            $"wit/workitems/{workItemId}?{Version}",
+            new[]
+            {
+                new
+                {
+                    op = "add",
+                    path = "/relations/-",
+                    value = new
+                    {
+                        rel = "ArtifactLink",
+                        url = $"vstfs:///Git/PullRequestId/{repository["project"]!["id"]}%2F{repository["id"]}%2F{pull["pullRequestId"]}",
+                        attributes = new { name = "Pull Request" },
+                    },
+                },
+            },
+            cancellationToken,
+            "application/json-patch+json");
+
         // Completes by itself once the branch policies pass, and closes the work item.
         await CallAsync(
             HttpMethod.Patch,
