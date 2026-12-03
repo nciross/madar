@@ -110,6 +110,9 @@ The active feature comes from `.specify/feature.json` (git-ignored, per checkout
 
 ```powershell
 python -m pip install specify-cli==1.4.7
+specify init --here --script ps
 ```
+
+`specify init` asks for your AI coding agent and installs the Spec Kit commands for it. Those files and the agent's own instruction file stay on your machine: list them in `.git/info/exclude`, never commit them. The review (`/egm:egm-review`) and design (`/impeccable`) commands come from the `google/elephant-goldfish-model` and `pbakaus/impeccable` plugins for your agent.
 
 The Impeccable plugin adds hooks that run on session start, after edits and at stop. On Windows its engine installs with `scripts\impeccable.cmd engine-probe` from the plugin folder; the Git Bash launcher fails with curl error 43.
