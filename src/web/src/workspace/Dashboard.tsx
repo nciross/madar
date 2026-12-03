@@ -1,6 +1,7 @@
 import { ArrowRight, Hammer, Wrench } from "lucide-react";
 import { Link } from "../app/navigation";
 import type { Draft } from "../projects/CreateProject";
+import { ProjectAvatar } from "../projects/ProjectAvatar";
 import { ProjectTable } from "../projects/ProjectTable";
 import type { Project } from "../projects/types";
 import { Empty } from "../ui/Empty";
@@ -69,7 +70,7 @@ export function Dashboard({ firstName, onStart, projects, selectedId, bornId, on
           <ul className="continue">
             {building.map((project) => (
               <li key={project.id}>
-                <StageStar stage="build" size={40} />
+                <ProjectAvatar project={project} />
                 <span className="continue-text">
                   <strong>{project.name}</strong>
                   <span className="muted continue-description">{project.description}</span>

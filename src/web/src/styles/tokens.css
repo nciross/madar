@@ -1,41 +1,53 @@
 /*
- * The LinkedIn-like theme the owner asked for. Every color is defined once with its light and its
- * dark value: the person's choice sets color-scheme on the root, and "system" follows the device.
+ * The Outlook-like theme the owner asked for (Microsoft's Fluent design). Every color is defined once
+ * with its light and its dark value: the person's choice sets color-scheme on the root, and "system"
+ * follows the device.
  */
 :root {
   color-scheme: light dark;
 
-  --color-background: light-dark(#f4f2ee, #000000);
-  --color-surface: light-dark(#ffffff, #1b1f23);
-  --color-raised: light-dark(#f3f6f8, #22272c);
-  --color-text: light-dark(#191919, #e9e6e1);
-  --color-text-muted: light-dark(#5e5e5e, #a8a8a8);
-  --color-line: light-dark(#e0dfdc, #33383d);
-  --color-border: light-dark(#7f7f7f, #8c8c8c);
+  --color-background: light-dark(#f5f5f5, #141414);
+  --color-surface: light-dark(#ffffff, #292929);
+  --color-raised: light-dark(#fafafa, #333333);
+  --color-text: light-dark(#242424, #ffffff);
+  --color-text-muted: light-dark(#616161, #adadad);
+  --color-line: light-dark(#e0e0e0, #3d3d3d);
+  --color-border: light-dark(#8a8a8a, #8a8a8a);
 
-  /* The top bar is a white surface, as on LinkedIn; the names stay for the shell's roles. */
-  --color-header: light-dark(#ffffff, #1b1f23);
-  --color-on-header: light-dark(#191919, #e9e6e1);
-  --color-on-header-muted: light-dark(#5e5e5e, #a8a8a8);
-  --color-rail-active: light-dark(#ebebeb, #2c3137);
+  /* The blue header bar, edge to edge, as in Outlook; charcoal in the dark theme. */
+  --color-header: light-dark(#0f6cbd, #1f1f1f);
+  --color-on-header: #ffffff;
+  --color-on-header-muted: light-dark(#d6e9fb, #c7c7c7);
+  --color-rail-active: light-dark(#115ea3, #3d3d3d);
 
-  /* LinkedIn blue: links, selection and actions. */
-  --color-primary: light-dark(#0a66c2, #71b7fb);
-  --color-primary-strong: light-dark(#004182, #a8d4ff);
+  /* Outlook blue: links, selection and actions. */
+  --color-primary: light-dark(#0f6cbd, #479ef5);
+  --color-primary-strong: light-dark(#115ea3, #62abf5);
   --color-on-primary: light-dark(#ffffff, #000000);
-  --color-selected: light-dark(#e8f1fb, #1e3247);
+  --color-selected: light-dark(#ebf3fc, #0e2c47);
 
-  --color-action: light-dark(#0a66c2, #71b7fb);
-  --color-action-strong: light-dark(#004182, #a8d4ff);
+  --color-action: light-dark(#0f6cbd, #479ef5);
+  --color-action-strong: light-dark(#115ea3, #62abf5);
   --color-on-action: light-dark(#ffffff, #000000);
 
   /* Stage and kind. */
-  --color-live-tint: light-dark(#e6f3ea, #17301f);
-  --color-live-ink: light-dark(#1d6b3a, #8fd5a6);
-  --color-agent-tint: light-dark(#f8ece4, #3a2a22);
-  --color-agent-ink: light-dark(#915907, #e8b07e);
-  --color-terra: light-dark(#915907, #e8b07e);
-  --color-danger: light-dark(#b24020, #f4806a);
+  --color-live-tint: light-dark(#f1faf1, #0d2e0d);
+  --color-live-ink: light-dark(#0e700e, #54b054);
+  --color-agent-tint: light-dark(#fdf6f3, #3b2721);
+  --color-agent-ink: light-dark(#a3521b, #f1a875);
+  --color-terra: light-dark(#a3521b, #f1a875);
+  --color-danger: light-dark(#c50f1f, #f1707b);
+
+  /* Initials avatars, from Fluent's persona colours, dark enough for white initials in both themes. */
+  --color-persona-1: #8a650a;
+  --color-persona-2: #0f6cbd;
+  --color-persona-3: #8e562e;
+  --color-persona-4: #03787c;
+  --color-persona-5: #5c2e91;
+  --color-persona-6: #b0470b;
+  --color-persona-7: #407005;
+  --color-persona-8: #3b55d6;
+  --color-on-persona: #ffffff;
 
   /* The galaxy keeps its night sky in both themes; gold stays in the logo star. */
   --color-sky: #12172e;
@@ -45,16 +57,17 @@
   --color-agent: #e9967a;
 
   --font-brand: "Reem Kufi Variable", system-ui, sans-serif;
-  --font-body: -apple-system, system-ui, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --font-body: "Segoe UI", -apple-system, system-ui, Roboto, "Helvetica Neue", sans-serif;
 
   --space-sm: 8px;
   --space-md: 16px;
   --space-lg: 24px;
   --space-xl: 40px;
   --radius: 8px;
+  --radius-control: 4px;
   --radius-pill: 999px;
-  /* LinkedIn's card edge: a hairline ring rather than a cast shadow. */
-  --shadow: 0 0 0 1px rgb(140 140 140 / 20%);
+  /* Fluent's low elevation: a soft edge and a short shadow. */
+  --shadow: 0 0 2px rgb(0 0 0 / 12%), 0 1px 2px rgb(0 0 0 / 14%);
   --target: 44px;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -65,4 +78,11 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
+  --shadow: 0 0 2px rgb(0 0 0 / 24%), 0 1px 2px rgb(0 0 0 / 28%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --shadow: 0 0 2px rgb(0 0 0 / 24%), 0 1px 2px rgb(0 0 0 / 28%);
+  }
 }

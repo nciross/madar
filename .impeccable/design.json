@@ -1,43 +1,43 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-03T19:16:45.170Z",
+  "generatedAt": "2026-12-03T20:07:24.021Z",
   "title": "Design System: Madar",
   "extensions": {
     "colorMeta": {
-      "linkedin-blue": {
+      "outlook-blue": {
         "role": "primary",
-        "displayName": "LinkedIn Blue",
-        "canonical": "light-dark(#0a66c2, #71b7fb)"
+        "displayName": "Outlook Blue",
+        "canonical": "light-dark(#0f6cbd, #479ef5)"
+      },
+      "persona-blue": {
+        "role": "secondary",
+        "displayName": "Persona colours",
+        "canonical": "#8a650a #0f6cbd #8e562e #03787c #5c2e91 #b0470b #407005 #3b55d6"
       },
       "live-green": {
         "role": "secondary",
         "displayName": "Live Green",
-        "canonical": "light-dark(#1d6b3a, #8fd5a6)"
+        "canonical": "light-dark(#0e700e, #54b054)"
       },
-      "agent-amber": {
-        "role": "secondary",
-        "displayName": "Agent Amber",
-        "canonical": "light-dark(#915907, #e8b07e)"
-      },
-      "page-grey": {
+      "neutral-grey": {
         "role": "neutral",
-        "displayName": "Page Grey",
-        "canonical": "light-dark(#f4f2ee, #000000)"
+        "displayName": "Neutral Grey",
+        "canonical": "light-dark(#f5f5f5, #141414)"
       },
       "card-white": {
         "role": "neutral",
         "displayName": "Card White",
-        "canonical": "light-dark(#ffffff, #1b1f23)"
+        "canonical": "light-dark(#ffffff, #292929)"
       },
       "ink": {
         "role": "neutral",
         "displayName": "Ink",
-        "canonical": "light-dark(#191919, #e9e6e1)"
+        "canonical": "light-dark(#242424, #ffffff)"
       },
       "hairline": {
         "role": "neutral",
         "displayName": "Hairline",
-        "canonical": "light-dark(#e0dfdc, #33383d)"
+        "canonical": "light-dark(#e0e0e0, #3d3d3d)"
       }
     },
     "typographyMeta": {
@@ -52,9 +52,9 @@
     },
     "shadows": [
       {
-        "name": "card-ring",
-        "value": "0 0 0 1px rgb(140 140 140 / 20%)",
-        "purpose": "Every card's edge, in both themes."
+        "name": "fluent-low",
+        "value": "0 0 2px rgb(0 0 0 / 12%), 0 1px 2px rgb(0 0 0 / 14%)",
+        "purpose": "Cards and panels; doubled in opacity in dark."
       }
     ],
     "motion": [
@@ -100,7 +100,7 @@
       "refersTo": "button-primary",
       "description": "Every primary action: gold, near-black text.",
       "html": "<button class=\"ds-btn-primary\">Start</button>",
-      "css": ".ds-btn-primary { background: var(--color-action, #0a66c2); color: var(--color-on-action, #ffffff); min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; font: 600 1rem system-ui, sans-serif; cursor: pointer; transition: background 150ms; } .ds-btn-primary:hover { background: var(--color-action-strong, #004182); } .ds-btn-primary:focus-visible { outline: 3px solid var(--color-primary, #0a66c2); outline-offset: 2px; }"
+      "css": ".ds-btn-primary { background: var(--color-action, #0f6cbd); color: var(--color-on-action, #ffffff); min-height: 44px; padding: 0 16px; border: 0; border-radius: 4px; font: 600 1rem system-ui, sans-serif; cursor: pointer; transition: background 150ms; } .ds-btn-primary:hover { background: var(--color-action-strong, #115ea3); } .ds-btn-primary:focus-visible { outline: 3px solid var(--color-primary, #0f6cbd); outline-offset: 2px; }"
     },
     {
       "name": "Quiet Button",
@@ -108,7 +108,7 @@
       "refersTo": "button-quiet",
       "description": "Secondary actions such as Continue and Cancel.",
       "html": "<button class=\"ds-btn-quiet\">Continue</button>",
-      "css": ".ds-btn-quiet { background: none; color: var(--color-primary, #0a66c2); min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; font: 600 1rem system-ui, sans-serif; cursor: pointer; } .ds-btn-quiet:hover { background: var(--color-selected, #e8f1fb); } .ds-btn-quiet:focus-visible { outline: 3px solid var(--color-primary, #0a66c2); outline-offset: 2px; }"
+      "css": ".ds-btn-quiet { background: none; color: var(--color-primary, #0f6cbd); min-height: 44px; padding: 0 16px; border: 0; border-radius: 4px; font: 600 1rem system-ui, sans-serif; cursor: pointer; } .ds-btn-quiet:hover { background: var(--color-selected, #ebf3fc); } .ds-btn-quiet:focus-visible { outline: 3px solid var(--color-primary, #0f6cbd); outline-offset: 2px; }"
     },
     {
       "name": "Input",
@@ -116,36 +116,43 @@
       "refersTo": "input",
       "description": "Text fields.",
       "html": "<input class=\"ds-input\" placeholder=\"name@company.com\">",
-      "css": ".ds-input { min-height: 44px; padding: 0 16px; border: 1px solid var(--color-border, #7f7f7f); border-radius: 8px; background: var(--color-surface, #fff); color: var(--color-text, #191919); font: 1rem system-ui, sans-serif; } .ds-input:hover { border-color: var(--color-primary, #0a66c2); } .ds-input:focus-visible { outline: 3px solid var(--color-primary, #0a66c2); outline-offset: 2px; }"
+      "css": ".ds-input { min-height: 44px; padding: 0 16px; border: 1px solid var(--color-border, #8a8a8a); border-radius: 8px; background: var(--color-surface, #fff); color: var(--color-text, #242424); font: 1rem system-ui, sans-serif; } .ds-input:hover { border-color: var(--color-primary, #0f6cbd); } .ds-input:focus-visible { outline: 3px solid var(--color-primary, #0f6cbd); outline-offset: 2px; }"
     },
     {
       "name": "Stage Star",
       "kind": "custom",
       "description": "An app's stage: the khatam star filled point by point (here: build, four of eight).",
       "html": "<svg class=\"ds-star\" viewBox=\"0 0 48 48\" width=\"40\" height=\"40\" role=\"img\" aria-label=\"Stage: Build\"><g><path class=\"on\" d=\"M24 3l5.2 10.4H18.8z\"/><path class=\"on\" d=\"M38.8 9.2l-3.7 11-7.4-7.4z\"/><path class=\"on\" d=\"M45 24l-10.4 5.2V18.8z\"/><path class=\"on\" d=\"M38.8 38.8l-11-3.7 7.4-7.4z\"/><path d=\"M24 45l-5.2-10.4h10.4z\"/><path d=\"M9.2 38.8l3.7-11 7.4 7.4z\"/><path d=\"M3 24l10.4-5.2v10.4z\"/><path d=\"M9.2 9.2l11 3.7-7.4 7.4z\"/></g><circle cx=\"24\" cy=\"24\" r=\"8.5\"/></svg>",
-      "css": ".ds-star path { fill: transparent; stroke: var(--color-action, #0a66c2); stroke-width: 1.4; stroke-linejoin: round; transition: fill 320ms; } .ds-star path.on { fill: var(--color-action, #0a66c2); } .ds-star circle { fill: var(--color-header, #191919); }"
+      "css": ".ds-star path { fill: transparent; stroke: var(--color-action, #0f6cbd); stroke-width: 1.4; stroke-linejoin: round; transition: fill 320ms; } .ds-star path.on { fill: var(--color-action, #0f6cbd); } .ds-star circle { fill: var(--color-header, #242424); }"
     },
     {
       "name": "Theme Switch",
       "kind": "nav",
       "description": "Light, Dark or System, chosen per person.",
       "html": "<div class=\"ds-theme\"><button aria-pressed=\"false\">Light</button><button aria-pressed=\"true\">Dark</button><button aria-pressed=\"false\">System</button></div>",
-      "css": ".ds-theme { display: inline-flex; border: 1px solid var(--color-line, #e0dfdc); border-radius: 999px; } .ds-theme button { min-height: 38px; padding: 0 12px; border: 0; border-radius: 8px; background: none; color: var(--color-text-muted, #5e5e5e); font: 0.875rem system-ui, sans-serif; cursor: pointer; } .ds-theme button[aria-pressed=\"true\"] { background: var(--color-selected, #e8f1fb); color: var(--color-primary-strong, #191919); font-weight: 600; } .ds-theme button:focus-visible { outline: 3px solid var(--color-primary, #0a66c2); outline-offset: 2px; }"
+      "css": ".ds-theme { display: inline-flex; border: 1px solid var(--color-line, #e0e0e0); border-radius: 999px; } .ds-theme button { min-height: 38px; padding: 0 12px; border: 0; border-radius: 8px; background: none; color: var(--color-text-muted, #616161); font: 0.875rem system-ui, sans-serif; cursor: pointer; } .ds-theme button[aria-pressed=\"true\"] { background: var(--color-selected, #ebf3fc); color: var(--color-primary-strong, #242424); font-weight: 600; } .ds-theme button:focus-visible { outline: 3px solid var(--color-primary, #0f6cbd); outline-offset: 2px; }"
+    },
+    {
+      "name": "Project Avatar",
+      "kind": "custom",
+      "description": "A project's initials in its persona colour, leading each row.",
+      "html": "<span class=\"ds-avatar\">TN</span>",
+      "css": ".ds-avatar { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--color-persona-1, #8a650a); color: #fff; font: 600 0.9375rem 'Segoe UI', system-ui, sans-serif; }"
     }
   ],
   "narrative": {
-    "northStar": "The professional network's feed",
-    "overview": "The owner asked for Madar to look like LinkedIn: a place every employee already knows how to read. A light grey page, white rounded cards, a white top bar with icons above their labels, blue pill buttons, and a charcoal dark mode. Madar keeps the gold logo star with its orbit, the galaxy that forms on the sign-in page, and the stage star that fills through idea, questions, build, test and production.",
+    "northStar": "Your inbox for ideas",
+    "overview": "The owner asked for Madar to look like the Outlook app: the Microsoft 365 tool every employee opens each morning. A blue header edge to edge, pill tabs with the current one white, white rows that each start with a coloured initials avatar, Fluent's small-cornered buttons, and a charcoal dark mode. Madar keeps the gold logo star, the sign-in galaxy and the stage star.",
     "keyCharacteristics": [
-      "Grey page, white cards with a hairline ring, 8px corners.",
-      "Blue pill buttons for actions; gold only in the logo.",
-      "A white top bar with icons above labels; the workspace menu as a card in the left column.",
-      "The stage star beside every app, always with a word."
+      "A blue header in light, charcoal in dark, with white text.",
+      "Pill tabs; the current one white with blue text.",
+      "Rows led by a round initials avatar in a persona colour.",
+      "Blue actions with 4px corners; cards with 8px corners and Fluent's low shadow."
     ],
     "rules": [
       {
         "name": "The One Blue Rule",
-        "body": "Blue means \"you can act here\": buttons, links, selection. Nothing decorative is blue.",
+        "body": "The header and everything you can act on share one blue; nothing decorative is blue.",
         "section": "colors"
       },
       {
@@ -155,14 +162,14 @@
       }
     ],
     "dos": [
-      "Do keep buttons as blue pills and cards as white 8px rectangles with a hairline ring.",
-      "Do define every new colour once with `light-dark()` and check it in both themes.",
-      "Do pair the stage star with its word."
+      "Do keep the header blue (charcoal in dark) and the current tab a white pill.",
+      "Do start every project row with its initials avatar.",
+      "Do define every new colour once with `light-dark()` and check it in both themes."
     ],
     "donts": [
       "Don't use mauve, purple gradients or gradient text.",
       "Don't use gold outside the logo star and the sign-in galaxy.",
-      "Don't cast shadows under cards; use the hairline ring.",
+      "Don't use pill shapes for action buttons; actions have 4px corners, tabs are pills.",
       "Don't make anything reachable only through the galaxy."
     ]
   }

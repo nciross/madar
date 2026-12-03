@@ -45,7 +45,7 @@ A software factory that looks like a chat-and-preview builder but gives every ap
 ## Brand Commitments
 
 - The name Madar means *orbit* in Arabic. The logo is a star with a satellite on its orbit.
-- The interface looks like LinkedIn, as the owner asked: grey page, white cards, white top bar, blue pill buttons, with light, dark and system themes chosen by each person. Gold stays in the logo star.
+- The interface looks like the Outlook app, as the owner asked: a blue header, pill tabs, rows led by initials avatars, Fluent buttons, with light, dark and system themes chosen by each person. Gold stays in the logo star.
 - The galaxy stays as the sign-in moment and as an optional view; nothing is reachable only through it.
 - The owner rejected green and mauve.
 

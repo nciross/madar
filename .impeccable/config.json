@@ -2,16 +2,6 @@
   "detector": {
     "ignoreRules": [],
     "ignoreFiles": [],
-    "ignoreValues": [
-      {
-        "rule": "cream-palette",
-        "value": "*",
-        "files": [
-          "src/web/src/styles/tokens.css"
-        ],
-        "createdAt": "2026-12-03T19:15:51.068Z",
-        "reason": "The owner asked for LinkedIn's look; #f4f2ee is LinkedIn's page colour."
-      }
-    ]
+    "ignoreValues": []
   }
 }

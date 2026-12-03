@@ -1,7 +1,7 @@
 import { ChevronRight } from "lucide-react";
 import { day } from "../ui/format";
 import { FavoriteButton } from "./FavoriteButton";
-import { KindIcon } from "./KindIcon";
+import { ProjectAvatar } from "./ProjectAvatar";
 import { StatusBadge } from "./StatusBadge";
 import type { Project } from "./types";
 
@@ -34,7 +34,7 @@ export function ProjectTable({ projects, selectedId, bornId, onSelect }: Props) 
                 aria-pressed={project.id === selectedId}
                 onClick={() => onSelect(project.id)}
               >
-                <KindIcon kind={project.kind} />
+                <ProjectAvatar project={project} />
                 <span className="row-name">
                   {project.name}
                   <span className="row-kind">{project.kind}</span>

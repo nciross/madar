@@ -2,7 +2,7 @@ import { CircleCheck, Hammer, Wrench, X } from "lucide-react";
 import { useState } from "react";
 import { Link } from "../app/navigation";
 import { day } from "../ui/format";
-import { KindIcon } from "./KindIcon";
+import { ProjectAvatar } from "./ProjectAvatar";
 import { Sharing } from "./Sharing";
 import { StatusBadge } from "./StatusBadge";
 import type { Project } from "./types";
@@ -12,7 +12,7 @@ export function ProjectDetails({ project, onClose }: { project: Project; onClose
   return (
     <>
       <header className="panel-header">
-        <KindIcon kind={project.kind} />
+        <ProjectAvatar project={project} />
         <h2>{project.name}</h2>
         <button type="button" className="icon-button" aria-label="Close" onClick={onClose}>
           <X aria-hidden="true" />

@@ -100,18 +100,17 @@ h3 > .lucide {
   gap: 0 var(--space-lg);
   min-height: 60px;
   padding: var(--space-sm) var(--space-md);
-  border-bottom: 1px solid var(--color-line);
   background: var(--color-header);
   color: var(--color-on-header);
   view-transition-name: bar;
 }
 
 .bar .logo-orbit {
-  stroke: var(--color-primary);
+  stroke: var(--color-on-header-muted);
 }
 
 .bar .logo-satellite {
-  fill: var(--color-primary);
+  fill: var(--color-on-header);
 }
 
 .bar :focus-visible {
@@ -165,30 +164,30 @@ h3 > .lucide {
   gap: var(--space-md);
 }
 
+/* Pill tabs on the blue bar, the current one white, like Outlook's Prioritaire. */
 .nav a {
   position: relative;
   display: inline-flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  min-width: 80px;
-  min-height: 52px;
-  color: var(--color-on-header-muted);
-  font-size: 0.75rem;
+  gap: var(--space-sm);
+  min-height: 40px;
+  padding: 0 var(--space-md);
+  border-radius: var(--radius-pill);
+  color: var(--color-on-header);
   text-decoration: none;
 }
 
-.nav a:hover,
-.nav a[aria-current="page"] {
-  color: var(--color-on-header);
+.nav a:hover {
+  background: var(--color-rail-active);
 }
 
-.nav a .lucide {
-  width: 24px;
-  height: 24px;
+.nav a[aria-current="page"] {
+  background: var(--color-surface);
+  color: var(--color-primary);
 }
 
 .nav a::after {
+  display: none;
   position: absolute;
   inset: auto 0 -8px;
   height: 2px;
@@ -258,6 +257,16 @@ h3 > .lucide {
 
 .bar .theme-switch {
   margin-inline-start: auto;
+  border-color: color-mix(in srgb, var(--color-on-header) 35%, transparent);
+}
+
+.bar .theme-switch button {
+  color: var(--color-on-header);
+}
+
+.bar .theme-switch button[aria-pressed="true"] {
+  background: var(--color-surface);
+  color: var(--color-primary);
 }
 
 .theme-switch button {
@@ -340,7 +349,7 @@ textarea {
   min-height: var(--target);
   padding: 0 20px;
   border: 0;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   font: inherit;
   font-weight: 600;
   cursor: pointer;
@@ -384,7 +393,7 @@ textarea {
   translate: 3px 0;
 }
 
-/* Blue pill actions, as on LinkedIn. */
+/* Outlook blue actions with Fluent's small corners. */
 .button {
   background: var(--color-action);
   color: var(--color-on-action);
@@ -466,13 +475,15 @@ textarea {
   margin-inline: auto;
 }
 
+/* On a phone the sections are pills on the blue bar, like Outlook's Prioritaire and Autres. */
 .side-nav {
   display: flex;
+  gap: var(--space-sm);
   view-transition-name: side-nav;
   overflow-x: auto;
-  background: var(--color-surface);
-  box-shadow: var(--shadow);
-  color: var(--color-text-muted);
+  padding: 0 var(--space-sm) var(--space-md);
+  background: var(--color-header);
+  color: var(--color-on-header);
 }
 
 .side-nav a {
@@ -488,31 +499,54 @@ textarea {
   text-decoration: none;
 }
 
+.side-nav a {
+  border-radius: var(--radius-pill);
+}
+
 .side-nav a:hover {
-  color: var(--color-text);
+  background: var(--color-rail-active);
 }
 
 .side-marker {
   position: absolute;
   z-index: -1;
-  inset: 4px;
-  border-radius: var(--radius);
-  background: var(--color-selected);
+  inset: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
   view-transition-name: side-marker;
 }
 
 .side-nav a[aria-current="page"] {
-  color: var(--color-primary-strong);
+  color: var(--color-primary);
   font-weight: 600;
 }
 
 .side-nav .count {
-  background: var(--color-raised);
-  color: inherit;
+  background: var(--color-rail-active);
+  color: var(--color-on-header);
+}
+
+.side-nav a[aria-current="page"] .count {
+  background: var(--color-selected);
+  color: var(--color-primary);
+}
+
+@media (min-width: 60rem) {
+  .side-nav .count {
+    background: var(--color-raised);
+    color: var(--color-text-muted);
+  }
 }
 
 .side-nav :focus-visible {
+  outline-color: var(--color-on-header);
   outline-offset: -3px;
+}
+
+@media (min-width: 60rem) {
+  .side-nav :focus-visible {
+    outline-color: var(--color-primary);
+  }
 }
 
 .count {
@@ -1890,6 +1924,64 @@ a.button {
   translate: 0;
 }
 
+/* Initials in a coloured circle, as in Outlook's message list. */
+.project-avatar {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--color-on-persona);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.persona-1 {
+  background: var(--color-persona-1);
+}
+.persona-2 {
+  background: var(--color-persona-2);
+}
+.persona-3 {
+  background: var(--color-persona-3);
+}
+.persona-4 {
+  background: var(--color-persona-4);
+}
+.persona-5 {
+  background: var(--color-persona-5);
+}
+.persona-6 {
+  background: var(--color-persona-6);
+}
+.persona-7 {
+  background: var(--color-persona-7);
+}
+.persona-8 {
+  background: var(--color-persona-8);
+}
+
+.project-avatar-badge {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--color-surface);
+  border-radius: 50%;
+  background: var(--color-agent-ink);
+}
+
+.project-avatar-badge .lucide {
+  width: 12px;
+  height: 12px;
+  color: var(--color-on-persona);
+}
+
 .kind-icon {
   display: inline-grid;
   flex: none;
@@ -2179,22 +2271,31 @@ a.button {
 
   .workspace {
     display: grid;
-    grid-template-columns: 17rem minmax(0, 1fr);
+    grid-template-columns: 16rem minmax(0, 1fr);
     min-height: calc(100dvh - 60px);
   }
 
-  /* A card in the left column, like LinkedIn's. */
+  /* Outlook's folder pane: flat, beside the list. */
   .side-nav {
     flex-direction: column;
-    align-self: start;
     gap: 4px;
-    margin: var(--space-lg) 0 var(--space-lg) var(--space-lg);
-    padding: var(--space-sm);
-    border-radius: var(--radius);
+    padding: var(--space-md) var(--space-sm);
+    border-inline-end: 1px solid var(--color-line);
+    background: var(--color-surface);
+    color: var(--color-text);
   }
 
   .side-nav a {
-    border-radius: var(--radius);
+    border-radius: var(--radius-control);
+  }
+
+  .side-nav a:hover {
+    background: var(--color-raised);
+  }
+
+  .side-marker {
+    border-radius: var(--radius-control);
+    background: var(--color-selected);
   }
 
   .bar {
