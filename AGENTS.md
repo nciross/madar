@@ -6,7 +6,7 @@ Read [docs/product-brief.md](docs/product-brief.md) before architecture work, [P
 
 ## Status
 
-Follows template v0.4.0. Built so far: the workspace (dashboard, in progress, live, my projects, favorites, shared with me), project creation and sharing, the builder (chat, preview, code, board, pipelines), and the administration panel. The builder has run end to end only with local folders and a scripted model: its Azure DevOps and Azure AI Foundry clients are tested against fakes, never against the real services. Madar runs in Azure (`rg-madar-platform`, `rg-madar-prod`), deployed by hand with the scripts the pipelines use: `platform/deploy.sh` and `pipelines/deploy.sh` in `madar-gitops`. The Azure DevOps organization is `madar-platform`; until it is connected to the Entra directory nothing is pushed, no pipeline runs, and the builder cannot create repositories.
+Follows template v0.4.1. Built so far: the workspace (dashboard, in progress, live, my projects, favorites, shared with me), project creation and sharing, the builder (chat, preview, code, board, pipelines), and the administration panel. The builder has run end to end only with local folders and a scripted model: its Azure DevOps and Azure AI Foundry clients are tested against fakes, never against the real services. Madar runs in Azure (`rg-madar-factory`, `rg-madar-prod`), deployed by hand with the scripts the pipelines use: `platform/deploy.sh` and `pipelines/deploy.sh` in `madar-gitops`. The Azure DevOps organization is `madar-factory`, in the same Entra directory as the subscription, so Madar's managed identity can use it.
 
 ## Repositories
 
