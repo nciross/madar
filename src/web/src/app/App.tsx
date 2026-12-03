@@ -1,15 +1,14 @@
 import { AuthenticatedTemplate, UnauthenticatedTemplate, useMsal } from "@azure/msal-react";
-import { LayoutDashboard, LogOut, Settings } from "lucide-react";
+import { LayoutDashboard, Settings } from "lucide-react";
 import { lazy, Suspense, useEffect } from "react";
 import { AdminPage } from "../admin/AdminPage";
 import { Logo } from "../brand/Logo";
 import { Skeleton } from "../ui/Skeleton";
-import { ThemeSwitch } from "../ui/Theme";
 import { Toasts } from "../ui/Toasts";
 import { Workspace } from "../workspace/Workspace";
-import { Avatar } from "./Avatar";
+import { AccountMenu } from "./AccountMenu";
 import { request } from "./api";
-import { getAccessToken, signOut } from "./auth";
+import { getAccessToken } from "./auth";
 import { Link, usePath } from "./navigation";
 import { Welcome } from "./Welcome";
 
@@ -62,15 +61,7 @@ function SignedIn() {
             </Link>
           </nav>
         )}
-        <ThemeSwitch />
-        <span className="who">
-          {account?.name && <Avatar name={account.name} />}
-          <span className="who-name">{account?.name}</span>
-        </span>
-        <button type="button" className="bar-button" aria-label="Sign out" onClick={signOut}>
-          <LogOut aria-hidden="true" />
-          <span>Sign out</span>
-        </button>
+        <AccountMenu name={account?.name} email={account?.username} />
       </header>
       {project?.[1] ? (
         <Suspense fallback={<Skeleton label="Loading the builder" />}>

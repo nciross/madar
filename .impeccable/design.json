@@ -119,13 +119,6 @@
       "css": ".ds-input { min-height: 44px; padding: 0 16px; border: 1px solid var(--color-border, #8a8a8a); border-radius: 8px; background: var(--color-surface, #fff); color: var(--color-text, #242424); font: 1rem system-ui, sans-serif; } .ds-input:hover { border-color: var(--color-primary, #0f6cbd); } .ds-input:focus-visible { outline: 3px solid var(--color-primary, #0f6cbd); outline-offset: 2px; }"
     },
     {
-      "name": "Stage Star",
-      "kind": "custom",
-      "description": "An app's stage: the khatam star filled point by point (here: build, four of eight).",
-      "html": "<svg class=\"ds-star\" viewBox=\"0 0 48 48\" width=\"40\" height=\"40\" role=\"img\" aria-label=\"Stage: Build\"><g><path class=\"on\" d=\"M24 3l5.2 10.4H18.8z\"/><path class=\"on\" d=\"M38.8 9.2l-3.7 11-7.4-7.4z\"/><path class=\"on\" d=\"M45 24l-10.4 5.2V18.8z\"/><path class=\"on\" d=\"M38.8 38.8l-11-3.7 7.4-7.4z\"/><path d=\"M24 45l-5.2-10.4h10.4z\"/><path d=\"M9.2 38.8l3.7-11 7.4 7.4z\"/><path d=\"M3 24l10.4-5.2v10.4z\"/><path d=\"M9.2 9.2l11 3.7-7.4 7.4z\"/></g><circle cx=\"24\" cy=\"24\" r=\"8.5\"/></svg>",
-      "css": ".ds-star path { fill: transparent; stroke: var(--color-action, #0f6cbd); stroke-width: 1.4; stroke-linejoin: round; transition: fill 320ms; } .ds-star path.on { fill: var(--color-action, #0f6cbd); } .ds-star circle { fill: var(--color-header, #242424); }"
-    },
-    {
       "name": "Theme Switch",
       "kind": "nav",
       "description": "Light, Dark or System, chosen per person.",
@@ -142,7 +135,7 @@
   ],
   "narrative": {
     "northStar": "Your inbox for ideas",
-    "overview": "The owner asked for Madar to look like the Outlook app: the Microsoft 365 tool every employee opens each morning. A blue header edge to edge, pill tabs with the current one white, white rows that each start with a coloured initials avatar, Fluent's small-cornered buttons, and a charcoal dark mode. Madar keeps the gold logo star, the sign-in galaxy and the stage star.",
+    "overview": "The owner asked for Madar to look like the Outlook app: the Microsoft 365 tool every employee opens each morning. A blue header edge to edge, pill tabs with the current one white, white rows that each start with a coloured initials avatar, Fluent's small-cornered buttons, and a charcoal dark mode. Madar keeps the gold logo star, the sign-in galaxy, and shows each app's stage with a standard icon.",
     "keyCharacteristics": [
       "A blue header in light, charcoal in dark, with white text.",
       "Pill tabs; the current one white with blue text.",

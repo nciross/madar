@@ -1,11 +1,11 @@
 import { LogIn } from "lucide-react";
 import { Logo } from "../brand/Logo";
 import { Dust } from "../galaxy/Dust";
-import { type Stage, StageStar } from "../ui/StageStar";
+import { type Stage, StageIcon } from "../ui/StageIcon";
 import { ThemeSwitch } from "../ui/Theme";
 import { signIn } from "./auth";
 
-/** What happens after signing in, in the order it happens, each with its stage of the star. */
+/** What happens after signing in, in the order it happens, each with its stage icon. */
 const steps: { stage: Stage; text: string }[] = [
   { stage: "idea", text: "Describe your idea in your own words." },
   {
@@ -32,7 +32,7 @@ export function Welcome() {
           <ol className="welcome-steps">
             {steps.map((step) => (
               <li key={step.stage}>
-                <StageStar stage={step.stage} size={32} />
+                <StageIcon stage={step.stage} size={24} />
                 <span>{step.text}</span>
               </li>
             ))}

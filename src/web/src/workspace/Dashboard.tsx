@@ -6,7 +6,7 @@ import { ProjectTable } from "../projects/ProjectTable";
 import type { Project } from "../projects/types";
 import { Empty } from "../ui/Empty";
 import { when } from "../ui/format";
-import { StageStar, stages } from "../ui/StageStar";
+import { StageIcon, stages } from "../ui/StageIcon";
 import { IdeaBox } from "./IdeaBox";
 import { sections } from "./sections";
 
@@ -50,7 +50,7 @@ export function Dashboard({ firstName, onStart, projects, selectedId, bornId, on
         <ol className="stages" aria-label="Every app goes through these stages">
           {stages.map((stage) => (
             <li key={stage.id}>
-              <StageStar stage={stage.id} size={22} />
+              <StageIcon stage={stage.id} size={20} />
               {stage.title}
             </li>
           ))}

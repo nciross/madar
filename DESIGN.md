@@ -111,7 +111,7 @@ components:
 
 The owner asked for Madar to look like the Outlook app: the Microsoft 365 tool every employee opens each morning. A blue header edge to edge, pill tabs with the current one white, white rows that each start with a coloured initials avatar, Fluent's small-cornered buttons, and a charcoal dark mode. Each person chooses a light, dark or system theme; every colour is defined once with both values.
 
-Madar keeps two things of its own: the gold logo star with its orbit, and the galaxy that forms on the sign-in page. The logo's eight-pointed star also shows each app's stage, filling point by point through idea, questions, build, test and production.
+Madar keeps two things of its own: the gold logo star with its orbit, and the galaxy that forms on the sign-in page. Each app's stage (idea, questions, build, test, production) is shown with a standard icon from the same set as every other icon.
 
 **Key Characteristics:**
 - A blue header in light, charcoal in dark, with white text.
@@ -124,7 +124,7 @@ Madar keeps two things of its own: the gold logo star with its orbit, and the ga
 Outlook's: neutral greys and white, one blue for the header and every action. Each token pairs a light and a dark value through `light-dark()`.
 
 ### Primary
-- **Outlook Blue** (outlook-blue; dark-blue in dark): the header bar, primary buttons, links, quiet buttons, focus rings, selection, the person's chat messages and the stage star's points.
+- **Outlook Blue** (outlook-blue; dark-blue in dark): the header bar, primary buttons, links, quiet buttons, focus rings, selection, the person's chat messages and the stage icons.
 
 ### Secondary
 - **Persona colours** (persona-gold to persona-indigo): one per project for its initials avatar, chosen from the name so it never changes; dark enough for white initials at 4.5:1 in both themes.
@@ -172,7 +172,10 @@ Buttons and the folder pane's items have 4px corners; cards and inputs 8px; tabs
 - **Quiet:** blue text, no background; a pale blue wash on hover.
 
 ### Header
-Blue (charcoal in dark), white text: the wordmark; for administrators, Workspace and Administration as pill tabs, the current one white with blue text; the theme switch as a pill control in the same language; the person; Sign out.
+Blue (charcoal in dark), white text: the wordmark; for administrators, Workspace and Administration as pill tabs, the current one white with blue text; then the person's avatar and name, which open the account menu.
+
+### Account Menu
+A white popover under the avatar, as in Microsoft 365: the person's name and email, Theme with Light, Dark and System as a pill control, then Sign out. It closes on Escape or a click outside. The sign-in page keeps the theme control on its own, since no one is signed in there yet.
 
 ### Folder Pane and Section Pills
 From 60rem: a flat white pane, icon, label and count per section, the current one on a pale blue wash in blue. On a phone: pills on the blue strip, the current one white with blue text, counts on a darker blue chip.
@@ -183,8 +186,8 @@ White cards of ruled rows. Each row starts with a 40px round initials avatar in 
 ### Idea Box
 A white card: a borderless 1.125rem textarea, the App/Agent pill choice, a one-line hint, and the blue Start button; its edge turns blue while it has focus.
 
-### Stage Star
-The logo's eight-pointed star, outlined in blue around a dark core: one, two, four, six or eight points filled for idea, questions, build, test and production; the core turns amber in production. Always paired with its word.
+### Stage Icons
+Standard Lucide icons, the same set as every other icon: a lightbulb for idea, a question bubble for questions, a hammer for build, a flask for test, a rocket for production. Blue, and green in production; always paired with their word.
 
 ## Do's and Don'ts
 
