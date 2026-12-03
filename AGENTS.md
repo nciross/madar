@@ -6,7 +6,7 @@ Read [docs/product-brief.md](docs/product-brief.md) before architecture work, [P
 
 ## Status
 
-Follows template v0.4.2. Built so far: the workspace (dashboard, in progress, live, my projects, favorites, shared with me), project creation and sharing, the builder (chat, preview, code, board, pipelines), and the administration panel. The builder has run end to end only with local folders and a scripted model: its Azure DevOps and Azure AI Foundry clients are tested against fakes, never against the real services. Madar ran in Azure (`rg-madar-factory`, `rg-madar-prod`) and was removed on 2026-12-03 to stop costs; `platform/deploy.sh`, `pipelines/deploy.sh` and `platform/devops.sh` in `madar-gitops` recreate it. There it created the first app's repositories, plan, work items and pull request against the real Azure DevOps and AI. The Azure DevOps organization is `madar-factory`, in the same Entra directory as the subscription. Apps are moving to one Azure DevOps project each; today the code still puts them in the `Madar` project.
+Follows template v0.4.3. Built so far: the workspace (dashboard, in progress, live, my projects, favorites, shared with me), project creation and sharing, the builder (chat, preview, code, board, pipelines), and the administration panel. The builder has run end to end only with local folders and a scripted model: its Azure DevOps and Azure AI Foundry clients are tested against fakes, never against the real services. Madar ran in Azure (`rg-madar-factory`, `rg-madar-prod`) and was removed on 2026-12-03 to stop costs; `platform/deploy.sh`, `pipelines/deploy.sh` and `platform/devops.sh` in `madar-gitops` recreate it. There it created the first app's repositories, plan, work items and pull request against the real Azure DevOps and AI. The Azure DevOps organization is `madar-factory`, in the same Entra directory as the subscription. Apps are moving to one Azure DevOps project each; today the code still puts them in the `Madar` project.
 
 ## Repositories
 
@@ -110,6 +110,9 @@ The active feature comes from `.specify/feature.json` (git-ignored, per checkout
 
 ```powershell
 python -m pip install specify-cli==1.4.7
+specify init --here --script ps
 ```
+
+`specify init` asks for your AI coding agent and installs the Spec Kit commands for it. Those files and the agent's own instruction file stay on your machine: list them in `.git/info/exclude`, never commit them. The review (`/egm:egm-review`) and design (`/impeccable`) commands come from the `google/elephant-goldfish-model` and `pbakaus/impeccable` plugins for your agent.
 
 The Impeccable plugin adds hooks that run on session start, after edits and at stop. On Windows its engine installs with `scripts\impeccable.cmd engine-probe` from the plugin folder; the Git Bash launcher fails with curl error 43.
