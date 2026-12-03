@@ -155,7 +155,7 @@ Outlook's: neutral greys and white, one blue for the header and every action. Ea
 
 ## Layout
 
-Mobile first. On a phone, the blue header continues into a strip of section pills, like Outlook's Prioritaire and Autres. From 60rem a flat 16rem folder pane sits on the left, beside the work area. The home block is centred at 56rem. The project panel sits beside the lists from 80rem and is a drawer with a backdrop below that. Spacing is one scale: 8, 16, 24, 40px.
+Mobile first. On a phone, the blue header continues into a strip of section pills, like Outlook's Prioritaire and Autres. From 60rem each person chooses: a flat 16rem folder pane on the left (the default), or the same pill strip under the header as a top menu. The home block is centred at 56rem. The project panel sits beside the lists from 80rem and is a drawer with a backdrop below that. Spacing is one scale: 8, 16, 24, 40px.
 
 ## Elevation & Depth
 
@@ -175,7 +175,10 @@ Buttons and the folder pane's items have 4px corners; cards and inputs 8px; tabs
 Blue (charcoal in dark), white text: the wordmark; for administrators, Workspace and Administration as pill tabs, the current one white with blue text; then the person's avatar and name, which open the account menu.
 
 ### Account Menu
-A white popover under the avatar, as in Microsoft 365: the person's name and email, Theme with Light, Dark and System as a pill control, then Sign out. It closes on Escape or a click outside. The sign-in page keeps the theme control on its own, since no one is signed in there yet.
+A white popover under the avatar, as in Microsoft 365: the person's name and email, Preferences, then Sign out. It closes on Escape or a click outside.
+
+### Preferences
+A page of choice cards, each with a miniature of its result, saved on the device at once. Layout (wider screens only): the left sidebar or the top menu. Theme: Light, Dark or System. The sign-in page keeps its own theme control, since no one is signed in there yet.
 
 ### Folder Pane and Section Pills
 From 60rem: a flat white pane, icon, label and count per section, the current one on a pale blue wash in blue. On a phone: pills on the blue strip, the current one white with blue text, counts on a darker blue chip.

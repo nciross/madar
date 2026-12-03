@@ -315,19 +315,6 @@ h3 > .lucide {
   outline-color: var(--color-primary);
 }
 
-.account-menu .theme-switch {
-  justify-self: start;
-}
-
-/* The menu has room for the names, even on a phone. */
-.account-menu .theme-switch span {
-  position: static;
-  width: auto;
-  height: auto;
-  overflow: visible;
-  clip-path: none;
-}
-
 .account-item {
   display: flex;
   align-items: center;
@@ -345,6 +332,150 @@ h3 > .lucide {
 
 .account-item:hover {
   background: var(--color-raised);
+}
+
+.account-item-hint {
+  margin-inline-start: auto;
+  font-size: 0.875rem;
+}
+
+.account-section .account-item {
+  width: 100%;
+}
+
+/* Preferences: each choice is a card with a small picture of what it does. */
+.preferences {
+  max-width: 52rem;
+}
+
+.choices {
+  display: grid;
+  gap: var(--space-sm);
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.choices legend {
+  padding: 0;
+  margin-bottom: var(--space-sm);
+}
+
+@media (max-width: 59.99rem) {
+  .layout-choices {
+    display: none;
+  }
+}
+
+.choice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-sm);
+}
+
+.choice {
+  display: grid;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-sm) var(--space-md);
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  box-shadow: var(--shadow);
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: border-color 150ms;
+}
+
+.choice:hover {
+  border-color: var(--color-line);
+}
+
+.choice[aria-pressed="true"] {
+  border-color: var(--color-primary);
+}
+
+.choice-preview {
+  display: block;
+  height: 88px;
+  overflow: hidden;
+  border-radius: var(--radius-control);
+  background: var(--color-background);
+}
+
+.choice-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding-inline: var(--space-sm);
+  font-weight: 600;
+}
+
+.choice-label .lucide {
+  color: var(--color-primary);
+}
+
+.choice-check {
+  margin-inline-start: auto;
+}
+
+.choice-hint {
+  padding-inline: var(--space-sm);
+  font-size: 0.875rem;
+}
+
+/* Miniature screens: header, sections and content, drawn with backgrounds only. */
+.preview-shape {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.layout-sidebar {
+  background:
+    linear-gradient(var(--color-header), var(--color-header)) top / 100% 14px no-repeat,
+    linear-gradient(var(--color-surface), var(--color-surface)) 0 14px / 28% 100% no-repeat,
+    linear-gradient(var(--color-line), var(--color-line)) 34% 28px / 58% 8px no-repeat,
+    linear-gradient(var(--color-line), var(--color-line)) 34% 44px / 46% 8px no-repeat;
+}
+
+.layout-top {
+  background:
+    linear-gradient(var(--color-header), var(--color-header)) top / 100% 26px no-repeat,
+    linear-gradient(var(--color-on-header), var(--color-on-header)) 8px 17px / 22% 6px no-repeat,
+    linear-gradient(var(--color-line), var(--color-line)) 8px 40px / 84% 8px no-repeat,
+    linear-gradient(var(--color-line), var(--color-line)) 8px 56px / 70% 8px no-repeat;
+}
+
+/* Theme previews use the theme's own values, whatever theme is showing now. */
+.theme-light {
+  background:
+    linear-gradient(var(--preview-light-header), var(--preview-light-header)) top / 100% 14px
+    no-repeat,
+    linear-gradient(var(--preview-light-card), var(--preview-light-card)) 12px 26px / 70% 44px
+    no-repeat,
+    var(--preview-light-page);
+}
+
+.theme-dark {
+  background:
+    linear-gradient(var(--preview-dark-header), var(--preview-dark-header)) top / 100% 14px
+    no-repeat,
+    linear-gradient(var(--preview-dark-card), var(--preview-dark-card)) 12px 26px / 70% 44px
+    no-repeat,
+    var(--preview-dark-page);
+}
+
+.theme-system {
+  background:
+    linear-gradient(to right, transparent 50%, var(--preview-dark-page) 50%),
+    linear-gradient(var(--preview-light-header), var(--preview-light-header)) top / 100% 14px
+    no-repeat,
+    var(--preview-light-page);
 }
 
 /* Light, dark or the device's choice. */
@@ -634,7 +765,7 @@ textarea {
 }
 
 @media (min-width: 60rem) {
-  .side-nav .count {
+  :root:not([data-nav="top"]) .side-nav .count {
     background: var(--color-raised);
     color: var(--color-text-muted);
   }
@@ -646,7 +777,7 @@ textarea {
 }
 
 @media (min-width: 60rem) {
-  .side-nav :focus-visible {
+  :root:not([data-nav="top"]) .side-nav :focus-visible {
     outline-color: var(--color-primary);
   }
 }
@@ -2355,14 +2486,14 @@ a.button {
     padding: var(--space-xl) 4rem;
   }
 
-  .workspace {
+  :root:not([data-nav="top"]) .workspace {
     display: grid;
     grid-template-columns: 16rem minmax(0, 1fr);
     min-height: calc(100dvh - 60px);
   }
 
   /* Outlook's folder pane: flat, beside the list. */
-  .side-nav {
+  :root:not([data-nav="top"]) .side-nav {
     flex-direction: column;
     gap: 4px;
     padding: var(--space-md) var(--space-sm);
@@ -2371,20 +2502,24 @@ a.button {
     color: var(--color-text);
   }
 
-  .side-nav a {
+  :root:not([data-nav="top"]) .side-nav a {
     border-radius: var(--radius-control);
   }
 
-  .side-nav a:hover {
+  :root:not([data-nav="top"]) .side-nav a:hover {
     background: var(--color-raised);
   }
 
-  .side-marker {
+  :root:not([data-nav="top"]) .side-marker {
     border-radius: var(--radius-control);
     background: var(--color-selected);
   }
 
   .bar {
+    padding-inline: var(--space-lg);
+  }
+
+  :root[data-nav="top"] .side-nav {
     padding-inline: var(--space-lg);
   }
 

@@ -5,13 +5,13 @@ export type Theme = "light" | "dark" | "system";
 
 const KEY = "madar:theme";
 
-const stored = (): Theme => {
+export const storedTheme = (): Theme => {
   const value = localStorage.getItem(KEY);
   return value === "light" || value === "dark" ? value : "system";
 };
 
 /** Applies the person's choice before the first render. "system" follows the device. */
-export function applyTheme(theme: Theme = stored()) {
+export function applyTheme(theme: Theme = storedTheme()) {
   if (theme === "system") {
     delete document.documentElement.dataset.theme;
     localStorage.removeItem(KEY);
@@ -29,7 +29,7 @@ const choices = [
 
 /** Light, dark, or whatever the device uses. */
 export function ThemeSwitch() {
-  const [theme, setTheme] = useState<Theme>(stored);
+  const [theme, setTheme] = useState<Theme>(storedTheme);
 
   return (
     <fieldset className="theme-switch">

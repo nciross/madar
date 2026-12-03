@@ -3,6 +3,7 @@ import { LayoutDashboard, Settings } from "lucide-react";
 import { lazy, Suspense, useEffect } from "react";
 import { AdminPage } from "../admin/AdminPage";
 import { Logo } from "../brand/Logo";
+import { PreferencesPage } from "../preferences/PreferencesPage";
 import { Skeleton } from "../ui/Skeleton";
 import { Toasts } from "../ui/Toasts";
 import { Workspace } from "../workspace/Workspace";
@@ -35,6 +36,7 @@ function SignedIn() {
   const isAdmin = account?.idTokenClaims?.roles?.includes("Madar.Admin") ?? false;
   const path = usePath();
   const onAdminPage = path === "/admin";
+  const onPreferences = path === "/preferences";
   const project = /^\/projects\/([0-9a-f-]{36})(\/[a-z]+)?$/.exec(path);
 
   // Lets colleagues find this person when they share a project.
@@ -51,7 +53,7 @@ function SignedIn() {
         {/* One destination needs no menu. */}
         {isAdmin && (
           <nav className="nav" aria-label="Main">
-            <Link to="/" current={!onAdminPage} label="Workspace">
+            <Link to="/" current={!onAdminPage && !onPreferences} label="Workspace">
               <LayoutDashboard aria-hidden="true" />
               <span>Workspace</span>
             </Link>
@@ -69,6 +71,8 @@ function SignedIn() {
         </Suspense>
       ) : onAdminPage ? (
         <AdminPage />
+      ) : onPreferences ? (
+        <PreferencesPage />
       ) : (
         <Workspace userName={account?.name} />
       )}
