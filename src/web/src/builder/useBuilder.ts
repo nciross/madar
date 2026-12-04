@@ -22,6 +22,38 @@ export function useView<T>(id: string, view: string, enabled = true) {
   });
 }
 
+export type PreviewVersion = {
+  source: "task" | "main";
+  branch: string | null;
+  commit: string | null;
+  running: boolean;
+};
+
+/** What the preview should show: asked every second while the AI works, every 15 seconds otherwise. */
+export const usePreviewVersion = (id: string) =>
+  useQuery({
+    queryKey: ["builder", id, "preview-version"],
+    queryFn: () => request<PreviewVersion>(url(id, "/preview/version"), getAccessToken),
+    refetchInterval: (query) => (query.state.data?.running ? 1000 : 15_000),
+  });
+
+/** The web sources for a commit of the task in progress, or main; the previous ones stay while the next load. */
+export const usePreviewSources = <T>(
+  id: string,
+  commit: string | null | undefined,
+  enabled: boolean,
+) =>
+  useQuery({
+    queryKey: ["builder", id, "preview", commit ?? "main"],
+    queryFn: () =>
+      request<T>(
+        url(id, commit ? `/preview?commit=${encodeURIComponent(commit)}` : "/preview"),
+        getAccessToken,
+      ),
+    enabled,
+    placeholderData: (previous) => previous,
+  });
+
 export function useConversation(id: string) {
   const queryClient = useQueryClient();
   const conversation = useQuery({

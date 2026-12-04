@@ -306,6 +306,20 @@ a.button {
   gap: var(--space-sm);
 }
 
+/* The AI is still writing this version: said in words, with the studio's working spinner. */
+.preview-progress {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.preview-progress .lucide {
+  width: 16px;
+  height: 16px;
+}
+
 .preview-frame {
   display: block;
   width: 100%;

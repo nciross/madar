@@ -332,6 +332,7 @@ export const es: Messages = {
     temporary: " · vista previa con datos temporales",
     phone: "Ancho de teléfono",
     restart: "Reiniciar la vista previa",
+    writing: "Muestra la tarea en curso",
     title: (name) => `Vista previa de ${name}`,
   },
   admin: {

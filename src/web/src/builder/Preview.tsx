@@ -1,4 +1,5 @@
-import { RotateCw, TriangleAlert, Wrench } from "lucide-react";
+import { useQueryClient } from "@tanstack/react-query";
+import { LoaderCircle, RotateCw, TriangleAlert, Wrench } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useText } from "../i18n";
 import { AppSpot } from "../icons/MadarSpots";
@@ -7,19 +8,35 @@ import { Empty } from "../ui/Empty";
 import { Skeleton } from "../ui/Skeleton";
 import { Switch } from "../ui/Switch";
 import type { Builder } from "./types";
-import { useBuilderAction, useView } from "./useBuilder";
+import { useBuilderAction, usePreviewSources, usePreviewVersion } from "./useBuilder";
 
 type Built = { bundle?: Bundle; problem?: string };
 
+/**
+ * The app, running beside the chat. It follows the task the AI is writing, commit by commit, and
+ * swaps each new version into the same frame, so the page and its temporary data stay in place.
+ */
 export function Preview({ builder }: { builder: Builder }) {
   const t = useText();
-  const sources = useView<SourceFile[]>(builder.id, "preview");
+  const queryClient = useQueryClient();
+  const version = usePreviewVersion(builder.id);
+  const commit = version.data?.source === "task" ? version.data.commit : null;
+  const sources = usePreviewSources<SourceFile[]>(builder.id, commit, version.isSuccess);
   const [built, setBuilt] = useState<Built>();
   const [problem, setProblem] = useState<string>();
   const [round, setRound] = useState(0);
   const [phone, setPhone] = useState(false);
   const fix = useBuilderAction<{ text: string }>(builder.id, "messages");
   const frame = useRef<HTMLIFrameElement>(null);
+  const ready = useRef(false);
+
+  // Back on main after a task: main has moved, so read it again.
+  const following = `${version.data?.source}:${commit}`;
+  useEffect(() => {
+    if (version.data?.source === "main") {
+      queryClient.invalidateQueries({ queryKey: ["builder", builder.id, "preview", "main"] });
+    }
+  }, [following]);
 
   const files = sources.data;
   useEffect(() => {
@@ -33,7 +50,6 @@ export function Preview({ builder }: { builder: Builder }) {
         if (current) {
           setBuilt({ bundle: next });
           setProblem(undefined);
-          setRound((value) => value + 1);
         }
       } catch (error) {
         // The last working version stays on screen, with what went wrong above it.
@@ -47,15 +63,25 @@ export function Preview({ builder }: { builder: Builder }) {
     };
   }, [files]);
 
-  // The frame has no origin of its own, so it is recognized by its window and never trusted with more.
+  // A frame that is already running gets the new version in place; a new frame asks for it when ready.
   const bundle = built?.bundle;
+  useEffect(() => {
+    if (bundle && ready.current) {
+      frame.current?.contentWindow?.postMessage({ type: "madar:render", ...bundle }, "*");
+    }
+  }, [bundle]);
+
+  // The frame has no origin of its own, so it is recognized by its window and never trusted with more.
   useEffect(() => {
     function receive(event: MessageEvent<{ type?: string; message?: string }>) {
       if (event.source !== frame.current?.contentWindow) {
         return;
       }
-      if (event.data.type === "madar:ready" && bundle) {
-        frame.current?.contentWindow?.postMessage({ type: "madar:render", ...bundle }, "*");
+      if (event.data.type === "madar:ready") {
+        ready.current = true;
+        if (bundle) {
+          frame.current?.contentWindow?.postMessage({ type: "madar:render", ...bundle }, "*");
+        }
       } else if (event.data.type === "madar:error") {
         setProblem(String(event.data.message).slice(0, 300));
       }
@@ -64,17 +90,18 @@ export function Preview({ builder }: { builder: Builder }) {
     return () => window.removeEventListener("message", receive);
   }, [bundle]);
 
-  if (sources.isPending) {
+  if (version.isPending || sources.isPending) {
     return <Skeleton label={t.preview.loading} shape="preview" />;
   }
-  if (sources.isError) {
+  const failure = version.error ?? sources.error;
+  if (failure) {
     return (
       <p className="error" role="alert">
-        {sources.error.message}
+        {failure.message}
       </p>
     );
   }
-  if (sources.data.length === 0) {
+  if (!sources.data?.length) {
     return <Empty icon={AppSpot} text={t.preview.empty} />;
   }
 
@@ -106,6 +133,12 @@ export function Preview({ builder }: { builder: Builder }) {
               <strong>{builder.name}</strong>
               <span className="muted">{t.preview.temporary}</span>
             </span>
+            {commit && (
+              <span className="preview-progress" role="status">
+                <LoaderCircle className="spin" aria-hidden="true" />
+                {t.preview.writing}
+              </span>
+            )}
             <span className="preview-controls">
               <span className="preview-width">
                 <Switch label={t.preview.phone} checked={phone} onChange={setPhone} />
@@ -116,6 +149,7 @@ export function Preview({ builder }: { builder: Builder }) {
                 aria-label={t.preview.restart}
                 title={t.preview.restart}
                 onClick={() => {
+                  ready.current = false;
                   setProblem(undefined);
                   setRound((value) => value + 1);
                 }}

@@ -325,6 +325,7 @@ export const en = {
     temporary: " · preview with temporary data",
     phone: "Phone width",
     restart: "Restart the preview",
+    writing: "Showing the task in progress",
     title: (name: string) => `Preview of ${name}`,
   },
   admin: {

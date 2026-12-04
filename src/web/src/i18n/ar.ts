@@ -313,6 +313,7 @@ export const ar: Messages = {
     temporary: " · معاينة ببيانات مؤقتة",
     phone: "عرض الهاتف",
     restart: "إعادة تشغيل المعاينة",
+    writing: "يعرض المهمة الجارية",
     title: (name) => `معاينة ${name}`,
   },
   admin: {

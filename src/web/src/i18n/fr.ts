@@ -336,6 +336,7 @@ export const fr: Messages = {
     temporary: " · aperçu avec des données temporaires",
     phone: "Largeur téléphone",
     restart: "Relancer l'aperçu",
+    writing: "Affiche la tâche en cours",
     title: (name) => `Aperçu de ${name}`,
   },
   admin: {
