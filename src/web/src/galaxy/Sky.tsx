@@ -18,7 +18,8 @@ import { armAngle } from "./layout";
  * and make way around it, a shooting star now and then, and Madar's robot full of energy: it
  * keeps to the middle, leaning toward the pointer and following it with its eyes, and gets excited
  * when the person points at Sign in: it bounces, wiggles its antenna and throws sparkles.
- * Decoration only: hidden from assistive technology, and still when motion is reduced.
+ * Decoration only: hidden from assistive technology. When motion is reduced everything holds still
+ * except the eyes, which keep answering the person's own pointer.
  */
 
 type Star = {
@@ -161,6 +162,26 @@ export function Sky({ excited = false }: { excited?: boolean }) {
       }
       const box = sky.getBoundingClientRect();
       pointer = { x: event.clientX - box.left, y: event.clientY - box.top };
+      // With reduced motion nothing else moves, but the eyes still answer the person's own pointer.
+      if (still.matches) {
+        lookAtPointer();
+      }
+    }
+
+    // Eyes on the pointer, wherever it is on the page; ahead when there is none.
+    function lookAtPointer() {
+      const look = pointer ?? { x: position.x, y: position.y + 40 };
+      const lx = look.x - position.x;
+      const ly = look.y - position.y;
+      const reach = Math.hypot(lx, ly) || 1;
+      const pull = Math.min(1, reach / 160);
+      const ex = (lx / reach) * 13 * pull;
+      const ey = (ly / reach) * 10 * pull;
+      eyes?.setAttribute("transform", `translate(${ex.toFixed(1)} ${ey.toFixed(1)})`);
+      glints?.setAttribute(
+        "transform",
+        `translate(${(ex * 1.2).toFixed(1)} ${(ey * 1.2).toFixed(1)})`,
+      );
     }
 
     // A click or tap in the sky: the robot jumps and spins for joy.
@@ -456,16 +477,7 @@ export function Sky({ excited = false }: { excited?: boolean }) {
         `rotate(${(wag + Math.sin(time * 9) * Math.min(12, speed)).toFixed(1)} ${BALL.cx} ${ELLIPSE.cy - ELLIPSE.ry})`,
       );
 
-      // Eyes on the pointer, wherever it is on the page; ahead when there is none.
-      const look = pointer ?? { x: position.x, y: position.y + 40 };
-      const lx = look.x - position.x;
-      const ly = look.y - position.y;
-      const reach = Math.hypot(lx, ly) || 1;
-      const pull = Math.min(1, reach / 120);
-      const ex = (lx / reach) * 7 * pull;
-      const ey = (ly / reach) * 6 * pull;
-      eyes?.setAttribute("transform", `translate(${ex} ${ey})`);
-      glints?.setAttribute("transform", `translate(${ex * 1.25} ${ey * 1.25})`);
+      lookAtPointer();
 
       // A blink every few seconds; eyes squeezed shut with joy while it spins.
       nextBlink -= step;

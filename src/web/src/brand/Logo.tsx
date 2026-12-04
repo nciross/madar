@@ -24,18 +24,18 @@ const EYES_CENTRE = {
   x: ((EYES[0].x + EYES[1].x + EYES[1].width) / 2) as number,
   y: (EYES[0].y + EYES[0].height / 2) as number,
 };
-const REACH = 9;
+const REACH = 14;
 
-/** Turns the robot's eyes toward the pointer, wherever it is on the page. */
+/**
+ * Turns the robot's eyes toward the pointer, wherever it is on the page. It answers the person's
+ * own pointer, a small move, so it stays on even when the device asks for reduced motion.
+ */
 function useEyesFollow(
   svg: RefObject<SVGSVGElement | null>,
   eyes: RefObject<SVGGElement | null>,
   viewWidth: number,
 ) {
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return;
-    }
     let frame = 0;
     let pointer = { x: 0, y: 0 };
 
