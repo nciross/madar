@@ -1439,12 +1439,6 @@ a.button {
   justify-content: flex-end;
 }
 
-.message-mark {
-  flex: none;
-  width: 30px;
-  margin-block-end: 2px;
-}
-
 .run-error {
   display: flex;
   flex-wrap: wrap;
@@ -1497,11 +1491,6 @@ a.button {
 
 .progress-active {
   font-weight: 600;
-}
-
-.chat-mark {
-  width: 56px;
-  overflow: visible;
 }
 
 .idea-card {
@@ -2032,120 +2021,6 @@ a.button {
   width: 100%;
   max-width: 56rem;
   padding-top: var(--space-md);
-}
-
-.build-scene {
-  justify-self: center;
-  width: min(268px, 70vw);
-  overflow: visible;
-  margin-block-end: calc(-1 * var(--space-sm));
-}
-
-.scene-window,
-.scene-bubble {
-  fill: var(--color-surface);
-  stroke: var(--color-primary);
-  stroke-width: 3;
-}
-
-.scene-titlebar {
-  fill: var(--color-selected);
-}
-
-.scene-dot {
-  fill: var(--color-primary);
-  opacity: 0.5;
-}
-
-.scene-heading,
-.scene-picture {
-  fill: var(--color-primary);
-}
-
-.scene-picture {
-  opacity: 0.25;
-}
-
-.scene-line {
-  fill: var(--color-line);
-}
-
-.scene-button,
-.scene-sun {
-  fill: var(--color-logo-moon);
-}
-
-.scene-ring,
-.scene-antenna {
-  fill: none;
-  stroke: var(--color-primary);
-  stroke-width: 4;
-  stroke-linecap: round;
-}
-
-.scene-head-dot,
-.scene-eyes {
-  fill: var(--color-primary);
-}
-
-.scene-sun {
-  stroke: var(--color-surface);
-  stroke-width: 2.5;
-}
-
-/* The app's pieces arrive one after another, once; the robot blinks now and then. */
-.scene-piece {
-  transform-box: fill-box;
-  transform-origin: left center;
-  animation: scene-build 520ms var(--ease) both;
-}
-
-.scene-line {
-  animation-delay: 260ms;
-}
-
-.scene-line + .scene-line {
-  animation-delay: 420ms;
-}
-
-.scene-picture {
-  animation-delay: 580ms;
-}
-
-.scene-button {
-  animation-delay: 760ms;
-}
-
-.scene-agent {
-  animation: scene-arrive 600ms var(--ease) 900ms both;
-}
-
-.scene-eyes rect {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: loader-blink 3.6s 1.6s infinite;
-}
-
-@keyframes scene-build {
-  from {
-    opacity: 0;
-    scale: 0.4 1;
-  }
-}
-
-@keyframes scene-arrive {
-  from {
-    opacity: 0;
-    translate: 0 8px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .scene-piece,
-  .scene-agent,
-  .scene-eyes rect {
-    animation: none;
-  }
 }
 
 .home h1 {

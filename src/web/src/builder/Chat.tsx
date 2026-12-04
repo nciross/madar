@@ -9,7 +9,6 @@ import {
   TriangleAlert,
 } from "lucide-react";
 import { type FormEvent, type KeyboardEvent, useEffect, useRef, useState } from "react";
-import { Mark } from "../brand/Logo";
 import { useText } from "../i18n";
 import { useProjects } from "../projects/useProjects";
 import { elapsed } from "../ui/format";
@@ -75,18 +74,11 @@ export function Chat({ builder, onShowPreview }: Props) {
         {conversation.isPending && <Skeleton label={t.chat.loading} />}
         {conversation.data && messages.length === 0 && <Start builder={builder} onDraft={draft} />}
         <ol className="messages" role="log" aria-live="polite" aria-label={t.chat.messages}>
-          {messages.map((message, index) => (
+          {messages.map((message) => (
             <li
               key={message.id}
               className={`message-row message-row-${message.author.toLowerCase()}`}
             >
-              {/* The robot shows once, beside the last of the studio's messages in a row. */}
-              {message.author !== "Person" &&
-                (messages[index + 1]?.author === message.author ? (
-                  <span className="message-mark" />
-                ) : (
-                  <Mark className="message-mark" />
-                ))}
               <div className={`message message-${message.author.toLowerCase()}`} dir="auto">
                 <span className="visually-hidden">
                   {message.author === "Person" ? t.chat.fromYou : t.chat.fromStudio}
@@ -198,7 +190,6 @@ function Start({ builder, onDraft }: { builder: Builder; onDraft: (text: string)
 
   return (
     <div className="chat-start">
-      <Mark className="chat-mark" />
       <h2>{t.chat.letsBuild(builder.name)}</h2>
       <p className="muted">{t.chat.intro}</p>
       {builder.isMine && description && (
