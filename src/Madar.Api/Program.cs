@@ -1,6 +1,7 @@
 using System.Text.Json.Serialization;
 using System.Threading.RateLimiting;
 using Madar.Api.Endpoints;
+using Madar.Api.PreviewHost;
 using Madar.Api.Security;
 using Madar.Application;
 using Madar.Application.Common;
@@ -21,6 +22,16 @@ if (args is ["provision-databases"])
 }
 
 builder.AddKeyVaultSecrets();
+
+// The preview's own web address runs the same image in a mode that serves only the preview frame.
+if (PreviewHostApp.IsRequested(args, builder.Configuration))
+{
+    PreviewHostApp.Configure(builder);
+    var previewHost = builder.Build();
+    PreviewHostApp.Map(previewHost);
+    await previewHost.RunAsync();
+    return;
+}
 
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration, allowDatabasePassword: builder.Environment.IsDevelopment());
