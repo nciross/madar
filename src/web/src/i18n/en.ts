@@ -130,9 +130,13 @@ export const en = {
     viewAll: (count: number) => `View all ${count}`,
     search: (section: string) => `Search ${section}`,
     searchPlaceholder: "Search by name or owner",
-    galaxyView: "Galaxy view",
+    view: "View",
+    list: "List",
+    cards: "Cards",
+    graph: "Graph",
+    graphLabel:
+      "Who builds what: each owner and their projects. A solid line is live, a dashed line in progress.",
     noMatch: "No project matches.",
-    galaxy: "Galaxy",
     star: (name: string, agent: boolean, live: boolean) =>
       `${name}, ${agent ? "agent" : "app"}, ${live ? "live" : "in progress"}`,
   },

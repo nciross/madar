@@ -1,13 +1,20 @@
-import { Search } from "lucide-react";
+import { LayoutGrid, List, Network, Search } from "lucide-react";
 import { useState } from "react";
-import { Galaxy } from "../galaxy/Galaxy";
 import { useText } from "../i18n";
 import { SearchSpot, sectionSpots } from "../icons/MadarSpots";
+import { ProjectCards } from "../projects/ProjectCards";
+import { ProjectGraph } from "../projects/ProjectGraph";
 import { ProjectTable } from "../projects/ProjectTable";
 import type { Project } from "../projects/types";
 import { Empty } from "../ui/Empty";
-import { Switch } from "../ui/Switch";
+import { Segmented } from "../ui/Segmented";
 import type { Section } from "./sections";
+
+const views = ["list", "cards", "graph"] as const;
+type View = (typeof views)[number];
+const VIEW = "madar:view";
+
+const storedView = (): View => views.find((view) => view === localStorage.getItem(VIEW)) ?? "list";
 
 type Props = {
   section: Section;
@@ -21,11 +28,11 @@ export function SectionPage({ section, projects, selectedId, bornId, onSelect }:
   const t = useText();
   const words = t.sections[section.key];
   const [search, setSearch] = useState("");
-  // The chosen view is remembered, so someone who prefers the galaxy keeps it.
-  const [galaxy, setGalaxyState] = useState(() => localStorage.getItem("madar:galaxy") === "on");
-  const setGalaxy = (on: boolean) => {
-    localStorage.setItem("madar:galaxy", on ? "on" : "off");
-    setGalaxyState(on);
+  // The chosen view is remembered on this device, for every section.
+  const [view, setViewState] = useState<View>(storedView);
+  const setView = (next: View) => {
+    localStorage.setItem(VIEW, next);
+    setViewState(next);
   };
 
   if (projects.length === 0) {
@@ -50,17 +57,29 @@ export function SectionPage({ section, projects, selectedId, bornId, onSelect }:
             onChange={(event) => setSearch(event.target.value)}
           />
         </span>
-        <Switch label={t.workspace.galaxyView} checked={galaxy} onChange={setGalaxy} />
+        <Segmented
+          label={t.workspace.view}
+          iconsOnly
+          chosen={view}
+          onChoose={setView}
+          choices={[
+            { value: "list", label: t.workspace.list, icon: <List aria-hidden="true" /> },
+            { value: "cards", label: t.workspace.cards, icon: <LayoutGrid aria-hidden="true" /> },
+            { value: "graph", label: t.workspace.graph, icon: <Network aria-hidden="true" /> },
+          ]}
+        />
       </div>
       {shown.length === 0 ? (
         <Empty icon={SearchSpot} text={t.workspace.noMatch} />
-      ) : galaxy ? (
-        <Galaxy
-          projects={shown.toReversed()}
+      ) : view === "cards" ? (
+        <ProjectCards
+          projects={shown}
           selectedId={selectedId}
           bornId={bornId}
           onSelect={onSelect}
         />
+      ) : view === "graph" ? (
+        <ProjectGraph projects={shown} selectedId={selectedId} onSelect={onSelect} />
       ) : (
         <ProjectTable
           projects={shown}
