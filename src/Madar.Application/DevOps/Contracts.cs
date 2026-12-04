@@ -24,12 +24,14 @@ public enum PullRequestState
 }
 
 /// <param name="Problems">Why its latest checks failed. Empty while they run or when they passed.</param>
+/// <param name="Head">The last commit of its branch, when known.</param>
 public sealed record PullRequest(
     int Id,
     string Title,
     PullRequestState State,
     string? Url,
-    IReadOnlyList<string> Problems);
+    IReadOnlyList<string> Problems,
+    string? Head = null);
 
 public sealed record PipelineRun(string Name, string Version, string Status, DateTimeOffset StartedAt, string? Url);
 
@@ -67,8 +69,8 @@ public interface IRepositories
         IReadOnlyList<FileChange> changes,
         CancellationToken cancellationToken);
 
-    /// <summary>Adds a commit to the branch of an open pull request.</summary>
-    Task UpdatePullRequestAsync(
+    /// <summary>Adds a commit to the branch of an open pull request, and returns it when known.</summary>
+    Task<string?> UpdatePullRequestAsync(
         string slug,
         string branch,
         string message,
