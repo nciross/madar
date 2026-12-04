@@ -10,7 +10,11 @@ import { applyLayout } from "./ui/Layout";
 import { applyTheme } from "./ui/Theme";
 import "@fontsource-variable/reem-kufi";
 import "./styles/tokens.css";
-import "./styles/app.css";
+import "./styles/shell.css";
+import "./styles/controls.css";
+import "./styles/studio.css";
+import "./styles/workspace.css";
+import "./styles/views.css";
 
 // Before the first render, so a chosen theme, colour or language never flashes another one.
 applyTheme();

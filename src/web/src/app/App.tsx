@@ -13,10 +13,13 @@ import { storedLayout } from "../ui/Layout";
 import { Skeleton } from "../ui/Skeleton";
 import { Toasts } from "../ui/Toasts";
 import { useMedia } from "../ui/useMedia";
+import { sections } from "../workspace/sections";
 import { Workspace } from "../workspace/Workspace";
 import { AccountMenu } from "./AccountMenu";
 import { request } from "./api";
 import { getAccessToken } from "./auth";
+import { NotFoundPage } from "./NotFoundPage";
+import { Notifications } from "./Notifications";
 import { Link, usePath } from "./navigation";
 import { Welcome } from "./Welcome";
 
@@ -58,7 +61,9 @@ function SignedIn() {
   const onPreferences = path === "/preferences";
   const onHelp = path === "/help";
   const project = /^\/projects\/([0-9a-f-]{36})(\/[a-z]+)?$/.exec(path);
-  const onWorkspace = !project && !onAdminPage && !onPreferences && !onHelp;
+  // The workspace's own addresses: its home and its sections. Anything else is not found.
+  const onWorkspace = path === "/" || sections.some((section) => section.path === path);
+  const notFound = !project && !onAdminPage && !onPreferences && !onHelp && !onWorkspace;
   // With the sidebar layout on a wide screen, the workspace shows the person's menu at its foot.
   const wide = useMedia("(min-width: 60rem)");
   const accountInSidebar = onWorkspace && wide && storedLayout() === "sidebar";
@@ -78,11 +83,7 @@ function SignedIn() {
         {/* One destination needs no menu. */}
         {isAdmin && (
           <nav className="nav" aria-label={t.nav.main}>
-            <Link
-              to="/"
-              current={!onAdminPage && !onPreferences && !onHelp}
-              label={t.nav.workspace}
-            >
+            <Link to="/" current={onWorkspace} label={t.nav.workspace}>
               <WorkspaceIcon aria-hidden="true" />
               <span>{t.nav.workspace}</span>
             </Link>
@@ -92,6 +93,7 @@ function SignedIn() {
             </Link>
           </nav>
         )}
+        <Notifications />
         {!accountInSidebar && (
           <AccountMenu
             name={account?.name}
@@ -102,7 +104,7 @@ function SignedIn() {
         )}
       </header>
       {project?.[1] ? (
-        <Suspense fallback={<Skeleton label={t.studio.loading} />}>
+        <Suspense fallback={<Skeleton label={t.studio.loading} shape="studio" />}>
           <BuilderPage projectId={project[1]} tab={project[2] ?? ""} isAdmin={isAdmin} />
         </Suspense>
       ) : onAdminPage ? (
@@ -111,6 +113,8 @@ function SignedIn() {
         <PreferencesPage />
       ) : onHelp ? (
         <HelpPage />
+      ) : notFound ? (
+        <NotFoundPage />
       ) : (
         <Workspace
           userName={account?.name}

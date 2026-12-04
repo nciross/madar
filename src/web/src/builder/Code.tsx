@@ -77,7 +77,7 @@ export function Code({ builder }: { builder: Builder }) {
         </ul>
         <section className="file-content" aria-label={t.code.content}>
           {!path && <p className="muted">{t.code.choose}</p>}
-          {path && file.isPending && <Skeleton label={t.code.loadingFile} />}
+          {path && file.isPending && <Skeleton label={t.code.loadingFile} shape="text" />}
           {file.isError && (
             <p className="error" role="alert">
               {file.error.message}

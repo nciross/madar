@@ -1,0 +1,545 @@
+/* Controls, pages, the sections' navigation and the sign-in sky. Imported in order from main.tsx. */
+
+/* Controls */
+
+input,
+textarea {
+  width: 100%;
+  min-height: var(--target);
+  padding: 0 var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: inherit;
+  font: inherit;
+  transition: border-color 150ms;
+}
+
+input:hover,
+textarea:hover {
+  border-color: var(--color-primary);
+}
+
+textarea {
+  padding-block: var(--space-sm);
+  resize: vertical;
+}
+
+::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+.button,
+.button-quiet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: var(--target);
+  padding: 0 20px;
+  border: 0;
+  border-radius: var(--radius-control);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 150ms,
+    scale 120ms var(--ease);
+}
+
+.button:active,
+.button-quiet:active,
+.icon-button:active {
+  scale: 0.97;
+}
+
+.icon-button {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--target);
+  height: var(--target);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--color-primary);
+  cursor: pointer;
+  transition:
+    background 150ms,
+    scale 120ms var(--ease);
+}
+
+.icon-button:hover {
+  background: var(--color-selected);
+}
+
+.button .lucide {
+  transition: translate 200ms var(--ease);
+}
+
+.button:hover .lucide-log-in {
+  translate: 3px 0;
+}
+
+/* Outlook blue actions with Fluent's small corners. */
+.button {
+  background: var(--color-action);
+  color: var(--color-on-action);
+}
+
+.button:hover {
+  background: var(--color-action-strong);
+}
+
+.button-quiet {
+  background: none;
+  color: var(--color-primary);
+}
+
+.button-quiet:hover {
+  background: var(--color-selected);
+}
+
+.button:disabled,
+.button-quiet:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  justify-self: start;
+  min-height: var(--target);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.switch-track {
+  width: 40px;
+  height: 24px;
+  padding: 3px;
+  border-radius: 12px;
+  background: var(--color-border);
+  transition: background 150ms;
+}
+
+.switch-thumb {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--color-surface);
+  transition: transform 200ms var(--ease);
+}
+
+.switch[aria-checked="true"] .switch-track {
+  background: var(--color-primary);
+}
+
+.switch[aria-checked="true"] .switch-thumb {
+  transform: translateX(16px);
+}
+
+/* Right to left, for Arabic: the switch turns on toward the start, arrows point the way text reads. */
+:root[dir="rtl"] .switch[aria-checked="true"] .switch-thumb {
+  transform: translateX(-16px);
+}
+
+:root[dir="rtl"] .flip-rtl {
+  scale: -1 1;
+}
+
+/* Pages */
+
+.page,
+.workspace-main {
+  display: grid;
+  align-content: start;
+  gap: var(--space-lg);
+  min-width: 0;
+  padding: var(--space-lg) var(--space-md) var(--space-xl);
+}
+
+.page {
+  justify-items: start;
+  max-width: 44rem;
+  margin-inline: auto;
+}
+
+/* On a phone the sections are pills on the blue bar, like Outlook's Prioritaire and Autres. */
+.side-nav {
+  display: flex;
+  gap: var(--space-sm);
+  view-transition-name: side-nav;
+  overflow-x: auto;
+  padding: 0 var(--space-sm) var(--space-md);
+  background: var(--color-header);
+  color: var(--color-on-header);
+}
+
+.side-nav a {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 48px;
+  padding: 0 var(--space-md);
+  color: inherit;
+  text-decoration: none;
+}
+
+.side-nav a {
+  border-radius: var(--radius-pill);
+}
+
+.side-nav a:hover {
+  background: var(--color-rail-active);
+}
+
+.side-marker {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  view-transition-name: side-marker;
+}
+
+.side-nav a[aria-current="page"] {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.side-nav .count {
+  background: var(--color-rail-active);
+  color: var(--color-on-header);
+}
+
+.side-nav a[aria-current="page"] .count {
+  background: var(--color-selected);
+  color: var(--color-primary);
+}
+
+@media (min-width: 60rem) {
+  :root:not([data-nav="top"]) .side-nav .count {
+    background: var(--color-raised);
+    color: var(--color-text-muted);
+  }
+}
+
+.side-nav :focus-visible {
+  outline-color: var(--color-on-header);
+  outline-offset: -3px;
+}
+
+@media (min-width: 60rem) {
+  :root:not([data-nav="top"]) .side-nav :focus-visible {
+    outline-color: var(--color-primary);
+  }
+}
+
+.count {
+  margin-inline-start: auto;
+  padding: 0 8px;
+  border-radius: 12px;
+  background: var(--color-subtle);
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+}
+
+.count-changed {
+  animation: count 600ms var(--ease);
+}
+
+.dashboard {
+  display: grid;
+  gap: var(--space-xl);
+}
+
+.dashboard section,
+.stack {
+  display: grid;
+  gap: var(--space-md);
+  min-width: 0;
+}
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.favorite {
+  display: inline-grid;
+  place-items: center;
+  width: var(--target);
+  height: var(--target);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  cursor: pointer;
+}
+
+.favorite:hover {
+  background: var(--color-selected);
+}
+
+.favorite .lucide {
+  width: 22px;
+  height: 22px;
+  color: var(--color-border);
+  transition:
+    color 150ms,
+    fill 150ms;
+}
+
+.favorite[aria-pressed="true"] .lucide {
+  color: var(--color-primary);
+  fill: var(--color-primary);
+}
+
+.favorite-clicked[aria-pressed="true"] .lucide {
+  animation: saved 300ms var(--ease);
+}
+
+.page-header,
+.panel-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm) var(--space-md);
+}
+
+.panel-header {
+  flex-wrap: nowrap;
+}
+
+.panel-header h2 {
+  flex: 1;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm) var(--space-lg);
+}
+
+.search {
+  position: relative;
+  flex: 1 1 16rem;
+  max-width: 28rem;
+}
+
+.search .lucide {
+  position: absolute;
+  top: 12px;
+  inset-inline-start: 14px;
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+.search input {
+  padding-inline-start: 44px;
+}
+
+.split {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.content {
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.empty {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-lg) var(--space-md);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.empty .lucide {
+  width: 28px;
+  height: 28px;
+  color: var(--color-primary);
+}
+
+.panel {
+  display: grid;
+  animation: panel-in 320ms var(--ease);
+  box-shadow: var(--shadow);
+  gap: var(--space-md);
+  align-content: start;
+  min-width: 0;
+  padding: var(--space-lg);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.panel:focus {
+  outline: none;
+}
+
+.description {
+  max-width: 65ch;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-sm) var(--space-md);
+}
+
+.facts dt {
+  color: var(--color-text-muted);
+}
+
+/* Sign-in */
+
+.welcome {
+  display: grid;
+  grid-template-rows: minmax(14rem, 40dvh) auto;
+  min-height: 100dvh;
+}
+
+.welcome-sky {
+  position: relative;
+  display: grid;
+  align-content: end;
+  overflow: hidden;
+  padding: var(--space-lg) var(--space-md);
+  background: var(--color-sky);
+  color: var(--color-sky-text);
+}
+
+/* The sign-in sky: stars, and the robot flying after the pointer. */
+.sky {
+  position: absolute;
+  inset: 0;
+}
+
+.mascot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: clamp(120px, 18vw, 220px);
+  overflow: visible;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.mascot-head {
+  fill: var(--color-sky);
+  stroke: var(--color-logo-on-sky);
+}
+
+.mascot-antenna {
+  fill: none;
+  stroke: var(--color-logo-on-sky);
+  stroke-linecap: round;
+}
+
+.mascot-ball,
+.mascot-eyes {
+  fill: var(--color-logo-on-sky);
+}
+
+.mascot-eyes rect {
+  transform-box: fill-box;
+  transform-origin: center;
+  scale: 1 var(--blink, 1);
+}
+
+.mascot-glints {
+  fill: var(--color-sky-text);
+}
+
+/* The moon passes in front of the orbit, with a ring of night around it. */
+/* Pointing at Sign in: the robot's eyes open wide with excitement. */
+.mascot.is-excited .mascot-eyes rect {
+  scale: 1.2 calc(var(--blink, 1) * 1.2);
+}
+
+/* The name and the slogan, at the bottom left of the sky, where the logo used to sit. */
+.sky-word {
+  position: absolute;
+  bottom: clamp(64px, 9vh, 104px);
+  left: clamp(24px, 4vw, 64px);
+  width: clamp(130px, 12vw, 190px);
+  overflow: visible;
+  pointer-events: none;
+  stroke: var(--color-sky-text);
+}
+
+.sky-slogan {
+  position: absolute;
+  bottom: clamp(24px, 4.5vh, 56px);
+  left: clamp(24px, 4vw, 64px);
+  margin: 0;
+  color: var(--color-sky-dust);
+  font-size: clamp(0.9375rem, 0.6vw + 0.7rem, 1.125rem);
+  letter-spacing: 0.01em;
+  pointer-events: none;
+}
+
+.mascot-sun {
+  fill: var(--color-app);
+  stroke: var(--color-sky);
+  stroke-width: 10;
+}
+
+.welcome-text {
+  display: grid;
+  gap: var(--space-lg);
+  align-content: center;
+  justify-items: start;
+  justify-self: center;
+  width: 100%;
+  max-width: 34rem;
+  padding: var(--space-md) var(--space-md) var(--space-xl);
+}
+
+/* Not found: said plainly, with the way back. */
+.not-found {
+  justify-items: center;
+  gap: var(--space-md);
+  padding-top: var(--space-xl);
+  text-align: center;
+}
+
+.not-found-icon {
+  width: 56px;
+  height: 56px;
+  color: var(--color-text-muted);
+}
+
+.not-found p {
+  max-width: 32rem;
+}
+
+.not-found .button {
+  justify-self: center;
+}

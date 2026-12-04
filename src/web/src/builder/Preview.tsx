@@ -63,7 +63,7 @@ export function Preview({ builder }: { builder: Builder }) {
   }, [bundle]);
 
   if (sources.isPending) {
-    return <Skeleton label={t.preview.loading} />;
+    return <Skeleton label={t.preview.loading} shape="preview" />;
   }
   if (sources.isError) {
     return (

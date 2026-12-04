@@ -1,0 +1,667 @@
+/* The galaxy view, panels and drawers, motion, the loader and the skeletons. Imported in order from main.tsx. */
+
+/* Galaxy view */
+
+.galaxy {
+  position: relative;
+  min-height: 30rem;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--color-sky);
+  color: var(--color-sky-text);
+}
+
+.galaxy :focus-visible {
+  outline-color: var(--color-app);
+}
+
+.dust {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.stars {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stars li {
+  position: absolute;
+}
+
+.star {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  min-width: var(--target);
+  padding: var(--space-xs);
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: inherit;
+  font: inherit;
+  transform: translate(-50%, -26px);
+  cursor: pointer;
+}
+
+.star-shape {
+  flex: none;
+  width: 44px;
+  fill: var(--color-app);
+  overflow: visible;
+}
+
+.star .star-agent {
+  fill: var(--color-agent);
+}
+
+.star-orbit {
+  fill: none;
+  stroke: var(--color-agent);
+  stroke-width: 1.5;
+}
+
+.star .star-companion {
+  transform-origin: 24px 24px;
+  animation: turn 14s linear infinite;
+}
+
+.star path {
+  transform-origin: 24px 24px;
+  transition: transform 250ms var(--ease);
+}
+
+.star:hover path,
+.star[aria-pressed="true"] path {
+  transform: scale(1.35) rotate(22.5deg);
+}
+
+.star-name {
+  max-width: 8.5rem;
+  overflow: hidden;
+  padding: 0 var(--space-xs);
+  border-radius: 4px;
+  background: var(--color-sky);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.star[aria-pressed="true"] .star-name {
+  background: var(--color-app);
+  color: var(--color-sky);
+}
+
+.stars-dense .star:not(:hover, :focus-visible, [aria-pressed="true"]) .star-name {
+  visibility: hidden;
+}
+
+.star:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  z-index: 1;
+}
+
+.star-born .star-shape {
+  animation: born 900ms var(--ease);
+}
+
+@media (max-width: 59.99rem) {
+  .stars-busy .star:not(:hover, :focus-visible, [aria-pressed="true"]) .star-name {
+    visibility: hidden;
+  }
+}
+
+@container (min-width: 44rem) {
+  .table thead {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+  }
+
+  .table {
+    table-layout: fixed;
+  }
+
+  .table th:nth-child(2) {
+    width: 9rem;
+  }
+
+  .table th:nth-child(3) {
+    width: 9rem;
+  }
+
+  .table th:nth-child(4) {
+    width: 8.5rem;
+  }
+
+  .table td:nth-child(4) {
+    white-space: nowrap;
+  }
+
+  .table th:nth-child(5) {
+    width: 6rem;
+  }
+
+  .table tr {
+    display: table-row;
+  }
+
+  .table th,
+  .table td {
+    padding: var(--space-sm) var(--space-md);
+    text-align: start;
+  }
+
+  .table th {
+    border-bottom: 1px solid var(--color-line);
+    color: var(--color-text-muted);
+    font-weight: 600;
+  }
+
+  .table tbody tr + tr td {
+    border-top: 1px solid var(--color-line);
+  }
+
+  .table td {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .table td:first-child {
+    padding-inline-end: var(--space-sm);
+  }
+
+  .table .favorite-cell {
+    position: static;
+    padding-block: 0;
+  }
+}
+
+@container (max-width: 43.99rem) {
+  .table td[data-label]::before {
+    content: attr(data-label) ": ";
+  }
+}
+
+@media (max-width: 29.99rem) {
+  /* One line on a phone: tighter gaps, and the avatar without its arrow. */
+  .bar {
+    flex-wrap: nowrap;
+    gap: 0 var(--space-sm);
+  }
+
+  .account-bar .account-button .lucide {
+    display: none;
+  }
+
+  .bar-button span,
+  .nav a span {
+    display: none;
+  }
+
+  .preview-width {
+    display: none;
+  }
+}
+
+@media (min-width: 60rem) {
+  .panes {
+    display: none;
+  }
+
+  .builder-body[data-pane] .chat,
+  .builder-body[data-pane] .builder-view {
+    display: grid;
+  }
+
+  .builder {
+    height: calc(100dvh - 60px);
+  }
+
+  .builder-body {
+    grid-template-columns: minmax(20rem, 26rem) minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .chat {
+    min-height: 0;
+    border-inline-end: 1px solid var(--color-line);
+    border-bottom: 0;
+  }
+
+  .chat-messages {
+    max-height: none;
+    min-height: 0;
+  }
+
+  .builder-view {
+    overflow-y: auto;
+    padding: var(--space-lg);
+  }
+
+  .code {
+    grid-template-columns: 18rem minmax(0, 1fr);
+  }
+
+  .board {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .welcome {
+    grid-template: none / 1.4fr 1fr;
+  }
+
+  .welcome-sky,
+  .welcome-text {
+    padding: var(--space-xl) 4rem;
+  }
+
+  :root:not([data-nav="top"]) .workspace {
+    display: grid;
+    grid-template-columns: 16rem minmax(0, 1fr);
+    min-height: calc(100dvh - 60px);
+  }
+
+  /* Outlook's folder pane: flat, beside the list, held in view with the person's menu at its foot. */
+  :root:not([data-nav="top"]) .side-nav {
+    position: sticky;
+    top: 60px;
+    align-self: start;
+    height: calc(100dvh - 60px);
+    overflow-y: auto;
+    flex-direction: column;
+    gap: var(--space-xs);
+    padding: var(--space-md) var(--space-sm);
+    border-inline-end: 1px solid var(--color-line);
+    background: var(--color-surface);
+    color: var(--color-text);
+  }
+
+  :root:not([data-nav="top"]) .side-nav a {
+    border-radius: var(--radius-control);
+  }
+
+  :root:not([data-nav="top"]) .side-nav a:hover {
+    background: var(--color-raised);
+  }
+
+  :root:not([data-nav="top"]) .side-marker {
+    border-radius: var(--radius-control);
+    background: var(--color-selected);
+  }
+
+  .bar {
+    padding-inline: var(--space-lg);
+  }
+
+  :root[data-nav="top"] .side-nav {
+    padding-inline: var(--space-lg);
+  }
+
+  .workspace-main {
+    padding: var(--space-lg) var(--space-xl) var(--space-xl);
+  }
+
+  .galaxy {
+    min-height: 36rem;
+  }
+}
+
+/* Beside the lists when there is room, a drawer over them when there is not. */
+@media (max-width: 79.99rem) {
+  .panel {
+    position: fixed;
+    z-index: 2;
+    inset: 0 0 0 auto;
+    width: min(26rem, 100%);
+    overflow-y: auto;
+    border-width: 0 0 0 1px;
+    border-radius: 0;
+    box-shadow: -12px 0 32px rgb(35 26 43 / 18%);
+  }
+}
+
+@media (min-width: 80rem) {
+  .split-open {
+    grid-template-columns: minmax(0, 1fr) 22rem;
+  }
+
+  .panel {
+    position: sticky;
+    top: var(--space-md);
+    align-self: start;
+  }
+}
+
+@keyframes moon-nudge {
+  50% {
+    rotate: -16deg;
+  }
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    translate: 24px 0;
+  }
+}
+
+@keyframes row-in {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+@keyframes row-born {
+  from {
+    background: var(--color-app);
+  }
+}
+
+@keyframes saved {
+  40% {
+    scale: 1.3;
+  }
+}
+
+@keyframes count {
+  from {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+}
+
+@keyframes pulse {
+  to {
+    opacity: 0.45;
+  }
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The marker is drawn over the menu while it slides; multiplying keeps the labels readable. */
+::view-transition-group(side-marker) {
+  mix-blend-mode: multiply;
+  animation-duration: 280ms;
+  animation-timing-function: var(--ease);
+}
+
+::view-transition-old(root) {
+  animation: page-out 90ms ease-in both;
+}
+
+::view-transition-new(root) {
+  animation: page-in 180ms var(--ease) both;
+}
+
+@keyframes turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes born {
+  from {
+    transform: scale(5) rotate(-90deg);
+    filter: blur(12px);
+  }
+}
+
+/* Nothing travels; color and opacity still confirm what happened. */
+@media (prefers-reduced-motion: reduce) {
+  .brand:hover .logo-moon,
+  .star .star-companion,
+  .star-born .star-shape,
+  .table tbody tr,
+  .message,
+  .board-card,
+  .toast,
+  .favorite-clicked[aria-pressed="true"] .lucide {
+    animation: none;
+  }
+
+  .confirm[open],
+  .scrim {
+    animation: page-in 150ms;
+  }
+
+  .table tbody .row-born {
+    animation: row-born 1.6s var(--ease);
+  }
+
+  .panel {
+    animation: page-in 150ms;
+  }
+
+  .skeleton-row {
+    animation-duration: 2.4s;
+  }
+
+  .star path,
+  .switch-thumb,
+  .nav a::after,
+  .row-chevron,
+  .more .lucide,
+  .button .lucide,
+  .button,
+  .button-quiet,
+  .icon-button {
+    transition-duration: 0s;
+  }
+
+  .button:active,
+  .button-quiet:active,
+  .icon-button:active {
+    scale: none;
+  }
+}
+
+/* Loading: the golden sun goes round the robot's orbit while the robot bobs and blinks. */
+.loader {
+  display: grid;
+  place-items: center;
+  padding: var(--space-xl) 0;
+}
+
+.loader-mark {
+  overflow: visible;
+  animation: loader-bob 1.6s ease-in-out infinite;
+}
+
+.loader-sun {
+  fill: var(--color-logo-moon);
+  stroke: var(--color-background);
+  stroke-width: 10;
+}
+
+.loader-eyes rect {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: loader-blink 3.2s infinite;
+}
+
+@keyframes loader-bob {
+  50% {
+    translate: 0 -5px;
+  }
+}
+
+@keyframes loader-blink {
+  0%,
+  90%,
+  100% {
+    scale: 1 1;
+  }
+
+  95% {
+    scale: 1 0.1;
+  }
+}
+
+/* Before the app's code arrives, the same robot waits in the middle of the page. */
+#root > .boot {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader-mark,
+  .loader-eyes rect {
+    animation: none;
+  }
+}
+
+/* Skeletons: grey shapes of what is coming, with a soft shimmer. */
+.skeleton {
+  display: grid;
+  gap: var(--space-md);
+  width: 100%;
+  padding-block: var(--space-md);
+}
+
+.bone {
+  display: block;
+  border-radius: var(--radius-control);
+  background:
+    linear-gradient(90deg, transparent 0%, var(--skeleton-shine) 50%, transparent 100%) 0 0 / 200%
+    100% no-repeat,
+    var(--skeleton-base);
+  animation: skeleton-shine 1.4s ease-in-out infinite;
+}
+
+.skeleton-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.skeleton-lines {
+  display: grid;
+  flex: 1;
+  gap: var(--space-sm);
+}
+
+.bone-avatar {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.bone-line {
+  height: 12px;
+}
+
+.bone-short {
+  width: 45%;
+}
+
+.skeleton-chat {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.bone-bubble {
+  width: 70%;
+  height: 40px;
+  border-radius: var(--radius);
+}
+
+.bone-tall {
+  height: 64px;
+}
+
+.bone-mine {
+  justify-self: end;
+  width: 55%;
+}
+
+.skeleton-studio {
+  grid-template-columns: minmax(0, 1fr);
+  padding: var(--space-md);
+}
+
+.bone-block {
+  height: min(60vh, 32rem);
+  border-radius: var(--radius);
+}
+
+@media (min-width: 60rem) {
+  .skeleton-studio {
+    grid-template-columns: 24rem minmax(0, 1fr);
+    gap: var(--space-lg);
+  }
+}
+
+.skeleton-field {
+  display: grid;
+  gap: var(--space-sm);
+  max-width: 42rem;
+}
+
+.bone-input {
+  height: 44px;
+}
+
+.skeleton-board {
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+}
+
+.skeleton-column {
+  display: grid;
+  gap: var(--space-sm);
+  align-content: start;
+}
+
+.bone-card {
+  height: 72px;
+  border-radius: var(--radius);
+}
+
+.skeleton-text {
+  gap: var(--space-sm);
+}
+
+.skeleton-text .bone:nth-child(even) {
+  width: 80%;
+}
+
+@keyframes skeleton-shine {
+  from {
+    background-position:
+      150% 0,
+      0 0;
+  }
+
+  to {
+    background-position:
+      -50% 0,
+      0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bone {
+    animation: none;
+  }
+}

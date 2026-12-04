@@ -47,7 +47,7 @@ export function AdminPage() {
   return (
     <main className="page">
       <h1>{t.admin.title}</h1>
-      {saved.isPending && <Skeleton label={t.admin.loading} />}
+      {saved.isPending && <Skeleton label={t.admin.loading} shape="form" />}
       {saved.isError && (
         <p className="error" role="alert">
           {saved.error instanceof ApiError && saved.error.status === 403

@@ -26,6 +26,17 @@ export const ar: Messages = {
     signOut: "تسجيل الخروج",
     help: "المساعدة",
   },
+  notifications: {
+    title: "الإشعارات",
+    empty: "لا جديد لديك.",
+    label: (count) => (count ? `الإشعارات، ${count} جديدة` : "الإشعارات"),
+    shared: (owner, project) => `شارك ${owner} ${project} معك`,
+  },
+  notFound: {
+    title: "هذه الصفحة غير موجودة",
+    text: "ربما كُتب العنوان بشكل خاطئ، أو نُقلت الصفحة. كل ما تبنيه موجود في مساحة عملك.",
+    back: "العودة إلى مساحة العمل",
+  },
   welcome: {
     title: "حوِّل فكرتك إلى تطبيق",
     idea: "صِف فكرتك بكلماتك الخاصة.",

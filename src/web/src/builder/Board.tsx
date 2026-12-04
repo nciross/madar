@@ -17,7 +17,7 @@ export function Board({ builder }: { builder: Builder }) {
   const items = useView<WorkItem[]>(builder.id, "work-items");
 
   if (items.isPending) {
-    return <Skeleton label={t.board.loading} />;
+    return <Skeleton label={t.board.loading} shape="board" />;
   }
   if (items.isError) {
     return (

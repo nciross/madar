@@ -53,7 +53,7 @@ export default function BuilderPage({ projectId, tab, isAdmin }: Props) {
         )}
       </header>
 
-      {builder.isPending && <Skeleton label={t.studio.loading} />}
+      {builder.isPending && <Skeleton label={t.studio.loading} shape="studio" />}
       {builder.isError && (
         <p className="error builder-problem" role="alert">
           {builder.error.message}
