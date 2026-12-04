@@ -26,6 +26,8 @@ export async function createAuth(): Promise<IPublicClientApplication> {
       clientId: config.clientId,
       authority: `https://login.microsoftonline.com/${config.tenantId}`,
       redirectUri: window.location.origin,
+      // After signing out, back to Madar's sign-in page rather than Microsoft's "signed out" page.
+      postLogoutRedirectUri: window.location.origin,
     },
     cache: { cacheLocation: "sessionStorage" },
   });
@@ -37,7 +39,12 @@ export async function createAuth(): Promise<IPublicClientApplication> {
 
 export const signIn = () => msal.loginRedirect({ scopes });
 
-export const signOut = () => msal.logoutRedirect();
+/** Signs the current account out and comes back to Madar's sign-in page. */
+export const signOut = () =>
+  msal.logoutRedirect({
+    account: msal.getActiveAccount(),
+    postLogoutRedirectUri: window.location.origin,
+  });
 
 export async function getAccessToken(): Promise<string> {
   try {
