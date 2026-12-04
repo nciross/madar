@@ -2,6 +2,7 @@ import type { Messages } from "./en";
 
 export const fr: Messages = {
   common: {
+    loading: "Chargement de Madar",
     cancel: "Annuler",
     close: "Fermer",
     dismiss: "Masquer",

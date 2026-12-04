@@ -2,6 +2,7 @@ import type { Messages } from "./en";
 
 export const ar: Messages = {
   common: {
+    loading: "جارٍ تحميل مدار",
     cancel: "إلغاء",
     close: "إغلاق",
     dismiss: "إخفاء",

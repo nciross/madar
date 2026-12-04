@@ -460,6 +460,68 @@ h3 > .lucide {
   max-width: 52rem;
 }
 
+/*
+ * On a laptop the whole page fits one screen, with no scrolling: language beside colour, theme
+ * beside layout, and smaller pictures in the cards.
+ */
+@media (min-width: 60rem) {
+  .page.preferences {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "title title"
+      "saved saved"
+      "language colour"
+      "theme layout";
+    gap: var(--space-md) var(--space-xl);
+    justify-items: stretch;
+    max-width: 72rem;
+    padding-top: var(--space-md);
+  }
+
+  .preferences > h1 {
+    grid-area: title;
+  }
+
+  .preferences-saved {
+    grid-area: saved;
+    margin-top: calc(-1 * var(--space-sm));
+  }
+
+  .pref-language {
+    grid-area: language;
+  }
+
+  .pref-colour {
+    grid-area: colour;
+  }
+
+  .pref-theme {
+    grid-area: theme;
+  }
+
+  .pref-layout {
+    grid-area: layout;
+  }
+
+  .preferences .choice-grid {
+    grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+    gap: var(--space-sm);
+  }
+
+  .preferences .choice-preview {
+    height: 64px;
+  }
+
+  .preferences .choice {
+    gap: 6px;
+    padding-bottom: var(--space-sm);
+  }
+
+  .preferences .choice-hint {
+    font-size: 0.8125rem;
+  }
+}
+
 .choices {
   display: grid;
   gap: var(--space-sm);

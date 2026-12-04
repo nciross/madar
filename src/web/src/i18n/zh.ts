@@ -2,6 +2,7 @@ import type { Messages } from "./en";
 
 export const zh: Messages = {
   common: {
+    loading: "正在加载 Madar",
     cancel: "取消",
     close: "关闭",
     dismiss: "关闭",

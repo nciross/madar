@@ -27,9 +27,9 @@ export function PreferencesPage() {
   return (
     <main className="page preferences">
       <h1>{t.preferences.title}</h1>
-      <p className="muted">{t.preferences.saved}</p>
+      <p className="muted preferences-saved">{t.preferences.saved}</p>
 
-      <fieldset className="choices">
+      <fieldset className="choices pref-language">
         <legend>
           <h2>{t.preferences.language}</h2>
         </legend>
@@ -51,7 +51,7 @@ export function PreferencesPage() {
         </div>
       </fieldset>
 
-      <fieldset className="choices">
+      <fieldset className="choices pref-theme">
         <legend>
           <h2>{t.theme.label}</h2>
         </legend>
@@ -73,7 +73,7 @@ export function PreferencesPage() {
         </div>
       </fieldset>
 
-      <fieldset className="choices">
+      <fieldset className="choices pref-colour">
         <legend>
           <h2>{t.preferences.colour}</h2>
         </legend>
@@ -100,7 +100,7 @@ export function PreferencesPage() {
       </fieldset>
 
       {/* Only wider screens have the choice; a phone always shows sections as tabs. */}
-      <fieldset className="choices layout-choices">
+      <fieldset className="choices layout-choices pref-layout">
         <legend>
           <h2>{t.preferences.layout}</h2>
         </legend>

@@ -4,6 +4,7 @@
  */
 export const en = {
   common: {
+    loading: "Loading Madar",
     cancel: "Cancel",
     close: "Close",
     dismiss: "Dismiss",
