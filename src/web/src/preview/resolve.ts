@@ -60,7 +60,10 @@ export function resolve(specifier: string, importer: string, paths: Set<string>)
   return { kind: found in stubs ? "stub" : "source", path: found };
 }
 
-/** Starts the app the way its main.tsx does, without sign-in. */
+/**
+ * Starts the app the way its main.tsx does, without sign-in. A newer version of the app renders into the
+ * same root and query cache, so the page and the temporary data the person was looking at stay.
+ */
 export function entrySource(paths: Iterable<string>): string {
   const styles = [...paths]
     .filter((path) => path.endsWith(".css"))
@@ -70,6 +73,8 @@ export function entrySource(paths: Iterable<string>): string {
     import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
     import { createRoot } from "react-dom/client";
     import { App } from "./app/App";
-    createRoot(document.getElementById("root")).render(
-      <QueryClientProvider client={new QueryClient()}><App /></QueryClientProvider>);`;
+    window.madarRoot ??= createRoot(document.getElementById("root"));
+    window.madarQueries ??= new QueryClient();
+    window.madarRoot.render(
+      <QueryClientProvider client={window.madarQueries}><App /></QueryClientProvider>);`;
 }

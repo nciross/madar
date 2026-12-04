@@ -303,6 +303,7 @@ export const zh: Messages = {
     temporary: " · 使用临时数据的预览",
     phone: "手机宽度",
     restart: "重新启动预览",
+    writing: "正在显示进行中的任务",
     title: (name) => `${name} 的预览`,
   },
   admin: {
