@@ -14,6 +14,8 @@ public sealed class BuildRun
 {
     public const int MaxErrorLength = 500;
     public const int MaxStepLength = 200;
+    public const int MaxBranchLength = 200;
+    public const int CommitLength = 40;
 
     private BuildRun(Guid id, Guid projectId, string requestedBy, DateTimeOffset createdAt)
     {
@@ -48,6 +50,12 @@ public sealed class BuildRun
     public DateTimeOffset? LeaseUntil { get; private set; }
 
     public DateTimeOffset? FinishedAt { get; private set; }
+
+    /// <summary>The task branch the AI is writing, for the preview of work in progress. Null outside a task.</summary>
+    public string? PreviewBranch { get; private set; }
+
+    /// <summary>The last commit the AI pushed to <see cref="PreviewBranch"/>.</summary>
+    public string? PreviewCommit { get; private set; }
 
     /// <summary>Changes with every save, so two workers cannot both take a run.</summary>
     public int Version { get; private set; }
@@ -86,11 +94,40 @@ public sealed class BuildRun
         Version++;
     }
 
+    /// <summary>The AI pushed a commit to a task branch: the preview can show it before the merge.</summary>
+    public void Wrote(string branch, string commit)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(branch);
+        if (branch.Length > MaxBranchLength)
+        {
+            throw new ArgumentException($"A branch name has at most {MaxBranchLength} characters.", nameof(branch));
+        }
+
+        if (commit.Length != CommitLength || !commit.All(char.IsAsciiHexDigitLower))
+        {
+            throw new ArgumentException("A commit is 40 lowercase hexadecimal characters.", nameof(commit));
+        }
+
+        PreviewBranch = branch;
+        PreviewCommit = commit;
+        Version++;
+    }
+
+    /// <summary>The task ended: the preview goes back to the main branch.</summary>
+    public void TaskEnded()
+    {
+        PreviewBranch = null;
+        PreviewCommit = null;
+        Version++;
+    }
+
     public void Finish(BuildStatus status, string? error, DateTimeOffset now)
     {
         Status = status;
         Error = error is null ? null : Cut(error, MaxErrorLength);
         Step = string.Empty;
+        PreviewBranch = null;
+        PreviewCommit = null;
         LeaseUntil = null;
         FinishedAt = now;
         Version++;
