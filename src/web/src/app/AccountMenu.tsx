@@ -1,4 +1,5 @@
 import { ChevronDown, LogOut, SlidersHorizontal } from "lucide-react";
+import { useText } from "../i18n";
 import { Avatar } from "./Avatar";
 import { signOut } from "./auth";
 import { navigate } from "./navigation";
@@ -12,6 +13,7 @@ const MENU = "account-menu";
  * The browser's popover closes it on Escape or a click outside.
  */
 export function AccountMenu({ name, email }: Props) {
+  const t = useText();
   function openPreferences() {
     document.getElementById(MENU)?.hidePopover();
     navigate("/preferences");
@@ -23,7 +25,7 @@ export function AccountMenu({ name, email }: Props) {
         type="button"
         className="account-button"
         popoverTarget={MENU}
-        aria-label={`Account and preferences${name ? `: ${name}` : ""}`}
+        aria-label={t.account.menu(name)}
       >
         {name && <Avatar name={name} />}
         <span className="who-name">{name}</span>
@@ -40,13 +42,13 @@ export function AccountMenu({ name, email }: Props) {
         <div className="account-section">
           <button type="button" className="account-item" onClick={openPreferences}>
             <SlidersHorizontal aria-hidden="true" />
-            Preferences
-            <span className="muted account-item-hint">Layout and theme</span>
+            {t.account.preferences}
+            <span className="muted account-item-hint">{t.account.preferencesHint}</span>
           </button>
         </div>
         <button type="button" className="account-item" onClick={signOut}>
-          <LogOut aria-hidden="true" />
-          Sign out
+          <LogOut className="flip-rtl" aria-hidden="true" />
+          {t.account.signOut}
         </button>
       </div>
     </>

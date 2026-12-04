@@ -167,10 +167,6 @@ h3 > .lucide {
   stroke: var(--color-surface);
 }
 
-.logo-cheek {
-  fill: var(--color-logo-cheek);
-}
-
 .logo-spark {
   transform-box: fill-box;
   transform-origin: center;
@@ -459,6 +455,79 @@ h3 > .lucide {
   font-size: 0.875rem;
 }
 
+/* Each language written in itself. */
+.language-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+
+.language {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: var(--target);
+  padding: 0 var(--space-md);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.language:hover {
+  border-color: var(--color-border);
+}
+
+.language[aria-pressed="true"] {
+  border-color: var(--color-primary);
+  background: var(--color-selected);
+  color: var(--color-primary-strong);
+  font-weight: 600;
+}
+
+.language .choice-check {
+  width: 18px;
+  height: 18px;
+}
+
+/* Colour swatches, as in Outlook's theme picker. */
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin-top: var(--space-sm);
+}
+
+.swatch {
+  display: grid;
+  place-items: center;
+  width: var(--target);
+  height: var(--target);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #ffffff;
+  cursor: pointer;
+  transition: scale 150ms var(--ease);
+}
+
+.swatch:hover {
+  scale: 1.08;
+}
+
+.swatch[aria-pressed="true"] {
+  outline: 2px solid var(--color-text);
+  outline-offset: 3px;
+}
+
+.swatch .lucide {
+  width: 22px;
+  height: 22px;
+}
+
 /* Miniature screens: header, sections and content, drawn with backgrounds only. */
 .preview-shape {
   display: block;
@@ -507,71 +576,6 @@ h3 > .lucide {
     linear-gradient(var(--preview-light-header), var(--preview-light-header)) top / 100% 14px
     no-repeat,
     var(--preview-light-page);
-}
-
-/* Light, dark or the device's choice. */
-.theme-switch {
-  display: inline-flex;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-pill);
-}
-
-.bar > .theme-switch {
-  margin-inline-start: auto;
-  border-color: color-mix(in srgb, var(--color-on-header) 35%, transparent);
-}
-
-.bar > .theme-switch button {
-  color: var(--color-on-header);
-}
-
-.bar > .theme-switch button[aria-pressed="true"] {
-  background: var(--color-surface);
-  color: var(--color-primary);
-}
-
-.theme-switch button {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-sm);
-  min-height: 38px;
-  padding: 0 12px;
-  border: 0;
-  border-radius: var(--radius-pill);
-  background: none;
-  color: var(--color-text-muted);
-  font: inherit;
-  font-size: 0.875rem;
-  cursor: pointer;
-}
-
-.theme-switch button[aria-pressed="true"] {
-  background: var(--color-selected);
-  color: var(--color-primary-strong);
-  font-weight: 600;
-}
-
-.theme-switch .lucide {
-  width: 16px;
-  height: 16px;
-}
-
-/* On a phone the icons carry it; the names stay for screen readers. */
-@media (max-width: 47.99rem) {
-  .theme-switch span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-
-  .theme-switch button {
-    padding: 0 8px;
-  }
 }
 
 /* Controls */
@@ -720,6 +724,15 @@ textarea {
 
 .switch[aria-checked="true"] .switch-thumb {
   transform: translateX(16px);
+}
+
+/* Right to left, for Arabic: the switch turns on toward the start, arrows point the way text reads. */
+:root[dir="rtl"] .switch[aria-checked="true"] .switch-thumb {
+  transform: translateX(-16px);
+}
+
+:root[dir="rtl"] .flip-rtl {
+  scale: -1 1;
 }
 
 /* Pages */
@@ -1025,27 +1038,6 @@ textarea {
   color: var(--color-sky-text);
 }
 
-.welcome-sky .logo-head {
-  fill: var(--color-logo-on-sky);
-}
-
-.welcome-sky .logo-antenna {
-  stroke: var(--color-logo-on-sky);
-}
-
-.welcome-sky .logo-face {
-  stroke: var(--color-sky);
-}
-
-.welcome-sky .logo-ring {
-  stroke: var(--color-sky-dust);
-}
-
-.welcome-sky .logo-moon {
-  fill: var(--color-sky-text);
-  stroke: var(--color-sky);
-}
-
 /* The sign-in sky: stars, and the robot flying after the pointer. */
 .sky {
   position: absolute;
@@ -1072,14 +1064,14 @@ textarea {
 
 .mascot-antenna {
   stroke: var(--color-logo-on-sky);
-  stroke-width: 6;
+  stroke-width: 3.5;
   stroke-linecap: round;
 }
 
 .mascot-ring {
   fill: none;
   stroke: var(--color-sky-dust);
-  stroke-width: 6;
+  stroke-width: 4;
   stroke-linecap: round;
 }
 
@@ -1087,7 +1079,7 @@ textarea {
   fill: var(--color-sky);
 }
 
-.mascot-eyes ellipse {
+.mascot-eyes rect {
   transform-box: fill-box;
   transform-origin: center;
   scale: 1 var(--blink, 1);
@@ -1097,34 +1089,17 @@ textarea {
   fill: var(--color-sky-text);
 }
 
-.mascot-cheek {
-  fill: var(--color-logo-cheek);
-}
-
-.mascot-smile {
+.mascot-grin {
   fill: none;
   stroke: var(--color-sky);
-  stroke-width: 4.5;
+  stroke-width: 3.4;
   stroke-linecap: round;
 }
 
 .mascot-moon {
   fill: var(--color-sky-text);
   stroke: var(--color-sky);
-  stroke-width: 2.5;
-}
-
-.welcome-sky .logo {
-  position: relative;
-  gap: var(--space-md);
-}
-
-.welcome-sky .logo-mark {
-  width: 88px;
-}
-
-.welcome-sky .logo-word {
-  font-size: 2.5rem;
+  stroke-width: 2;
 }
 
 .welcome-text {
@@ -1994,13 +1969,7 @@ a.button {
 
 .welcome-side {
   display: grid;
-  grid-template-rows: auto 1fr;
   background: var(--color-background);
-}
-
-.welcome-side > .theme-switch {
-  justify-self: end;
-  margin: var(--space-md);
 }
 
 .welcome-steps {
@@ -2299,7 +2268,7 @@ a.button {
 
 .project-avatar-badge {
   position: absolute;
-  right: -4px;
+  inset-inline-end: -4px;
   bottom: -4px;
   display: grid;
   place-items: center;

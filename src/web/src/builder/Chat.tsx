@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { type FormEvent, type KeyboardEvent, useEffect, useRef, useState } from "react";
 import { Mark } from "../brand/Logo";
+import { useText } from "../i18n";
 import { useProjects } from "../projects/useProjects";
 import { elapsed } from "../ui/format";
 import { Skeleton } from "../ui/Skeleton";
@@ -19,6 +20,7 @@ import { useBuilderAction, useConversation, useView } from "./useBuilder";
 type Props = { builder: Builder; onShowPreview: () => void };
 
 export function Chat({ builder, onShowPreview }: Props) {
+  const t = useText();
   const conversation = useConversation(builder.id);
   const send = useBuilderAction<{ text: string }>(builder.id, "messages");
   const stop = useBuilderAction<Record<string, never>>(builder.id, "cancel");
@@ -68,15 +70,19 @@ export function Chat({ builder, onShowPreview }: Props) {
     ?.text.replace(/^(Try again: )+/, "");
 
   return (
-    <section className="chat" aria-label="Conversation with the studio">
+    <section className="chat" aria-label={t.chat.label}>
       <div className="chat-messages">
-        {conversation.isPending && <Skeleton label="Loading the conversation" />}
+        {conversation.isPending && <Skeleton label={t.chat.loading} />}
         {conversation.data && messages.length === 0 && <Start builder={builder} onDraft={draft} />}
-        <ol className="messages" role="log" aria-live="polite" aria-label="Messages">
+        <ol className="messages" role="log" aria-live="polite" aria-label={t.chat.messages}>
           {messages.map((message) => (
-            <li key={message.id} className={`message message-${message.author.toLowerCase()}`}>
+            <li
+              key={message.id}
+              className={`message message-${message.author.toLowerCase()}`}
+              dir="auto"
+            >
               <span className="visually-hidden">
-                {message.author === "Person" ? "You: " : "Studio: "}
+                {message.author === "Person" ? t.chat.fromYou : t.chat.fromStudio}
               </span>
               {message.text}
             </li>
@@ -86,7 +92,7 @@ export function Chat({ builder, onShowPreview }: Props) {
         {run?.status === "Failed" && (
           <div className="run-error" role="alert">
             <TriangleAlert aria-hidden="true" />
-            <p>{run.error ?? "The studio stopped on an error."}</p>
+            <p>{run.error ?? t.chat.failed}</p>
             {builder.isMine && lastRequest && (
               <button
                 type="button"
@@ -95,7 +101,7 @@ export function Chat({ builder, onShowPreview }: Props) {
                 onClick={() => send.mutate({ text: lastRequest })}
               >
                 <RotateCw aria-hidden="true" />
-                Try again
+                {t.chat.tryAgain}
               </button>
             )}
           </div>
@@ -103,7 +109,7 @@ export function Chat({ builder, onShowPreview }: Props) {
         {run?.status === "Succeeded" && messages.length > 0 && (
           <button type="button" className="button-quiet chat-see" onClick={onShowPreview}>
             <Eye aria-hidden="true" />
-            See it in the preview
+            {t.chat.seePreview}
           </button>
         )}
         {conversation.isError && (
@@ -118,9 +124,9 @@ export function Chat({ builder, onShowPreview }: Props) {
         <form className="composer" onSubmit={submit}>
           <textarea
             ref={field}
-            aria-label="Message to the studio"
+            aria-label={t.chat.field}
             aria-describedby={isWorking(run) ? "composer-wait" : undefined}
-            placeholder="Describe a change…"
+            placeholder={t.chat.placeholder}
             rows={2}
             maxLength={4000}
             value={text}
@@ -130,13 +136,13 @@ export function Chat({ builder, onShowPreview }: Props) {
           <div className="composer-actions">
             {isWorking(run) && (
               <p id="composer-wait" className="muted composer-wait">
-                You can send your next change when this one is finished.
+                {t.chat.wait}
               </p>
             )}
             {isWorking(run) ? (
               stopping ? (
                 <span className="confirm-inline">
-                  <span>Stop now? Finished tasks are kept.</span>
+                  <span>{t.chat.stopQuestion}</span>
                   <button
                     type="button"
                     className="button-quiet"
@@ -144,22 +150,22 @@ export function Chat({ builder, onShowPreview }: Props) {
                     onClick={() => stop.mutate({})}
                   >
                     <Square aria-hidden="true" />
-                    Stop
+                    {t.chat.stop}
                   </button>
                   <button type="button" className="button-quiet" onClick={() => setStopping(false)}>
-                    Keep building
+                    {t.chat.keepBuilding}
                   </button>
                 </span>
               ) : (
                 <button type="button" className="button-quiet" onClick={() => setStopping(true)}>
                   <Square aria-hidden="true" />
-                  Stop building
+                  {t.chat.stopBuilding}
                 </button>
               )
             ) : (
               <button type="submit" className="button" disabled={working || !text.trim()}>
                 <ArrowUp aria-hidden="true" />
-                Send
+                {t.chat.send}
               </button>
             )}
           </div>
@@ -170,7 +176,7 @@ export function Chat({ builder, onShowPreview }: Props) {
           )}
         </form>
       ) : (
-        <p className="composer muted">Only the owner can ask for changes.</p>
+        <p className="composer muted">{t.chat.ownerOnly}</p>
       )}
     </section>
   );
@@ -178,23 +184,21 @@ export function Chat({ builder, onShowPreview }: Props) {
 
 /** The first screen: what the owner already said the app should do, ready to send. */
 function Start({ builder, onDraft }: { builder: Builder; onDraft: (text: string) => void }) {
+  const t = useText();
   const projects = useProjects();
   const description = projects.data?.find((project) => project.id === builder.id)?.description;
 
   return (
     <div className="chat-start">
       <Mark className="chat-mark" />
-      <h2>Let's build {builder.name}</h2>
-      <p className="muted">
-        Describe what it should do in your own words. The studio plans the work, writes the app and
-        shows it in the preview.
-      </p>
+      <h2>{t.chat.letsBuild(builder.name)}</h2>
+      <p className="muted">{t.chat.intro}</p>
       {builder.isMine && description && (
         <figure className="idea-card">
-          <figcaption className="muted">Your idea</figcaption>
-          <blockquote>{description}</blockquote>
+          <figcaption className="muted">{t.chat.yourIdea}</figcaption>
+          <blockquote dir="auto">{description}</blockquote>
           <button type="button" className="button-quiet" onClick={() => onDraft(description)}>
-            Start from this
+            {t.chat.startFrom}
           </button>
         </figure>
       )}
@@ -204,8 +208,9 @@ function Start({ builder, onDraft }: { builder: Builder; onDraft: (text: string)
 
 const marks = { Done: CircleCheck, Active: CircleDot, New: CircleDashed } as const;
 
-/** What the builder is doing, task by task, in plain words. */
+/** What the studio is doing, task by task, in plain words. */
 function Progress({ builder, run }: { builder: Builder; run: Run }) {
+  const t = useText();
   const items = useView<WorkItem[]>(builder.id, "work-items");
   const open = (items.data ?? []).filter((task) => task.state !== "Done");
   const done = (items.data ?? []).length - open.length;
@@ -214,17 +219,17 @@ function Progress({ builder, run }: { builder: Builder; run: Run }) {
   return (
     <div className="progress" role="status">
       <p className="progress-step">
-        <strong>{run.step || "Planning the work"}</strong>
+        <strong>{run.step || t.chat.planning}</strong>
         <span className="muted"> · {elapsed(run.createdAt)}</span>
       </p>
       {done > 0 && (
         <p className="progress-done muted">
           <CircleCheck aria-hidden="true" />
-          {done === 1 ? "1 task finished" : `${done} tasks finished`}
+          {t.chat.finished(done)}
         </p>
       )}
       {tasks.length > 0 && (
-        <ol className="progress-tasks" aria-label="Tasks">
+        <ol className="progress-tasks" aria-label={t.chat.tasks}>
           {tasks.map((task) => {
             const Icon = marks[task.state];
             return (
@@ -234,10 +239,10 @@ function Progress({ builder, run }: { builder: Builder; run: Run }) {
                   {task.title}
                   <span className="visually-hidden">
                     {task.state === "Done"
-                      ? ", done"
+                      ? t.chat.done
                       : task.state === "Active"
-                        ? ", in progress"
-                        : ", to do"}
+                        ? t.chat.active
+                        : t.chat.todo}
                   </span>
                 </span>
               </li>

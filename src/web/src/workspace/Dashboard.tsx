@@ -1,5 +1,6 @@
 import { ArrowRight, Hammer, Wrench } from "lucide-react";
 import { Link } from "../app/navigation";
+import { useText } from "../i18n";
 import type { Draft } from "../projects/CreateProject";
 import { ProjectAvatar } from "../projects/ProjectAvatar";
 import { ProjectTable } from "../projects/ProjectTable";
@@ -26,6 +27,7 @@ type Props = {
 
 /** What to pick up next, then the rest of the workspace without repeating a project. */
 export function Dashboard({ firstName, onStart, projects, selectedId, bornId, onSelect }: Props) {
+  const t = useText();
   const building = projects.filter((project) => project.isMine && project.liveSince === null);
   const placed = new Set(building.map((project) => project.id));
   const rest = order.flatMap((path) => {
@@ -45,13 +47,13 @@ export function Dashboard({ firstName, onStart, projects, selectedId, bornId, on
   return (
     <div className="dashboard">
       <section className="home" aria-labelledby="home-title">
-        <h1 id="home-title">What should we build{firstName ? `, ${firstName}` : ""}?</h1>
+        <h1 id="home-title">{t.workspace.greeting(firstName)}</h1>
         <IdeaBox onStart={onStart} />
-        <ol className="stages" aria-label="Every app goes through these stages">
+        <ol className="stages" aria-label={t.stages.label}>
           {stages.map((stage) => (
             <li key={stage.id}>
               <StageIcon stage={stage.id} size={20} />
-              {stage.title}
+              {t.stages[stage.id]}
             </li>
           ))}
         </ol>
@@ -61,25 +63,27 @@ export function Dashboard({ firstName, onStart, projects, selectedId, bornId, on
         <header className="section-header">
           <h2 id="continue-title">
             <Hammer aria-hidden="true" />
-            Continue building
+            {t.workspace.continueBuilding}
           </h2>
         </header>
         {building.length === 0 ? (
-          <Empty icon={Hammer} text="Nothing in progress yet. Describe an idea above to start." />
+          <Empty icon={Hammer} text={t.workspace.nothingBuilding} />
         ) : (
           <ul className="continue">
             {building.map((project) => (
               <li key={project.id}>
                 <ProjectAvatar project={project} />
                 <span className="continue-text">
-                  <strong>{project.name}</strong>
-                  <span className="muted continue-description">{project.description}</span>
-                  <span className="muted">Created {when(project.createdAt)}</span>
+                  <strong dir="auto">{project.name}</strong>
+                  <span className="muted continue-description" dir="auto">
+                    {project.description}
+                  </span>
+                  <span className="muted">{t.workspace.created(when(project.createdAt))}</span>
                 </span>
                 {project.kind === "App" ? (
                   <Link to={`/projects/${project.id}`} className="button-quiet continue-action">
                     <Wrench aria-hidden="true" />
-                    Continue
+                    {t.workspace.continue}
                   </Link>
                 ) : (
                   <button
@@ -87,7 +91,7 @@ export function Dashboard({ firstName, onStart, projects, selectedId, bornId, on
                     className="button-quiet continue-action"
                     onClick={() => onSelect(project.id)}
                   >
-                    Details
+                    {t.workspace.details}
                   </button>
                 )}
               </li>
@@ -102,11 +106,11 @@ export function Dashboard({ firstName, onStart, projects, selectedId, bornId, on
             <header className="section-header">
               <h2 id={`title${section.path}`}>
                 <section.icon aria-hidden="true" />
-                {section.title}
+                {t.sections[section.key].title}
               </h2>
               <Link to={section.path} className="more">
-                View all {total}
-                <ArrowRight aria-hidden="true" />
+                {t.workspace.viewAll(total)}
+                <ArrowRight className="flip-rtl" aria-hidden="true" />
               </Link>
             </header>
             <ProjectTable

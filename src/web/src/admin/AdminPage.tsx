@@ -3,6 +3,7 @@ import { History as HistoryIcon, Save } from "lucide-react";
 import { type FormEvent, useState } from "react";
 import { ApiError, request } from "../app/api";
 import { getAccessToken } from "../app/auth";
+import { useText } from "../i18n";
 import { when } from "../ui/format";
 import { Skeleton } from "../ui/Skeleton";
 
@@ -18,11 +19,11 @@ type Settings = {
 type Field = "azureSubscriptionId" | "devOpsOrganization" | "aiEndpoint" | "aiDeployment";
 type Values = Record<Field, string>;
 
-const fields: { key: Field; label: string }[] = [
-  { key: "azureSubscriptionId", label: "Azure subscription ID" },
-  { key: "devOpsOrganization", label: "Azure DevOps organization" },
-  { key: "aiEndpoint", label: "Azure AI Foundry address" },
-  { key: "aiDeployment", label: "Model deployment" },
+const fields: { key: Field }[] = [
+  { key: "azureSubscriptionId" },
+  { key: "devOpsOrganization" },
+  { key: "aiEndpoint" },
+  { key: "aiDeployment" },
 ];
 
 const path = "/api/admin/settings";
@@ -36,6 +37,7 @@ const valuesOf = (settings: Settings | undefined): Values => ({
 });
 
 export function AdminPage() {
+  const t = useText();
   const saved = useQuery({
     queryKey: settingsKey,
     queryFn: () => request<Settings[]>(path, getAccessToken),
@@ -44,12 +46,12 @@ export function AdminPage() {
 
   return (
     <main className="page">
-      <h1>Administration</h1>
-      {saved.isPending && <Skeleton label="Loading settings" />}
+      <h1>{t.admin.title}</h1>
+      {saved.isPending && <Skeleton label={t.admin.loading} />}
       {saved.isError && (
         <p className="error" role="alert">
           {saved.error instanceof ApiError && saved.error.status === 403
-            ? "Only Madar administrators can open this page."
+            ? t.admin.forbidden
             : saved.error.message}
         </p>
       )}
@@ -64,6 +66,7 @@ export function AdminPage() {
 }
 
 function SettingsForm({ current }: { current: Settings | undefined }) {
+  const t = useText();
   const [values, setValues] = useState(() => valuesOf(current));
   const [reviewing, setReviewing] = useState(false);
   const queryClient = useQueryClient();
@@ -92,18 +95,18 @@ function SettingsForm({ current }: { current: Settings | undefined }) {
 
   return (
     <form className="form-stack" onSubmit={submit}>
-      <label htmlFor="subscription">Azure subscription ID</label>
+      <label htmlFor="subscription">{t.admin.fields.azureSubscriptionId}</label>
       <input
         id="subscription"
         value={values.azureSubscriptionId}
         required
         pattern="[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}"
-        title="A subscription ID such as 11111111-1111-1111-1111-111111111111"
+        title={t.admin.subscriptionPattern}
         autoComplete="off"
         spellCheck={false}
         onChange={set("azureSubscriptionId")}
       />
-      <label htmlFor="organization">Azure DevOps organization</label>
+      <label htmlFor="organization">{t.admin.fields.devOpsOrganization}</label>
       <input
         id="organization"
         value={values.devOpsOrganization}
@@ -115,9 +118,9 @@ function SettingsForm({ current }: { current: Settings | undefined }) {
         onChange={set("devOpsOrganization")}
       />
       <p id="organization-help" className="muted field-help">
-        The name after dev.azure.com/
+        {t.admin.organizationHelp}
       </p>
-      <label htmlFor="ai-endpoint">Azure AI Foundry address</label>
+      <label htmlFor="ai-endpoint">{t.admin.fields.aiEndpoint}</label>
       <input
         id="ai-endpoint"
         type="url"
@@ -129,10 +132,9 @@ function SettingsForm({ current }: { current: Settings | undefined }) {
         onChange={set("aiEndpoint")}
       />
       <p id="ai-help" className="muted field-help">
-        Such as https://name.openai.azure.com. Madar signs in with its own identity, so there is no
-        key to enter.
+        {t.admin.aiHelp}
       </p>
-      <label htmlFor="ai-deployment">Model deployment</label>
+      <label htmlFor="ai-deployment">{t.admin.fields.aiDeployment}</label>
       <input
         id="ai-deployment"
         value={values.aiDeployment}
@@ -144,19 +146,19 @@ function SettingsForm({ current }: { current: Settings | undefined }) {
         onChange={set("aiDeployment")}
       />
       <p id="deployment-help" className="muted field-help">
-        The name of the model deployment in that Azure AI Foundry resource, such as gpt-5-nano.
+        {t.admin.deploymentHelp}
       </p>
 
       {reviewing ? (
         <fieldset className="confirm-box" aria-labelledby="review-title">
-          <h2 id="review-title">These changes apply to every project</h2>
+          <h2 id="review-title">{t.admin.review}</h2>
           <dl className="changes">
             {changes.map((field) => (
               <div key={field.key}>
-                <dt>{field.label}</dt>
+                <dt>{t.admin.fields[field.key]}</dt>
                 <dd>
-                  <del>{before[field.key] || "empty"}</del> →{" "}
-                  <ins>{values[field.key] || "empty"}</ins>
+                  <del>{before[field.key] || t.common.empty}</del> →{" "}
+                  <ins>{values[field.key] || t.common.empty}</ins>
                 </dd>
               </div>
             ))}
@@ -169,17 +171,17 @@ function SettingsForm({ current }: { current: Settings | undefined }) {
               onClick={() => save.mutate()}
             >
               <Save aria-hidden="true" />
-              Save for every project
+              {t.admin.saveAll}
             </button>
             <button type="button" className="button-quiet" onClick={() => setReviewing(false)}>
-              Keep editing
+              {t.admin.keepEditing}
             </button>
           </div>
         </fieldset>
       ) : (
         <button type="submit" className="button" disabled={changes.length === 0}>
           <Save aria-hidden="true" />
-          Review and save
+          {t.admin.reviewSave}
         </button>
       )}
       {save.isError && (
@@ -187,20 +189,21 @@ function SettingsForm({ current }: { current: Settings | undefined }) {
           {save.error.message}
         </p>
       )}
-      {save.isSuccess && !reviewing && <p role="status">Settings saved.</p>}
+      {save.isSuccess && !reviewing && <p role="status">{t.admin.saved}</p>}
     </form>
   );
 }
 
 /** Each saved version, newest first, with what changed from the one before it. */
 function History({ entries }: { entries: Settings[] }) {
+  const t = useText();
   return (
     <section className="history">
       <h2>
         <HistoryIcon aria-hidden="true" />
-        Change history
+        {t.admin.history}
       </h2>
-      {entries.length === 0 && <p>No settings saved yet.</p>}
+      {entries.length === 0 && <p>{t.admin.noHistory}</p>}
       <ol className="list">
         {entries.map((entry, index) => {
           const previous = entries[index + 1];
@@ -215,17 +218,18 @@ function History({ entries }: { entries: Settings[] }) {
                     const changed = previous !== undefined && now[field.key] !== then[field.key];
                     return (
                       <div key={field.key} className={changed ? "changed" : undefined}>
-                        <dt>{field.label}</dt>
+                        <dt>{t.admin.fields[field.key]}</dt>
                         <dd>
                           {now[field.key]}
-                          {changed && <span className="status">changed</span>}
+                          {changed && <span className="status">{t.admin.changed}</span>}
                         </dd>
                       </div>
                     );
                   })}
               </dl>
               <div className="muted">
-                <time dateTime={entry.changedAt}>{when(entry.changedAt)}</time> by {entry.changedBy}
+                <time dateTime={entry.changedAt}>{when(entry.changedAt)}</time>{" "}
+                {t.admin.by(entry.changedBy)}
               </div>
             </li>
           );

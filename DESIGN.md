@@ -114,7 +114,7 @@ components:
 
 The owner asked for Madar to look like the Outlook app: the Microsoft 365 tool every employee opens each morning. A blue header edge to edge, pill tabs with the current one white, white rows that each start with a coloured initials avatar, Fluent's small-cornered buttons, and a charcoal dark mode. Each person chooses a light, dark or system theme; every colour is defined once with both values.
 
-Madar keeps two things of its own: the logo, a friendly robot inside its orbit with a moon riding on it (flat and rounded, in the spirit of a developer-tool mark), and the galaxy that forms on the sign-in page. Each app's stage (idea, questions, build, test, production) is shown with a standard icon from the same set as every other icon.
+Madar keeps two things of its own: the logo, a round robot whose orbit crosses its face as a grin, with a moon on the orbit and a spark on its antenna (one idea, flat and rounded), and the sign-in sky, where that robot flies after the pointer among the stars. Each app's stage (idea, questions, build, test, production) is shown with a standard icon from the same set as every other icon.
 
 **Key Characteristics:**
 - A blue header in light, charcoal in dark, with white text.
@@ -166,7 +166,7 @@ Fluent's low elevation for cards and panels: `0 0 2px rgb(0 0 0 / 12%), 0 1px 2p
 
 ## Shapes
 
-Buttons and the folder pane's items have 4px corners; cards and inputs 8px; tabs, the theme switch and segmented choices are pills; avatars and icon buttons are round.
+Buttons and the folder pane's items have 4px corners; cards and inputs 8px; tabs, language choices and segmented choices are pills; colour swatches are round; avatars and icon buttons are round.
 
 ## Components
 
@@ -181,7 +181,7 @@ Blue (charcoal in dark), white text: the wordmark; for administrators, Workspace
 A white popover under the avatar, as in Microsoft 365: the person's name and email, Preferences, then Sign out. It closes on Escape or a click outside.
 
 ### Preferences
-A page of choice cards, each with a miniature of its result, saved on the device at once. Layout (wider screens only): the left sidebar or the top menu. Theme: Light, Dark or System. The sign-in page keeps its own theme control, since no one is signed in there yet.
+A page saved on the device at once. Language: English, Français, Español, العربية or 中文, each written in itself; Arabic turns the whole interface right to left. Theme: Light, Dark or System, as choice cards with a miniature of their result. Colour: eight round swatches, as in Outlook (blue, indigo, purple, pink, orange, green, teal, graphite); the header, buttons, links, selection and logo take it, and the dark theme keeps its charcoal header. Layout (wider screens only): the left sidebar or the top menu. The sign-in page has no controls but Sign in.
 
 ### Folder Pane and Section Pills
 From 60rem: a flat white pane, icon, label and count per section, the current one on a pale blue wash in blue. On a phone: pills on the blue strip, the current one white with blue text, counts on a darker blue chip.

@@ -1,57 +1,72 @@
 import { Check, LayoutPanelLeft, LayoutPanelTop, Monitor, Moon, Sun } from "lucide-react";
 import { type ReactNode, useState } from "react";
+import { applyLanguage, languages, useLanguage, useText } from "../i18n";
+import { type Accent, accents, applyAccent, storedAccent } from "../ui/Accent";
 import { applyLayout, type Layout, storedLayout } from "../ui/Layout";
 import { applyTheme, storedTheme, type Theme } from "../ui/Theme";
 
 const layouts = [
-  {
-    value: "sidebar",
-    label: "Left sidebar",
-    icon: LayoutPanelLeft,
-    hint: "Sections in a pane beside your work.",
-  },
-  {
-    value: "top",
-    label: "Top menu",
-    icon: LayoutPanelTop,
-    hint: "Sections as tabs under the header, more room for lists.",
-  },
+  { value: "sidebar", icon: LayoutPanelLeft },
+  { value: "top", icon: LayoutPanelTop },
 ] as const;
 
 const themes = [
-  { value: "light", label: "Light", icon: Sun, hint: "Always light." },
-  { value: "dark", label: "Dark", icon: Moon, hint: "Always dark." },
-  { value: "system", label: "System", icon: Monitor, hint: "Follows your device." },
+  { value: "light", icon: Sun },
+  { value: "dark", icon: Moon },
+  { value: "system", icon: Monitor },
 ] as const;
 
-/** Each person's choices for how Madar looks, kept on this device. */
+/** Each person's choices for how Madar looks and speaks, kept on this device. */
 export function PreferencesPage() {
+  const t = useText();
+  const language = useLanguage();
   const [layout, setLayout] = useState<Layout>(storedLayout);
   const [theme, setTheme] = useState<Theme>(storedTheme);
+  const [accent, setAccent] = useState<Accent>(storedAccent);
 
   return (
     <main className="page preferences">
-      <h1>Preferences</h1>
-      <p className="muted">Saved on this device as soon as you choose.</p>
+      <h1>{t.preferences.title}</h1>
+      <p className="muted">{t.preferences.saved}</p>
 
-      {/* Only wider screens have the choice; a phone always shows sections as tabs. */}
-      <fieldset className="choices layout-choices">
+      <fieldset className="choices">
         <legend>
-          <h2>Layout</h2>
+          <h2>{t.preferences.language}</h2>
         </legend>
-        <p className="muted">On a phone, sections always show as tabs under the header.</p>
+        <p className="muted">{t.preferences.languageHint}</p>
+        <div className="language-grid">
+          {languages.map((choice) => (
+            <button
+              key={choice.code}
+              type="button"
+              className="language"
+              lang={choice.code}
+              aria-pressed={language === choice.code}
+              onClick={() => applyLanguage(choice.code, true)}
+            >
+              {choice.name}
+              {language === choice.code && <Check className="choice-check" aria-hidden="true" />}
+            </button>
+          ))}
+        </div>
+      </fieldset>
+
+      <fieldset className="choices">
+        <legend>
+          <h2>{t.theme.label}</h2>
+        </legend>
         <div className="choice-grid">
-          {layouts.map((choice) => (
+          {themes.map((choice) => (
             <Choice
               key={choice.value}
-              label={choice.label}
-              hint={choice.hint}
+              label={t.theme[choice.value]}
+              hint={t.theme[`${choice.value}Hint`]}
               icon={<choice.icon aria-hidden="true" />}
-              chosen={layout === choice.value}
-              preview={<span className={`preview-shape layout-${choice.value}`} />}
+              chosen={theme === choice.value}
+              preview={<span className={`preview-shape theme-${choice.value}`} />}
               onChoose={() => {
-                applyLayout(choice.value);
-                setLayout(choice.value);
+                applyTheme(choice.value);
+                setTheme(choice.value);
               }}
             />
           ))}
@@ -60,20 +75,48 @@ export function PreferencesPage() {
 
       <fieldset className="choices">
         <legend>
-          <h2>Theme</h2>
+          <h2>{t.preferences.colour}</h2>
         </legend>
+        <p className="muted">{t.preferences.colourHint}</p>
+        <div className="swatches">
+          {accents.map((choice) => (
+            <button
+              key={choice}
+              type="button"
+              className="swatch"
+              aria-pressed={accent === choice}
+              aria-label={t.preferences.colours[choice]}
+              title={t.preferences.colours[choice]}
+              style={{ background: `var(--swatch-${choice})` }}
+              onClick={() => {
+                applyAccent(choice);
+                setAccent(choice);
+              }}
+            >
+              {accent === choice && <Check aria-hidden="true" />}
+            </button>
+          ))}
+        </div>
+      </fieldset>
+
+      {/* Only wider screens have the choice; a phone always shows sections as tabs. */}
+      <fieldset className="choices layout-choices">
+        <legend>
+          <h2>{t.preferences.layout}</h2>
+        </legend>
+        <p className="muted">{t.preferences.layoutPhone}</p>
         <div className="choice-grid">
-          {themes.map((choice) => (
+          {layouts.map((choice) => (
             <Choice
               key={choice.value}
-              label={choice.label}
-              hint={choice.hint}
+              label={t.preferences[choice.value]}
+              hint={t.preferences[`${choice.value}Hint`]}
               icon={<choice.icon aria-hidden="true" />}
-              chosen={theme === choice.value}
-              preview={<span className={`preview-shape theme-${choice.value}`} />}
+              chosen={layout === choice.value}
+              preview={<span className={`preview-shape layout-${choice.value}`} />}
               onChoose={() => {
-                applyTheme(choice.value);
-                setTheme(choice.value);
+                applyLayout(choice.value);
+                setLayout(choice.value);
               }}
             />
           ))}

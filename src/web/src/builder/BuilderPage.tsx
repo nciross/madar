@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { Link } from "../app/navigation";
+import { useText } from "../i18n";
 import { Skeleton } from "../ui/Skeleton";
 import { Board } from "./Board";
 import { Chat } from "./Chat";
@@ -19,15 +20,16 @@ import { Preview } from "./Preview";
 import { useBuilder } from "./useBuilder";
 
 const tabs = [
-  { path: "", title: "Preview", icon: Eye, view: Preview },
-  { path: "/code", title: "Code", icon: CodeIcon, view: Code },
-  { path: "/board", title: "Board", icon: ListTodo, view: Board },
-  { path: "/pipelines", title: "Pipelines", icon: Workflow, view: Pipelines },
+  { path: "", key: "preview", icon: Eye, view: Preview },
+  { path: "/code", key: "code", icon: CodeIcon, view: Code },
+  { path: "/board", key: "board", icon: ListTodo, view: Board },
+  { path: "/pipelines", key: "pipelines", icon: Workflow, view: Pipelines },
 ] as const;
 
 type Props = { projectId: string; tab: string; isAdmin: boolean };
 
 export default function BuilderPage({ projectId, tab, isAdmin }: Props) {
+  const t = useText();
   const builder = useBuilder(projectId);
   const [pane, setPane] = useState<"chat" | "view">("chat");
   const base = `/projects/${projectId}`;
@@ -38,27 +40,27 @@ export default function BuilderPage({ projectId, tab, isAdmin }: Props) {
   return (
     <main className="builder">
       <header className="builder-header">
-        <Link to="/" className="icon-button" label="Back to the workspace">
-          <ArrowLeft aria-hidden="true" />
+        <Link to="/" className="icon-button" label={t.nav.backToWorkspace}>
+          <ArrowLeft className="flip-rtl" aria-hidden="true" />
         </Link>
         <h1 className="studio-title">
-          <span className="studio-kind">Studio</span>
+          <span className="studio-kind">{t.studio.kind}</span>
           {builder.data?.name ?? ""}
         </h1>
         {builder.data && !builder.data.isLocal && <Delivery builder={builder.data} />}
         {shown.length > 1 && (
-          <nav className="tabs" aria-label="Project">
+          <nav className="tabs" aria-label={t.studio.project}>
             {shown.map((entry) => (
-              <Link key={entry.title} to={`${base}${entry.path}`} current={entry === current}>
+              <Link key={entry.key} to={`${base}${entry.path}`} current={entry === current}>
                 <entry.icon aria-hidden="true" />
-                <span>{entry.title}</span>
+                <span>{t.studio.tabs[entry.key]}</span>
               </Link>
             ))}
           </nav>
         )}
       </header>
 
-      {builder.isPending && <Skeleton label="Loading the studio" />}
+      {builder.isPending && <Skeleton label={t.studio.loading} />}
       {builder.isError && (
         <p className="error builder-problem" role="alert">
           {builder.error.message}
@@ -67,23 +69,23 @@ export default function BuilderPage({ projectId, tab, isAdmin }: Props) {
       {builder.data && (
         <>
           <fieldset className="panes">
-            <legend className="visually-hidden">Show</legend>
+            <legend className="visually-hidden">{t.studio.show}</legend>
             <button type="button" aria-pressed={pane === "chat"} onClick={() => setPane("chat")}>
               <MessageSquare aria-hidden="true" />
-              Chat
+              {t.studio.chat}
             </button>
             <button type="button" aria-pressed={pane === "view"} onClick={() => setPane("view")}>
               <current.icon aria-hidden="true" />
-              {current.title}
+              {t.studio.tabs[current.key]}
             </button>
           </fieldset>
           <div className="builder-body" data-pane={pane}>
             <Chat builder={builder.data} onShowPreview={() => setPane("view")} />
-            <section className="builder-view" aria-label={current.title}>
+            <section className="builder-view" aria-label={t.studio.tabs[current.key]}>
               {builder.data.isLocal && (
                 <p className="notice">
                   <Info aria-hidden="true" />
-                  Development mode: this project is in a local folder, not in Azure DevOps.
+                  {t.studio.local}
                 </p>
               )}
               <current.view builder={builder.data} />

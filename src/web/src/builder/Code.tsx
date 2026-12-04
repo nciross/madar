@@ -1,5 +1,6 @@
 import { Code as CodeIcon, ExternalLink, FileCode, GitCommitHorizontal } from "lucide-react";
 import { useState } from "react";
+import { useText } from "../i18n";
 import { Empty } from "../ui/Empty";
 import { when } from "../ui/format";
 import { Skeleton } from "../ui/Skeleton";
@@ -13,6 +14,7 @@ type SourceFile = { path: string; content: string };
 const isApplication = (path: string) => path.startsWith("src/") || path.startsWith("tests/");
 
 export function Code({ builder }: { builder: Builder }) {
+  const t = useText();
   const files = useView<string[]>(builder.id, "files");
   const commits = useView<Commit[]>(builder.id, "commits");
   const [path, setPath] = useState<string>();
@@ -24,7 +26,7 @@ export function Code({ builder }: { builder: Builder }) {
   );
 
   if (files.isPending) {
-    return <Skeleton label="Loading the code" />;
+    return <Skeleton label={t.code.loading} />;
   }
   if (files.isError) {
     return (
@@ -34,22 +36,22 @@ export function Code({ builder }: { builder: Builder }) {
     );
   }
   if (files.data.length === 0) {
-    return <Empty icon={CodeIcon} text="The repository is created with your first message." />;
+    return <Empty icon={CodeIcon} text={t.code.empty} />;
   }
 
   return (
     <div className="stack">
       <div className="toolbar">
-        <Switch label="All files" checked={everything} onChange={setEverything} />
+        <Switch label={t.code.allFiles} checked={everything} onChange={setEverything} />
         {builder.repositoryUrl && (
           <a className="more" href={builder.repositoryUrl} target="_blank" rel="noreferrer">
-            Open in Azure DevOps
+            {t.common.openInDevOps}
             <ExternalLink aria-hidden="true" />
           </a>
         )}
       </div>
       <div className="code">
-        <ul className="file-list" aria-label="Files">
+        <ul className="file-list" aria-label={t.code.files}>
           {files.data
             .filter((candidate) => everything || isApplication(candidate))
             .map((candidate) => (
@@ -72,9 +74,9 @@ export function Code({ builder }: { builder: Builder }) {
               </li>
             ))}
         </ul>
-        <section className="file-content" aria-label="File content">
-          {!path && <p className="muted">Choose a file to read it.</p>}
-          {path && file.isPending && <Skeleton label="Loading the file" />}
+        <section className="file-content" aria-label={t.code.content}>
+          {!path && <p className="muted">{t.code.choose}</p>}
+          {path && file.isPending && <Skeleton label={t.code.loadingFile} />}
           {file.isError && (
             <p className="error" role="alert">
               {file.error.message}
@@ -94,7 +96,7 @@ export function Code({ builder }: { builder: Builder }) {
       <section className="stack" aria-labelledby="history">
         <h2 id="history">
           <GitCommitHorizontal aria-hidden="true" />
-          History
+          {t.code.history}
         </h2>
         <ol className="list">
           {commits.data?.map((commit) => (
@@ -108,7 +110,7 @@ export function Code({ builder }: { builder: Builder }) {
                 ) : (
                   <code>{commit.id}</code>
                 )}{" "}
-                by {commit.author}, <time dateTime={commit.at}>{when(commit.at)}</time>
+                {t.code.by(commit.author)} <time dateTime={commit.at}>{when(commit.at)}</time>
               </div>
             </li>
           ))}

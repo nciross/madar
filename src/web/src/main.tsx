@@ -4,15 +4,19 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./app/App";
 import { createAuth } from "./app/auth";
+import { applyLanguage, text } from "./i18n";
+import { applyAccent } from "./ui/Accent";
 import { applyLayout } from "./ui/Layout";
 import { applyTheme } from "./ui/Theme";
 import "@fontsource-variable/reem-kufi";
 import "./styles/tokens.css";
 import "./styles/app.css";
 
-// Before the first render, so a chosen theme never flashes the other one.
+// Before the first render, so a chosen theme, colour or language never flashes another one.
 applyTheme();
+applyAccent();
 applyLayout();
+applyLanguage();
 
 const root = document.getElementById("root");
 if (!root) {
@@ -38,7 +42,7 @@ try {
   reactRoot.render(
     <main className="page">
       <h1>Madar</h1>
-      <p role="alert">Sign-in is not available. Try again later or contact the app owner.</p>
+      <p role="alert">{text().welcome.unavailable}</p>
     </main>,
   );
 }

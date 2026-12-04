@@ -1,6 +1,7 @@
 import { CircleCheck, Hammer, Wrench, X } from "lucide-react";
 import { useState } from "react";
 import { Link } from "../app/navigation";
+import { useText } from "../i18n";
 import { day } from "../ui/format";
 import { ProjectAvatar } from "./ProjectAvatar";
 import { Sharing } from "./Sharing";
@@ -9,36 +10,39 @@ import type { Project } from "./types";
 import { useLive } from "./useProjects";
 
 export function ProjectDetails({ project, onClose }: { project: Project; onClose: () => void }) {
+  const t = useText();
   return (
     <>
       <header className="panel-header">
         <ProjectAvatar project={project} />
         <h2>{project.name}</h2>
-        <button type="button" className="icon-button" aria-label="Close" onClick={onClose}>
+        <button type="button" className="icon-button" aria-label={t.common.close} onClick={onClose}>
           <X aria-hidden="true" />
         </button>
       </header>
       {project.kind === "App" && (
         <Link to={`/projects/${project.id}`} className="button">
           <Wrench aria-hidden="true" />
-          Open in Studio
+          {t.details.openStudio}
         </Link>
       )}
-      <p className="description">{project.description}</p>
+      <p className="description" dir="auto">
+        {project.description}
+      </p>
       <dl className="facts">
-        <dt>Type</dt>
-        <dd>{project.kind === "Agent" ? "Agent (its workflow editor is coming)" : "App"}</dd>
-        <dt>Status</dt>
+        <dt>{t.details.type}</dt>
+        <dd>{project.kind === "Agent" ? t.details.agentType : t.common.app}</dd>
+        <dt>{t.details.status}</dt>
         <dd>
           <StatusBadge project={project} />
         </dd>
-        <dt>Owner</dt>
-        <dd>{project.isMine ? "You" : (project.ownerName ?? "Unknown")}</dd>
-        <dt>Created</dt>
+        <dt>{t.details.owner}</dt>
+        <dd>{project.isMine ? t.common.you : (project.ownerName ?? t.common.unknown)}</dd>
+        <dt>{t.details.created}</dt>
         <dd>{day(project.createdAt)}</dd>
         {project.liveSince && (
           <>
-            <dt>Live since</dt>
+            <dt>{t.details.liveSince}</dt>
             <dd>{day(project.liveSince)}</dd>
           </>
         )}
@@ -51,6 +55,7 @@ export function ProjectDetails({ project, onClose }: { project: Project; onClose
 
 /** Marking live is a statement for colleagues, so it asks once and says what it does not do. */
 function StatusChange({ project }: { project: Project }) {
+  const t = useText();
   const live = useLive();
   const [asking, setAsking] = useState(false);
   const isLive = project.liveSince !== null;
@@ -60,11 +65,11 @@ function StatusChange({ project }: { project: Project }) {
       <div className="status-change">
         <button type="button" className="button-quiet" onClick={() => setAsking(true)}>
           {isLive ? <Hammer aria-hidden="true" /> : <CircleCheck aria-hidden="true" />}
-          {isLive ? "Move back to in progress" : "Mark as live"}
+          {isLive ? t.details.moveBack : t.details.markLive}
         </button>
         {live.isError && (
           <p className="error" role="alert">
-            The status could not be saved. {live.error.message}
+            {t.details.statusFailed(live.error.message)}
           </p>
         )}
       </div>
@@ -74,10 +79,8 @@ function StatusChange({ project }: { project: Project }) {
   return (
     <fieldset className="confirm-box" aria-labelledby="status-question">
       <p id="status-question">
-        {isLive
-          ? `Move ${project.name} back to In progress?`
-          : `Mark ${project.name} as live? It moves to Live for you and the people it is shared with.`}{" "}
-        This changes its label only; deploying happens in the studio.
+        {isLive ? t.details.askBack(project.name) : t.details.askLive(project.name)}{" "}
+        {t.details.labelOnly}
       </p>
       <div className="actions">
         <button
@@ -86,10 +89,10 @@ function StatusChange({ project }: { project: Project }) {
           disabled={live.isPending}
           onClick={() => live.mutate(project, { onSettled: () => setAsking(false) })}
         >
-          {isLive ? "Move to in progress" : "Mark as live"}
+          {isLive ? t.details.moveToProgress : t.details.markLive}
         </button>
         <button type="button" className="button-quiet" onClick={() => setAsking(false)}>
-          Cancel
+          {t.common.cancel}
         </button>
       </div>
     </fieldset>

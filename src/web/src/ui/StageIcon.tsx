@@ -9,12 +9,12 @@ import {
 
 /** The five stages every app goes through, in order, each with its standard icon. */
 export const stages = [
-  { id: "idea", title: "Idea", icon: Lightbulb },
-  { id: "questions", title: "Questions", icon: MessageCircleQuestion },
-  { id: "build", title: "Build", icon: Hammer },
-  { id: "test", title: "Test", icon: FlaskConical },
-  { id: "production", title: "Production", icon: Rocket },
-] as const satisfies { id: string; title: string; icon: LucideIcon }[];
+  { id: "idea", icon: Lightbulb },
+  { id: "questions", icon: MessageCircleQuestion },
+  { id: "build", icon: Hammer },
+  { id: "test", icon: FlaskConical },
+  { id: "production", icon: Rocket },
+] as const satisfies { id: string; icon: LucideIcon }[];
 
 export type Stage = (typeof stages)[number]["id"];
 

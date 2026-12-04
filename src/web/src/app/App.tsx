@@ -3,6 +3,7 @@ import { LayoutDashboard, Settings } from "lucide-react";
 import { lazy, Suspense, useEffect } from "react";
 import { AdminPage } from "../admin/AdminPage";
 import { Logo } from "../brand/Logo";
+import { useText } from "../i18n";
 import { PreferencesPage } from "../preferences/PreferencesPage";
 import { Skeleton } from "../ui/Skeleton";
 import { Toasts } from "../ui/Toasts";
@@ -13,7 +14,7 @@ import { getAccessToken } from "./auth";
 import { Link, usePath } from "./navigation";
 import { Welcome } from "./Welcome";
 
-// The builder brings a compiler with it, so it loads only when it is opened.
+// The studio brings a compiler with it, so it loads only when it is opened.
 const BuilderPage = lazy(() => import("../builder/BuilderPage"));
 
 export function App() {
@@ -37,6 +38,7 @@ function SignedIn() {
   const path = usePath();
   const onAdminPage = path === "/admin";
   const onPreferences = path === "/preferences";
+  const t = useText();
   const project = /^\/projects\/([0-9a-f-]{36})(\/[a-z]+)?$/.exec(path);
 
   // Lets colleagues find this person when they share a project.
@@ -52,21 +54,21 @@ function SignedIn() {
         </Link>
         {/* One destination needs no menu. */}
         {isAdmin && (
-          <nav className="nav" aria-label="Main">
-            <Link to="/" current={!onAdminPage && !onPreferences} label="Workspace">
+          <nav className="nav" aria-label={t.nav.main}>
+            <Link to="/" current={!onAdminPage && !onPreferences} label={t.nav.workspace}>
               <LayoutDashboard aria-hidden="true" />
-              <span>Workspace</span>
+              <span>{t.nav.workspace}</span>
             </Link>
-            <Link to="/admin" current={onAdminPage} label="Administration">
+            <Link to="/admin" current={onAdminPage} label={t.nav.administration}>
               <Settings aria-hidden="true" />
-              <span>Administration</span>
+              <span>{t.nav.administration}</span>
             </Link>
           </nav>
         )}
         <AccountMenu name={account?.name} email={account?.username} />
       </header>
       {project?.[1] ? (
-        <Suspense fallback={<Skeleton label="Loading the studio" />}>
+        <Suspense fallback={<Skeleton label={t.studio.loading} />}>
           <BuilderPage projectId={project[1]} tab={project[2] ?? ""} isAdmin={isAdmin} />
         </Suspense>
       ) : onAdminPage ? (

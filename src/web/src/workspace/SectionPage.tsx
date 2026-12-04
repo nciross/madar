@@ -1,6 +1,7 @@
 import { Search, SearchX } from "lucide-react";
 import { useState } from "react";
 import { Galaxy } from "../galaxy/Galaxy";
+import { useText } from "../i18n";
 import { ProjectTable } from "../projects/ProjectTable";
 import type { Project } from "../projects/types";
 import { Empty } from "../ui/Empty";
@@ -16,6 +17,8 @@ type Props = {
 };
 
 export function SectionPage({ section, projects, selectedId, bornId, onSelect }: Props) {
+  const t = useText();
+  const words = t.sections[section.key];
   const [search, setSearch] = useState("");
   // The chosen view is remembered, so someone who prefers the galaxy keeps it.
   const [galaxy, setGalaxyState] = useState(() => localStorage.getItem("madar:galaxy") === "on");
@@ -25,7 +28,7 @@ export function SectionPage({ section, projects, selectedId, bornId, onSelect }:
   };
 
   if (projects.length === 0) {
-    return <Empty icon={section.icon} text={section.empty} />;
+    return <Empty icon={section.icon} text={words.empty} />;
   }
 
   const wanted = search.trim().toLowerCase();
@@ -40,16 +43,16 @@ export function SectionPage({ section, projects, selectedId, bornId, onSelect }:
           <Search aria-hidden="true" />
           <input
             type="search"
-            aria-label={`Search ${section.title}`}
-            placeholder="Search by name or owner"
+            aria-label={t.workspace.search(words.title)}
+            placeholder={t.workspace.searchPlaceholder}
             value={search}
             onChange={(event) => setSearch(event.target.value)}
           />
         </span>
-        <Switch label="Galaxy view" checked={galaxy} onChange={setGalaxy} />
+        <Switch label={t.workspace.galaxyView} checked={galaxy} onChange={setGalaxy} />
       </div>
       {shown.length === 0 ? (
-        <Empty icon={SearchX} text="No project matches." />
+        <Empty icon={SearchX} text={t.workspace.noMatch} />
       ) : galaxy ? (
         <Galaxy
           projects={shown.toReversed()}

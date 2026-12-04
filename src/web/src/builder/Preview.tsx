@@ -1,5 +1,6 @@
 import { Eye, RotateCw, TriangleAlert, Wrench } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { useText } from "../i18n";
 import type { Bundle, SourceFile } from "../preview/bundle";
 import { Empty } from "../ui/Empty";
 import { Skeleton } from "../ui/Skeleton";
@@ -10,6 +11,7 @@ import { useBuilderAction, useView } from "./useBuilder";
 type Built = { bundle?: Bundle; problem?: string };
 
 export function Preview({ builder }: { builder: Builder }) {
+  const t = useText();
   const sources = useView<SourceFile[]>(builder.id, "preview");
   const [built, setBuilt] = useState<Built>();
   const [problem, setProblem] = useState<string>();
@@ -60,7 +62,7 @@ export function Preview({ builder }: { builder: Builder }) {
   }, [bundle]);
 
   if (sources.isPending) {
-    return <Skeleton label="Loading the preview" />;
+    return <Skeleton label={t.preview.loading} />;
   }
   if (sources.isError) {
     return (
@@ -70,12 +72,7 @@ export function Preview({ builder }: { builder: Builder }) {
     );
   }
   if (sources.data.length === 0) {
-    return (
-      <Empty
-        icon={Eye}
-        text="Your app appears here, running, after your first message to the studio."
-      />
-    );
+    return <Empty icon={Eye} text={t.preview.empty} />;
   }
 
   const shown = built?.problem ?? problem;
@@ -94,7 +91,7 @@ export function Preview({ builder }: { builder: Builder }) {
               onClick={() => fix.mutate({ text: fixRequest })}
             >
               <Wrench aria-hidden="true" />
-              Ask the studio to fix it
+              {t.preview.fix}
             </button>
           )}
         </p>
@@ -104,17 +101,17 @@ export function Preview({ builder }: { builder: Builder }) {
           <figcaption className="preview-caption">
             <span>
               <strong>{builder.name}</strong>
-              <span className="muted"> · preview with temporary data</span>
+              <span className="muted">{t.preview.temporary}</span>
             </span>
             <span className="preview-controls">
               <span className="preview-width">
-                <Switch label="Phone width" checked={phone} onChange={setPhone} />
+                <Switch label={t.preview.phone} checked={phone} onChange={setPhone} />
               </span>
               <button
                 type="button"
                 className="icon-button"
-                aria-label="Restart the preview"
-                title="Restart the preview"
+                aria-label={t.preview.restart}
+                title={t.preview.restart}
                 onClick={() => {
                   setProblem(undefined);
                   setRound((value) => value + 1);
@@ -128,7 +125,7 @@ export function Preview({ builder }: { builder: Builder }) {
             key={round}
             ref={frame}
             className="preview-frame"
-            title={`Preview of ${builder.name}`}
+            title={t.preview.title(builder.name)}
             src="/preview/index.html"
             sandbox="allow-scripts allow-forms"
           />

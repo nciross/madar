@@ -1,5 +1,6 @@
 import { X } from "lucide-react";
 import { useEffect, useSyncExternalStore } from "react";
+import { useText } from "../i18n";
 
 export type Toast = {
   id: number;
@@ -47,6 +48,7 @@ export function Toasts() {
 }
 
 function ToastItem({ item }: { item: Toast }) {
+  const t = useText();
   useEffect(() => {
     const timer = setTimeout(() => dismiss(item.id), LIFETIME_MS);
     return () => clearTimeout(timer);
@@ -70,7 +72,7 @@ function ToastItem({ item }: { item: Toast }) {
       <button
         type="button"
         className="toast-close"
-        aria-label="Dismiss"
+        aria-label={t.common.dismiss}
         onClick={() => dismiss(item.id)}
       >
         <X aria-hidden="true" />

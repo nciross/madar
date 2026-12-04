@@ -53,7 +53,6 @@
   --color-logo: light-dark(#0f6cbd, #479ef5);
   --color-logo-ring: light-dark(#5aa8f0, #8cc4f7);
   --color-logo-on-sky: #5aa8f0;
-  --color-logo-cheek: #ffb3c7;
 
   /* Fixed values for the Preferences page's theme previews, whatever theme is showing. */
   --preview-light-page: #f5f5f5;
@@ -99,4 +98,118 @@
   :root:not([data-theme="light"]) {
     --shadow: 0 0 2px rgb(0 0 0 / 24%), 0 1px 2px rgb(0 0 0 / 28%);
   }
+}
+
+/*
+ * The person's colour, as in Outlook's themes. Blue is the default above; each colour sets the header,
+ * actions, links, selection and logo. Dark keeps its charcoal header; the colour shows in what is active.
+ */
+:root[data-accent="indigo"] {
+  --color-header: light-dark(#3b55d6, #1f1f1f);
+  --color-on-header-muted: light-dark(#d9dff9, #c7c7c7);
+  --color-rail-active: light-dark(#3249b8, #3d3d3d);
+  --color-primary: light-dark(#3b55d6, #8ea1f2);
+  --color-primary-strong: light-dark(#3249b8, #a6b5f5);
+  --color-selected: light-dark(#eef1fd, #1b2350);
+  --color-action: light-dark(#3b55d6, #8ea1f2);
+  --color-action-strong: light-dark(#3249b8, #a6b5f5);
+  --color-logo: light-dark(#3b55d6, #8ea1f2);
+  --color-logo-ring: light-dark(#7186e8, #b3c0f7);
+  --preview-light-header: #3b55d6;
+}
+
+:root[data-accent="purple"] {
+  --color-header: light-dark(#5c2e91, #1f1f1f);
+  --color-on-header-muted: light-dark(#e3d6f3, #c7c7c7);
+  --color-rail-active: light-dark(#4b2675, #3d3d3d);
+  --color-primary: light-dark(#5c2e91, #b190e3);
+  --color-primary-strong: light-dark(#4b2675, #c3a8ea);
+  --color-selected: light-dark(#f4effa, #2b1a44);
+  --color-action: light-dark(#5c2e91, #b190e3);
+  --color-action-strong: light-dark(#4b2675, #c3a8ea);
+  --color-logo: light-dark(#5c2e91, #b190e3);
+  --color-logo-ring: light-dark(#8a63c4, #c9b1ee);
+  --preview-light-header: #5c2e91;
+}
+
+:root[data-accent="pink"] {
+  --color-header: light-dark(#af33a1, #1f1f1f);
+  --color-on-header-muted: light-dark(#f6d6f2, #c7c7c7);
+  --color-rail-active: light-dark(#9a2d8e, #3d3d3d);
+  --color-primary: light-dark(#af33a1, #ea8ade);
+  --color-primary-strong: light-dark(#9a2d8e, #f0a3e6);
+  --color-selected: light-dark(#fbeffa, #3d1639);
+  --color-action: light-dark(#af33a1, #ea8ade);
+  --color-action-strong: light-dark(#9a2d8e, #f0a3e6);
+  --color-logo: light-dark(#af33a1, #ea8ade);
+  --color-logo-ring: light-dark(#d46ac7, #efb3e7);
+  --preview-light-header: #af33a1;
+}
+
+:root[data-accent="orange"] {
+  --color-header: light-dark(#b0470b, #1f1f1f);
+  --color-on-header-muted: light-dark(#f8dccb, #c7c7c7);
+  --color-rail-active: light-dark(#973c09, #3d3d3d);
+  --color-primary: light-dark(#b0470b, #f59a5b);
+  --color-primary-strong: light-dark(#973c09, #f7ae7a);
+  --color-selected: light-dark(#fdf4ee, #3a1e0a);
+  --color-action: light-dark(#b0470b, #f59a5b);
+  --color-action-strong: light-dark(#973c09, #f7ae7a);
+  --color-logo: light-dark(#b0470b, #f59a5b);
+  --color-logo-ring: light-dark(#e37d3b, #f8be96);
+  --preview-light-header: #b0470b;
+}
+
+:root[data-accent="green"] {
+  --color-header: light-dark(#107c10, #1f1f1f);
+  --color-on-header-muted: light-dark(#d7f0d7, #c7c7c7);
+  --color-rail-active: light-dark(#0e700e, #3d3d3d);
+  --color-primary: light-dark(#107c10, #54b054);
+  --color-primary-strong: light-dark(#0e700e, #6cc06c);
+  --color-selected: light-dark(#f1faf1, #0d2e0d);
+  --color-action: light-dark(#107c10, #54b054);
+  --color-action-strong: light-dark(#0e700e, #6cc06c);
+  --color-logo: light-dark(#107c10, #54b054);
+  --color-logo-ring: light-dark(#54b054, #9ad29a);
+  --preview-light-header: #107c10;
+}
+
+:root[data-accent="teal"] {
+  --color-header: light-dark(#03787c, #1f1f1f);
+  --color-on-header-muted: light-dark(#d2eeee, #c7c7c7);
+  --color-rail-active: light-dark(#026467, #3d3d3d);
+  --color-primary: light-dark(#03787c, #3bb6b9);
+  --color-primary-strong: light-dark(#026467, #5dc7ca);
+  --color-selected: light-dark(#e3f4f4, #0a3133);
+  --color-action: light-dark(#03787c, #3bb6b9);
+  --color-action-strong: light-dark(#026467, #5dc7ca);
+  --color-logo: light-dark(#03787c, #3bb6b9);
+  --color-logo-ring: light-dark(#4bb4b7, #8ed6d8);
+  --preview-light-header: #03787c;
+}
+
+:root[data-accent="graphite"] {
+  --color-header: light-dark(#424242, #1f1f1f);
+  --color-on-header-muted: light-dark(#d6d6d6, #c7c7c7);
+  --color-rail-active: light-dark(#333333, #3d3d3d);
+  --color-primary: light-dark(#424242, #c7c7c7);
+  --color-primary-strong: light-dark(#333333, #e0e0e0);
+  --color-selected: light-dark(#f0f0f0, #3d3d3d);
+  --color-action: light-dark(#424242, #c7c7c7);
+  --color-action-strong: light-dark(#333333, #e0e0e0);
+  --color-logo: light-dark(#424242, #c7c7c7);
+  --color-logo-ring: light-dark(#8a8a8a, #b3b3b3);
+  --preview-light-header: #424242;
+}
+
+/* Swatches for the colour picker, shown the same whatever colour is chosen. */
+:root {
+  --swatch-blue: #0f6cbd;
+  --swatch-indigo: #3b55d6;
+  --swatch-purple: #5c2e91;
+  --swatch-pink: #af33a1;
+  --swatch-orange: #b0470b;
+  --swatch-green: #107c10;
+  --swatch-teal: #03787c;
+  --swatch-graphite: #424242;
 }

@@ -1,3 +1,4 @@
+import { useText } from "../i18n";
 import type { Project } from "../projects/types";
 import { Dust } from "./Dust";
 import { starPosition } from "./layout";
@@ -15,10 +16,11 @@ type Props = {
 };
 
 export function Galaxy({ projects, selectedId, bornId, onSelect }: Props) {
+  const t = useText();
   return (
     <div className="galaxy">
       <Dust />
-      <ul className={`stars ${crowding(projects.length)}`} aria-label="Galaxy">
+      <ul className={`stars ${crowding(projects.length)}`} aria-label={t.workspace.galaxy}>
         {projects.map((project, index) => {
           const { x, y } = starPosition(index, projects.length);
           return (
@@ -32,7 +34,11 @@ export function Galaxy({ projects, selectedId, bornId, onSelect }: Props) {
                 ]
                   .filter(Boolean)
                   .join(" ")}
-                aria-label={`${project.name}, ${project.kind === "Agent" ? "agent" : "app"}, ${project.liveSince ? "live" : "in progress"}`}
+                aria-label={t.workspace.star(
+                  project.name,
+                  project.kind === "Agent",
+                  project.liveSince !== null,
+                )}
                 aria-pressed={project.id === selectedId}
                 onClick={() => onSelect(project.id)}
               >

@@ -1,20 +1,22 @@
 import { CircleCheck, CircleDashed, CircleDot, ExternalLink, ListTodo } from "lucide-react";
+import { useText } from "../i18n";
 import { Empty } from "../ui/Empty";
 import { Skeleton } from "../ui/Skeleton";
 import type { Builder, WorkItem } from "./types";
 import { useView } from "./useBuilder";
 
 const columns = [
-  { state: "New", title: "To do", icon: CircleDashed },
-  { state: "Active", title: "Doing", icon: CircleDot },
-  { state: "Done", title: "Done", icon: CircleCheck },
+  { state: "New", key: "todo", icon: CircleDashed },
+  { state: "Active", key: "doing", icon: CircleDot },
+  { state: "Done", key: "done", icon: CircleCheck },
 ] as const;
 
 export function Board({ builder }: { builder: Builder }) {
+  const t = useText();
   const items = useView<WorkItem[]>(builder.id, "work-items");
 
   if (items.isPending) {
-    return <Skeleton label="Loading the board" />;
+    return <Skeleton label={t.board.loading} />;
   }
   if (items.isError) {
     return (
@@ -24,14 +26,14 @@ export function Board({ builder }: { builder: Builder }) {
     );
   }
   if (items.data.length === 0) {
-    return <Empty icon={ListTodo} text="Tasks appear here when the studio plans your request." />;
+    return <Empty icon={ListTodo} text={t.board.empty} />;
   }
 
   return (
     <div className="stack">
       {builder.boardUrl && (
         <a className="more" href={builder.boardUrl} target="_blank" rel="noreferrer">
-          Open in Azure DevOps
+          {t.common.openInDevOps}
           <ExternalLink aria-hidden="true" />
         </a>
       )}
@@ -39,10 +41,10 @@ export function Board({ builder }: { builder: Builder }) {
         {columns.map((column) => {
           const cards = items.data.filter((item) => item.state === column.state);
           return (
-            <section key={column.state} className="board-column" aria-label={column.title}>
+            <section key={column.state} className="board-column" aria-label={t.board[column.key]}>
               <h2>
                 <column.icon aria-hidden="true" />
-                {column.title}
+                {t.board[column.key]}
                 <span className="count">{cards.length}</span>
               </h2>
               <ul className="board-cards">
