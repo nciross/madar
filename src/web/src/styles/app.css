@@ -288,13 +288,16 @@ h3 > .lucide {
   background: var(--color-rail-active);
 }
 
-/* The person's menu: who is signed in, the theme, then Sign out. */
+/* The person's menu: only the avatar shows; the menu says who is signed in. */
+.account-bar {
+  margin-inline-start: auto;
+}
+
 .account-button {
   display: inline-flex;
   align-items: center;
   gap: var(--space-sm);
   min-height: var(--target);
-  margin-inline-start: auto;
   padding: 0 var(--space-sm) 0 4px;
   border: 0;
   border-radius: var(--radius-pill);
@@ -315,8 +318,9 @@ h3 > .lucide {
 
 .account-menu {
   position: fixed;
-  inset: 64px var(--space-md) auto auto;
-  width: min(20rem, calc(100vw - 2 * var(--space-md)));
+  inset-block: 64px auto;
+  inset-inline: auto var(--space-md);
+  width: min(24rem, calc(100vw - 2 * var(--space-md)));
   margin: 0;
   padding: var(--space-sm);
   border: 0;
@@ -379,11 +383,76 @@ h3 > .lucide {
 
 .account-item-hint {
   margin-inline-start: auto;
+  padding-inline-start: var(--space-md);
   font-size: 0.875rem;
+  white-space: nowrap;
 }
 
 .account-section .account-item {
   width: 100%;
+}
+
+/* At the foot of the sidebar; the menu opens upward, beside it. */
+.account-side {
+  margin-top: auto;
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--color-line);
+}
+
+.account-side .account-menu {
+  inset-block: auto 72px;
+  inset-inline: var(--space-md) auto;
+}
+
+.account-side .account-button {
+  padding: 4px;
+}
+
+.account-side .account-button:hover {
+  background: var(--color-raised);
+}
+
+/* Help: the stages of an app, then sharing, preferences and who to ask. */
+.help {
+  max-width: 46rem;
+}
+
+.help section {
+  display: grid;
+  gap: var(--space-sm);
+  margin-top: var(--space-xl);
+}
+
+.help-intro {
+  font-size: 1.125rem;
+}
+
+.help-stages {
+  display: grid;
+  gap: var(--space-md);
+  margin: var(--space-sm) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.help-stages li {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: var(--space-md);
+  align-items: start;
+}
+
+.help-stages strong {
+  display: block;
+}
+
+.help-stages .lucide {
+  width: 28px;
+  height: 28px;
+}
+
+.help-link {
+  justify-self: start;
 }
 
 /* Preferences: each choice is a card with a small picture of what it does. */
@@ -846,7 +915,7 @@ textarea {
   margin-inline-start: auto;
   padding: 0 8px;
   border-radius: 12px;
-  background: var(--color-background);
+  background: var(--color-subtle);
   color: var(--color-text-muted);
   font-variant-numeric: tabular-nums;
   font-weight: 400;
@@ -1187,7 +1256,7 @@ a.button {
 }
 
 .tabs a:hover {
-  background: var(--color-background);
+  background: var(--color-subtle);
 }
 
 .tabs a[aria-current="page"] {
@@ -1283,7 +1352,7 @@ a.button {
   max-width: 85%;
   padding: var(--space-sm) var(--space-md);
   border-radius: var(--radius);
-  background: var(--color-background);
+  background: var(--color-subtle);
   overflow-wrap: anywhere;
   white-space: pre-line;
   animation: row-in 280ms var(--ease);
@@ -1315,7 +1384,7 @@ a.button {
   padding: var(--space-md);
   border: 1px solid var(--color-line);
   border-radius: var(--radius);
-  background: var(--color-background);
+  background: var(--color-subtle);
   overflow-wrap: anywhere;
 }
 
@@ -1362,7 +1431,7 @@ a.button {
   padding: var(--space-md);
   border: 1px solid var(--color-line);
   border-radius: var(--radius);
-  background: var(--color-background);
+  background: var(--color-subtle);
 }
 
 .idea-card blockquote {
@@ -1490,7 +1559,7 @@ a.button {
 }
 
 .file:hover {
-  background: var(--color-background);
+  background: var(--color-subtle);
 }
 
 .file[aria-pressed="true"] {
@@ -2106,7 +2175,7 @@ a.button {
 }
 
 .table tbody tr:hover {
-  background: var(--color-background);
+  background: var(--color-subtle);
 }
 
 .table tbody .row-selected,
@@ -2506,7 +2575,6 @@ a.button {
   }
 
   .bar-button span,
-  .who-name,
   .nav a span {
     display: none;
   }
@@ -2574,8 +2642,13 @@ a.button {
     min-height: calc(100dvh - 60px);
   }
 
-  /* Outlook's folder pane: flat, beside the list. */
+  /* Outlook's folder pane: flat, beside the list, held in view with the person's menu at its foot. */
   :root:not([data-nav="top"]) .side-nav {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: calc(100dvh - 60px);
+    overflow-y: auto;
     flex-direction: column;
     gap: 4px;
     padding: var(--space-md) var(--space-sm);

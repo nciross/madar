@@ -24,6 +24,8 @@ export const fr: Messages = {
     preferences: "Préférences",
     preferencesHint: "Disposition, couleur, thème et langue",
     signOut: "Se déconnecter",
+    help: "Aide",
+    helpHint: "Comment fonctionne Madar",
   },
   welcome: {
     title: "Transformez une idée en application",
@@ -303,6 +305,26 @@ export const fr: Messages = {
     noHistory: "Aucun paramètre enregistré pour l'instant.",
     changed: "modifié",
     by: (who) => `par ${who}`,
+  },
+  help: {
+    title: "Aide",
+    intro:
+      "Madar transforme une idée en application qui fonctionne, construite comme toutes les autres applications de l'entreprise.",
+    stagesTitle: "Comment une application est créée",
+    idea: "Décrivez ce dont vous avez besoin avec vos mots, dans l'espace de travail.",
+    questions: "Le studio et vous réglez les détails dans la conversation.",
+    build:
+      "Le studio planifie le travail et écrit l'application. Vous la voyez fonctionner dans l'aperçu et demandez des modifications.",
+    test: "Quand vous êtes prêt, déployez-la en test et essayez-la avec des collègues.",
+    production: "Quand elle fonctionne pour tous, elle est mise en ligne.",
+    sharingTitle: "Partage",
+    sharing:
+      "Ouvrez les détails d'un projet pour le partager avec un collègue par e-mail. Cette personne doit s'être connectée une fois à Madar. Seul le responsable peut partager un projet.",
+    lookTitle: "Langue et apparence",
+    look: "Choisissez votre langue, votre thème, votre couleur et votre disposition dans les Préférences.",
+    openPreferences: "Ouvrir les Préférences",
+    contactTitle: "Toujours bloqué ?",
+    contact: "Demandez aux administrateurs de Madar : ils s'occupent de la plateforme.",
   },
   errors: {
     server: "Un problème est survenu du côté de Madar. Réessayez dans un instant.",

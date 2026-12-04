@@ -1,5 +1,6 @@
 import { Plus } from "lucide-react";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState } from "react";
+import { AccountMenu } from "../app/AccountMenu";
 import { Link, navigate, usePath } from "../app/navigation";
 import { useText } from "../i18n";
 import { WorkspaceIcon } from "../icons/MadarIcons";
@@ -8,11 +9,20 @@ import { ProjectDetails } from "../projects/ProjectDetails";
 import type { Project } from "../projects/types";
 import { useProjects, useRefreshProjects } from "../projects/useProjects";
 import { Skeleton } from "../ui/Skeleton";
+import { useMedia } from "../ui/useMedia";
 import { Dashboard } from "./Dashboard";
 import { SectionPage } from "./SectionPage";
 import { sections } from "./sections";
 
-export function Workspace({ userName }: { userName: string | undefined }) {
+type Props = {
+  userName: string | undefined;
+  email: string | undefined;
+  isAdmin: boolean;
+  /** The person chose the sidebar layout and the screen is wide enough: their menu goes at its foot. */
+  accountInSidebar: boolean;
+};
+
+export function Workspace({ userName, email, isAdmin, accountInSidebar }: Props) {
   const t = useText();
   const path = usePath();
   const projects = useProjects();
@@ -97,6 +107,9 @@ export function Workspace({ userName }: { userName: string | undefined }) {
             {projects.data && <Count value={all.filter(entry.includes).length} />}
           </Link>
         ))}
+        {accountInSidebar && (
+          <AccountMenu name={userName} email={email} isAdmin={isAdmin} placement="side" />
+        )}
       </nav>
 
       <main className="workspace-main">
@@ -174,18 +187,6 @@ export function Workspace({ userName }: { userName: string | undefined }) {
         </div>
       </main>
     </div>
-  );
-}
-
-/** Whether a media query matches, following changes. */
-function useMedia(query: string) {
-  return useSyncExternalStore(
-    (notify) => {
-      const list = window.matchMedia(query);
-      list.addEventListener("change", notify);
-      return () => list.removeEventListener("change", notify);
-    },
-    () => window.matchMedia(query).matches,
   );
 }
 

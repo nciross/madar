@@ -3,11 +3,14 @@ import { Settings } from "lucide-react";
 import { lazy, Suspense, useEffect } from "react";
 import { AdminPage } from "../admin/AdminPage";
 import { Logo } from "../brand/Logo";
+import { HelpPage } from "../help/HelpPage";
 import { useText } from "../i18n";
 import { WorkspaceIcon } from "../icons/MadarIcons";
 import { PreferencesPage } from "../preferences/PreferencesPage";
+import { storedLayout } from "../ui/Layout";
 import { Skeleton } from "../ui/Skeleton";
 import { Toasts } from "../ui/Toasts";
+import { useMedia } from "../ui/useMedia";
 import { Workspace } from "../workspace/Workspace";
 import { AccountMenu } from "./AccountMenu";
 import { request } from "./api";
@@ -39,8 +42,13 @@ function SignedIn() {
   const path = usePath();
   const onAdminPage = path === "/admin";
   const onPreferences = path === "/preferences";
-  const t = useText();
+  const onHelp = path === "/help";
   const project = /^\/projects\/([0-9a-f-]{36})(\/[a-z]+)?$/.exec(path);
+  const onWorkspace = !project && !onAdminPage && !onPreferences && !onHelp;
+  // With the sidebar layout on a wide screen, the workspace shows the person's menu at its foot.
+  const wide = useMedia("(min-width: 60rem)");
+  const accountInSidebar = onWorkspace && wide && storedLayout() === "sidebar";
+  const t = useText();
 
   // Lets colleagues find this person when they share a project.
   useEffect(() => {
@@ -56,7 +64,11 @@ function SignedIn() {
         {/* One destination needs no menu. */}
         {isAdmin && (
           <nav className="nav" aria-label={t.nav.main}>
-            <Link to="/" current={!onAdminPage && !onPreferences} label={t.nav.workspace}>
+            <Link
+              to="/"
+              current={!onAdminPage && !onPreferences && !onHelp}
+              label={t.nav.workspace}
+            >
               <WorkspaceIcon aria-hidden="true" />
               <span>{t.nav.workspace}</span>
             </Link>
@@ -66,7 +78,14 @@ function SignedIn() {
             </Link>
           </nav>
         )}
-        <AccountMenu name={account?.name} email={account?.username} />
+        {!accountInSidebar && (
+          <AccountMenu
+            name={account?.name}
+            email={account?.username}
+            isAdmin={isAdmin}
+            placement="bar"
+          />
+        )}
       </header>
       {project?.[1] ? (
         <Suspense fallback={<Skeleton label={t.studio.loading} />}>
@@ -76,8 +95,15 @@ function SignedIn() {
         <AdminPage />
       ) : onPreferences ? (
         <PreferencesPage />
+      ) : onHelp ? (
+        <HelpPage />
       ) : (
-        <Workspace userName={account?.name} />
+        <Workspace
+          userName={account?.name}
+          email={account?.username}
+          isAdmin={isAdmin}
+          accountInSidebar={accountInSidebar}
+        />
       )}
       <Toasts />
     </>

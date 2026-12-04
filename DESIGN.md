@@ -2,7 +2,8 @@
 name: Madar
 description: The enterprise's application factory, in an Outlook-like Fluent theme.
 colors:
-  neutral-grey: "#f5f5f5"
+  page-white: "#ffffff"
+  subtle-grey: "#f5f5f5"
   card-white: "#ffffff"
   wash: "#fafafa"
   ink: "#242424"
@@ -134,7 +135,8 @@ Outlook's: neutral greys and white, one blue for the header and every action. Ea
 - **Live Green** and **Agent Amber**: the Live status chip and the agent badge.
 
 ### Neutral
-- **Neutral Grey** (neutral-grey; dark-page): the page.
+- **Page White** (page-white; dark-page): the page, white as in today's Outlook.
+- **Subtle Grey** (subtle-grey): only inside cards, for chat bubbles, counters and hover; never the page.
 - **Card White** (card-white; dark-card): cards, panels, the folder pane, inputs.
 - **Ink** and **Muted Ink**: text, at 4.5:1 or more on every surface.
 - **Hairline** and **Control Edge**: rules, and input borders at 3:1.
@@ -178,7 +180,7 @@ Buttons and the folder pane's items have 4px corners; cards and inputs 8px; tabs
 Blue (charcoal in dark), white text: the wordmark; for administrators, Workspace and Administration as pill tabs, the current one white with blue text; then the person's avatar and name, which open the account menu.
 
 ### Account Menu
-A white popover under the avatar, as in Microsoft 365: the person's name and email, Preferences, then Sign out. It closes on Escape or a click outside.
+Only the avatar shows, never the name beside it. With the left sidebar layout on a wide screen, the avatar sits at the foot of the sidebar and the menu opens upward beside it; otherwise it is the header's last item. The white popover, as in Microsoft 365: the person's name and email, Preferences, Administration for administrators, Help, then Sign out. It closes on Escape or a click outside. Help is a page: how an app is made (the five stages), sharing, language and look, and who to ask.
 
 ### Preferences
 A page saved on the device at once. Language: English, Français, Español, العربية or 中文, each written in itself; Arabic turns the whole interface right to left. Theme: Light, Dark or System, as choice cards with a miniature of their result. Colour: eight round swatches, as in Outlook (blue, indigo, purple, pink, orange, green, teal, graphite); the header, buttons, links, selection and logo take it, and the dark theme keeps its charcoal header. Layout (wider screens only): the left sidebar or the top menu. The sign-in page has no controls but Sign in.
