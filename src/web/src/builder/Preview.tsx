@@ -1,6 +1,7 @@
-import { Eye, RotateCw, TriangleAlert, Wrench } from "lucide-react";
+import { RotateCw, TriangleAlert, Wrench } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useText } from "../i18n";
+import { PreviewIcon } from "../icons/MadarIcons";
 import type { Bundle, SourceFile } from "../preview/bundle";
 import { Empty } from "../ui/Empty";
 import { Skeleton } from "../ui/Skeleton";
@@ -72,7 +73,7 @@ export function Preview({ builder }: { builder: Builder }) {
     );
   }
   if (sources.data.length === 0) {
-    return <Empty icon={Eye} text={t.preview.empty} />;
+    return <Empty icon={PreviewIcon} text={t.preview.empty} />;
   }
 
   const shown = built?.problem ?? problem;

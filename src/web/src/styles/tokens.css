@@ -51,8 +51,20 @@
 
   /* The logo: a blue robot, a lighter orbit; light blue on the night sky. */
   --color-logo: light-dark(#0f6cbd, #479ef5);
-  --color-logo-ring: light-dark(#5aa8f0, #8cc4f7);
   --color-logo-on-sky: #5aa8f0;
+
+  /* Madar's icons: a line in the text colour and one accent, like the logo's moon. Blue follows
+     the person's colour; the others mark what an icon is about. */
+  --color-icon-amber: light-dark(#d68a00, #f7b955);
+  --color-icon-blue: var(--color-primary);
+  --color-icon-green: light-dark(#13a10e, #5ec75a);
+  --color-icon-violet: light-dark(#8764b8, #b99be8);
+  --color-icon-teal: light-dark(#03878c, #3fc4c8);
+  --color-icon-coral: light-dark(#d9532f, #f08a6b);
+
+  /* The logo: Madar blue for the robot, amber for its moon. */
+  --color-logo-moon: light-dark(#f2a93b, #f7b955);
+  --color-logo-moon-on-header: #ffc65c;
 
   /* Fixed values for the Preferences page's theme previews, whatever theme is showing. */
   --preview-light-page: #f5f5f5;
@@ -114,7 +126,6 @@
   --color-action: light-dark(#3b55d6, #8ea1f2);
   --color-action-strong: light-dark(#3249b8, #a6b5f5);
   --color-logo: light-dark(#3b55d6, #8ea1f2);
-  --color-logo-ring: light-dark(#7186e8, #b3c0f7);
   --preview-light-header: #3b55d6;
 }
 
@@ -128,7 +139,6 @@
   --color-action: light-dark(#5c2e91, #b190e3);
   --color-action-strong: light-dark(#4b2675, #c3a8ea);
   --color-logo: light-dark(#5c2e91, #b190e3);
-  --color-logo-ring: light-dark(#8a63c4, #c9b1ee);
   --preview-light-header: #5c2e91;
 }
 
@@ -142,7 +152,6 @@
   --color-action: light-dark(#af33a1, #ea8ade);
   --color-action-strong: light-dark(#9a2d8e, #f0a3e6);
   --color-logo: light-dark(#af33a1, #ea8ade);
-  --color-logo-ring: light-dark(#d46ac7, #efb3e7);
   --preview-light-header: #af33a1;
 }
 
@@ -156,7 +165,6 @@
   --color-action: light-dark(#b0470b, #f59a5b);
   --color-action-strong: light-dark(#973c09, #f7ae7a);
   --color-logo: light-dark(#b0470b, #f59a5b);
-  --color-logo-ring: light-dark(#e37d3b, #f8be96);
   --preview-light-header: #b0470b;
 }
 
@@ -170,7 +178,6 @@
   --color-action: light-dark(#107c10, #54b054);
   --color-action-strong: light-dark(#0e700e, #6cc06c);
   --color-logo: light-dark(#107c10, #54b054);
-  --color-logo-ring: light-dark(#54b054, #9ad29a);
   --preview-light-header: #107c10;
 }
 
@@ -184,7 +191,6 @@
   --color-action: light-dark(#03787c, #3bb6b9);
   --color-action-strong: light-dark(#026467, #5dc7ca);
   --color-logo: light-dark(#03787c, #3bb6b9);
-  --color-logo-ring: light-dark(#4bb4b7, #8ed6d8);
   --preview-light-header: #03787c;
 }
 
@@ -198,7 +204,6 @@
   --color-action: light-dark(#424242, #c7c7c7);
   --color-action-strong: light-dark(#333333, #e0e0e0);
   --color-logo: light-dark(#424242, #c7c7c7);
-  --color-logo-ring: light-dark(#8a8a8a, #b3b3b3);
   --preview-light-header: #424242;
 }
 

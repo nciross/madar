@@ -1,6 +1,7 @@
-import { ArrowRight, Hammer, Wrench } from "lucide-react";
+import { ArrowRight, Wrench } from "lucide-react";
 import { Link } from "../app/navigation";
 import { useText } from "../i18n";
+import { BuildIcon } from "../icons/MadarIcons";
 import type { Draft } from "../projects/CreateProject";
 import { ProjectAvatar } from "../projects/ProjectAvatar";
 import { ProjectTable } from "../projects/ProjectTable";
@@ -62,12 +63,12 @@ export function Dashboard({ firstName, onStart, projects, selectedId, bornId, on
       <section aria-labelledby="continue-title">
         <header className="section-header">
           <h2 id="continue-title">
-            <Hammer aria-hidden="true" />
+            <BuildIcon aria-hidden="true" />
             {t.workspace.continueBuilding}
           </h2>
         </header>
         {building.length === 0 ? (
-          <Empty icon={Hammer} text={t.workspace.nothingBuilding} />
+          <Empty icon={BuildIcon} text={t.workspace.nothingBuilding} />
         ) : (
           <ul className="continue">
             {building.map((project) => (

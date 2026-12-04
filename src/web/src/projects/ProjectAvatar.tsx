@@ -1,4 +1,4 @@
-import { Bot } from "lucide-react";
+import { AgentIcon } from "../icons/MadarIcons";
 import type { Project } from "./types";
 
 const PALETTE = 8;
@@ -28,7 +28,7 @@ export function ProjectAvatar({ project }: { project: Pick<Project, "name" | "ki
       {initialsOf(project.name)}
       {project.kind === "Agent" && (
         <span className="project-avatar-badge">
-          <Bot />
+          <AgentIcon />
         </span>
       )}
     </span>

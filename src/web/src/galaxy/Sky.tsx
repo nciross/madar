@@ -1,5 +1,5 @@
 import { type Ref, useEffect, useId, useRef } from "react";
-import { ORBIT_BACK, ORBIT_FRONT, SPARK } from "../brand/Logo";
+import { ANTENNA, ANTENNA_WEIGHT, BALL, ELLIPSE, EYES, MOON, RING_WEIGHT } from "../brand/geometry";
 
 /*
  * The sign-in sky: stars at several depths that lean toward the pointer and brighten around it, an
@@ -276,8 +276,8 @@ export function Sky() {
       const ly = look.y - position.y;
       const reach = Math.hypot(lx, ly) || 1;
       const pull = Math.min(1, reach / 120);
-      const ex = (lx / reach) * 1.8 * pull;
-      const ey = (ly / reach) * 1.6 * pull;
+      const ex = (lx / reach) * 7 * pull;
+      const ey = (ly / reach) * 6 * pull;
       eyes?.setAttribute("transform", `translate(${ex} ${ey})`);
       glints?.setAttribute("transform", `translate(${ex * 1.25} ${ey * 1.25})`);
 
@@ -291,10 +291,27 @@ export function Sky() {
       glints?.style.setProperty("opacity", blink < 0.5 ? "0" : "1");
 
       thrust?.setAttribute("opacity", String(Math.min(0.95, 0.35 + speed * 0.09)));
-      thrust?.setAttribute("ry", String(2.5 + Math.min(3, speed * 0.3)));
+      thrust?.setAttribute("ry", String(9 + Math.min(10, speed * 1.1)));
 
-      // The moon bobs on the tip of the orbit, a beat behind the robot.
-      moon?.setAttribute("cy", (19.5 + Math.sin(time * 2.2 - 0.8) * 1.2).toFixed(2));
+      // The moon goes round the orbit, the app the robot is building.
+      const turn = MOON.t + (still.matches ? 0 : time * 0.9);
+      const orbitTilt = (ELLIPSE.tilt * Math.PI) / 180;
+      moon?.setAttribute(
+        "cx",
+        (
+          ELLIPSE.cx +
+          ELLIPSE.rx * Math.cos(turn) * Math.cos(orbitTilt) -
+          ELLIPSE.ry * Math.sin(turn) * Math.sin(orbitTilt)
+        ).toFixed(1),
+      );
+      moon?.setAttribute(
+        "cy",
+        (
+          ELLIPSE.cy +
+          ELLIPSE.rx * Math.cos(turn) * Math.sin(orbitTilt) +
+          ELLIPSE.ry * Math.sin(turn) * Math.cos(orbitTilt)
+        ).toFixed(1),
+      );
     }
 
     function loop(now: number) {
@@ -343,44 +360,49 @@ export function Sky() {
   );
 }
 
-/** The logo's robot, larger and awake: open eyes that follow the pointer, and a thruster glow. */
+/** The logo's robot, awake: the orbit is its head, its eyes follow the pointer, its moon goes round. */
 function Mascot({ ref }: { ref: Ref<SVGSVGElement> }) {
   const id = useId();
   return (
-    <svg ref={ref} className="mascot" viewBox="0 0 72 56" aria-hidden="true">
+    <svg ref={ref} className="mascot" viewBox="0 0 256 256" aria-hidden="true">
       <defs>
         <radialGradient id={`${id}thrust`}>
           <stop offset="0" stopColor="var(--color-app)" />
           <stop offset="1" stopColor="var(--color-app)" stopOpacity="0" />
         </radialGradient>
-        <clipPath id={`${id}face`}>
-          <circle cx="36" cy="30" r="17" />
-        </clipPath>
       </defs>
       <ellipse
         className="mascot-thrust"
-        cx="36"
-        cy="51"
-        rx="9"
-        ry="2.5"
+        cx={ELLIPSE.cx}
+        cy="240"
+        rx="44"
+        ry="9"
         fill={`url(#${id}thrust)`}
         opacity="0.4"
       />
-      <path className="mascot-ring" d={ORBIT_BACK} />
-      <line className="mascot-antenna" x1="36" y1="13.5" x2="36" y2="8" />
-      <path className="mascot-spark" d={SPARK} />
-      <circle className="mascot-head" cx="36" cy="30" r="17" />
+      <ellipse
+        className="mascot-head"
+        cx={ELLIPSE.cx}
+        cy={ELLIPSE.cy}
+        rx={ELLIPSE.rx}
+        ry={ELLIPSE.ry}
+        transform={`rotate(${ELLIPSE.tilt} ${ELLIPSE.cx} ${ELLIPSE.cy})`}
+        strokeWidth={RING_WEIGHT}
+      />
+      {/* The moon goes behind the antenna and over the orbit, which it cuts with a ring of night. */}
+      <circle className="mascot-moon" cx={MOON.cx} cy={MOON.cy} r={MOON.r} />
+      <path className="mascot-antenna" d={ANTENNA} strokeWidth={ANTENNA_WEIGHT} />
+      <circle className="mascot-ball" cx={BALL.cx} cy={BALL.cy} r={BALL.r} />
       <g className="mascot-eyes">
-        <rect x="27.6" y="19" width="5.2" height="8.4" rx="2.6" />
-        <rect x="39.2" y="19" width="5.2" height="8.4" rx="2.6" />
+        {EYES.map((eye) => (
+          <rect key={eye.x} {...eye} rx={eye.width / 2} />
+        ))}
       </g>
       <g className="mascot-glints">
-        <circle cx="31.4" cy="21.2" r="1" />
-        <circle cx="43" cy="21.2" r="1" />
+        {EYES.map((eye) => (
+          <circle key={eye.x} cx={eye.x + eye.width * 0.62} cy={eye.y + 10} r="4" />
+        ))}
       </g>
-      <path className="mascot-ring" d={ORBIT_FRONT} />
-      <path className="mascot-grin" d={ORBIT_FRONT} clipPath={`url(#${id}face)`} />
-      <circle className="mascot-moon" cx="67.5" cy="19.5" r="4.2" />
     </svg>
   );
 }

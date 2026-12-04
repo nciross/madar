@@ -1,9 +1,10 @@
 import { AuthenticatedTemplate, UnauthenticatedTemplate, useMsal } from "@azure/msal-react";
-import { LayoutDashboard, Settings } from "lucide-react";
+import { Settings } from "lucide-react";
 import { lazy, Suspense, useEffect } from "react";
 import { AdminPage } from "../admin/AdminPage";
 import { Logo } from "../brand/Logo";
 import { useText } from "../i18n";
+import { WorkspaceIcon } from "../icons/MadarIcons";
 import { PreferencesPage } from "../preferences/PreferencesPage";
 import { Skeleton } from "../ui/Skeleton";
 import { Toasts } from "../ui/Toasts";
@@ -56,7 +57,7 @@ function SignedIn() {
         {isAdmin && (
           <nav className="nav" aria-label={t.nav.main}>
             <Link to="/" current={!onAdminPage && !onPreferences} label={t.nav.workspace}>
-              <LayoutDashboard aria-hidden="true" />
+              <WorkspaceIcon aria-hidden="true" />
               <span>{t.nav.workspace}</span>
             </Link>
             <Link to="/admin" current={onAdminPage} label={t.nav.administration}>

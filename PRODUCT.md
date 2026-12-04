@@ -44,7 +44,7 @@ A software factory that looks like a chat-and-preview builder but gives every ap
 
 ## Brand Commitments
 
-- The name Madar means *orbit* in Arabic. The logo is a round robot, the AI that builds the apps, whose orbit crosses its face as a grin: flat and rounded, like the marks of the developer tools employees already know.
+- The name Madar means *orbit* in Arabic. The logo is an orbit that is also a robot's head, the AI that builds the apps, with an amber moon on its orbit: the app it builds, on the same path as every other. Its kit, icons and rules are in docs/brand/README.md.
 - The interface looks like the Outlook app, as the owner asked: a blue header, pill tabs, rows led by initials avatars, Fluent buttons, with light, dark and system themes and eight colours chosen by each person. Gold stays in the sign-in sky.
 - Madar speaks English, French, Spanish, Arabic (right to left) and Chinese; each person chooses on the Preferences page, and the device language is the default. What people and the AI write is shown as written.
 - The galaxy stays as the sign-in moment and as an optional view; nothing is reachable only through it.

@@ -1,7 +1,8 @@
-import { LayoutDashboard, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Link, navigate, usePath } from "../app/navigation";
 import { useText } from "../i18n";
+import { WorkspaceIcon } from "../icons/MadarIcons";
 import { CreateProject, type Draft } from "../projects/CreateProject";
 import { ProjectDetails } from "../projects/ProjectDetails";
 import type { Project } from "../projects/types";
@@ -85,7 +86,7 @@ export function Workspace({ userName }: { userName: string | undefined }) {
       <nav className="side-nav" aria-label={t.nav.workspace} inert={panelOpen && drawer}>
         <Link to="/" current={!section}>
           {!section && <span className="side-marker" />}
-          <LayoutDashboard aria-hidden="true" />
+          <WorkspaceIcon aria-hidden="true" />
           <span>{t.nav.workspace}</span>
         </Link>
         {sections.map((entry) => (

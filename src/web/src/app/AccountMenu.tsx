@@ -1,5 +1,6 @@
-import { ChevronDown, LogOut, SlidersHorizontal } from "lucide-react";
+import { ChevronDown, LogOut } from "lucide-react";
 import { useText } from "../i18n";
+import { PreferencesIcon } from "../icons/MadarIcons";
 import { Avatar } from "./Avatar";
 import { signOut } from "./auth";
 import { navigate } from "./navigation";
@@ -41,7 +42,7 @@ export function AccountMenu({ name, email }: Props) {
         </div>
         <div className="account-section">
           <button type="button" className="account-item" onClick={openPreferences}>
-            <SlidersHorizontal aria-hidden="true" />
+            <PreferencesIcon aria-hidden="true" />
             {t.account.preferences}
             <span className="muted account-item-hint">{t.account.preferencesHint}</span>
           </button>

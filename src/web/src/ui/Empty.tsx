@@ -1,6 +1,8 @@
-import type { LucideIcon } from "lucide-react";
+import type { FC } from "react";
 
-export function Empty({ icon: Icon, text }: { icon: LucideIcon; text: string }) {
+type Props = { icon: FC<{ "aria-hidden"?: "true" }>; text: string };
+
+export function Empty({ icon: Icon, text }: Props) {
   return (
     <p className="empty">
       <Icon aria-hidden="true" />

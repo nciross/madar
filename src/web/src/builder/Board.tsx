@@ -1,5 +1,6 @@
-import { CircleCheck, CircleDashed, CircleDot, ExternalLink, ListTodo } from "lucide-react";
+import { CircleCheck, CircleDashed, CircleDot, ExternalLink } from "lucide-react";
 import { useText } from "../i18n";
+import { BoardIcon } from "../icons/MadarIcons";
 import { Empty } from "../ui/Empty";
 import { Skeleton } from "../ui/Skeleton";
 import type { Builder, WorkItem } from "./types";
@@ -26,7 +27,7 @@ export function Board({ builder }: { builder: Builder }) {
     );
   }
   if (items.data.length === 0) {
-    return <Empty icon={ListTodo} text={t.board.empty} />;
+    return <Empty icon={BoardIcon} text={t.board.empty} />;
   }
 
   return (

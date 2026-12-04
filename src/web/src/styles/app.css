@@ -71,6 +71,44 @@ a {
   height: 20px;
 }
 
+/* Madar's own icons: the line takes the text colour, one shape takes the icon's colour. */
+.micon-amber {
+  --icon-accent: var(--color-icon-amber);
+}
+
+.micon-blue {
+  --icon-accent: var(--color-icon-blue);
+}
+
+.micon-green {
+  --icon-accent: var(--color-icon-green);
+}
+
+.micon-violet {
+  --icon-accent: var(--color-icon-violet);
+}
+
+.micon-teal {
+  --icon-accent: var(--color-icon-teal);
+}
+
+.micon-coral {
+  --icon-accent: var(--color-icon-coral);
+}
+
+.micon .micon-accent {
+  fill: var(--icon-accent);
+  stroke: none;
+}
+
+.micon .micon-accent.micon-outlined {
+  stroke: currentColor;
+}
+
+.micon .micon-accent-line {
+  stroke: var(--icon-accent);
+}
+
 h2:has(> .lucide),
 h3:has(> .lucide) {
   display: flex;
@@ -105,42 +143,30 @@ h3 > .lucide {
   view-transition-name: bar;
 }
 
-/* On the blue header the mark is white, like Docker's on its blue. */
-.bar .logo-head {
+/* On the coloured header the robot is white and its moon a lighter amber. */
+.bar .logo-ink {
   fill: var(--color-on-header);
-}
-
-.bar .logo-antenna {
   stroke: var(--color-on-header);
 }
 
-.bar .logo-face {
-  stroke: var(--color-header);
-}
-
-.bar .logo-ring {
-  stroke: var(--color-on-header-muted);
+.bar .logo-word {
+  stroke: var(--color-on-header);
 }
 
 .bar .logo-moon {
-  fill: var(--color-on-header);
-  stroke: var(--color-header);
+  fill: var(--color-logo-moon-on-header);
 }
 
 .bar :focus-visible {
   outline-color: var(--color-on-header);
 }
 
-.brand {
-  color: inherit;
-  text-decoration: none;
-}
-
+/* One drawing: the mark and the constructed wordmark. The lockup never turns for right to left. */
 .logo {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-sm);
-  min-height: var(--target);
+  display: block;
+  height: 40px;
+  width: auto;
+  overflow: visible;
 }
 
 .logo-mark {
@@ -148,42 +174,32 @@ h3 > .lucide {
   overflow: visible;
 }
 
-/* Lowercase and heavy, friendly like Docker's wordmark. */
-.logo-word {
-  font: 700 1.5rem / 1 var(--font-brand);
-  letter-spacing: -0.01em;
-}
-
-.logo-head {
+.logo-ink {
   fill: var(--color-logo);
-}
-
-.logo-antenna {
   stroke: var(--color-logo);
 }
 
-/* The eyes are cut out of the head: they take the colour of what is behind it. */
-.logo-face {
-  stroke: var(--color-surface);
-}
-
-.logo-spark {
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-.logo-ring {
-  stroke: var(--color-logo-ring);
+.logo-word {
+  stroke: var(--color-logo);
 }
 
 .logo-moon {
-  fill: var(--color-logo);
-  stroke: var(--color-surface);
+  fill: var(--color-logo-moon);
+  transform-box: view-box;
+  transform-origin: 119px 150px;
 }
 
-/* The spark on the antenna twinkles when the logo is pointed at. */
-.brand:hover .logo-spark {
-  animation: twinkle 520ms var(--ease);
+/* Pointed at, the moon moves a little way along its orbit. */
+.brand:hover .logo-moon {
+  animation: moon-nudge 700ms var(--ease);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+  color: inherit;
+  text-decoration: none;
 }
 
 .nav {
@@ -1055,28 +1071,19 @@ textarea {
 }
 
 .mascot-head {
-  fill: var(--color-logo-on-sky);
-}
-
-.mascot-spark {
-  fill: var(--color-app);
+  fill: var(--color-sky);
+  stroke: var(--color-logo-on-sky);
 }
 
 .mascot-antenna {
-  stroke: var(--color-logo-on-sky);
-  stroke-width: 3.5;
-  stroke-linecap: round;
-}
-
-.mascot-ring {
   fill: none;
-  stroke: var(--color-sky-dust);
-  stroke-width: 4;
+  stroke: var(--color-logo-on-sky);
   stroke-linecap: round;
 }
 
+.mascot-ball,
 .mascot-eyes {
-  fill: var(--color-sky);
+  fill: var(--color-logo-on-sky);
 }
 
 .mascot-eyes rect {
@@ -1089,17 +1096,11 @@ textarea {
   fill: var(--color-sky-text);
 }
 
-.mascot-grin {
-  fill: none;
-  stroke: var(--color-sky);
-  stroke-width: 3.4;
-  stroke-linecap: round;
-}
-
+/* The moon passes in front of the orbit, with a ring of night around it. */
 .mascot-moon {
-  fill: var(--color-sky-text);
+  fill: var(--color-app);
   stroke: var(--color-sky);
-  stroke-width: 2;
+  stroke-width: 10;
 }
 
 .welcome-text {
@@ -1829,14 +1830,9 @@ a.button {
   outline-offset: 1px;
 }
 
-/* An app's stage: a standard icon from the same set as the rest of Madar, beside its word. */
+/* An app's stage: one of Madar's own icons, its line in the text colour, beside its word. */
 .stage-icon {
   flex: none;
-  color: var(--color-primary);
-}
-
-.stage-production {
-  color: var(--color-live-ink);
 }
 
 /* Home: the idea first. */
@@ -2644,10 +2640,9 @@ a.button {
   }
 }
 
-@keyframes twinkle {
+@keyframes moon-nudge {
   50% {
-    rotate: 45deg;
-    scale: 1.35;
+    rotate: -16deg;
   }
 }
 
@@ -2732,7 +2727,7 @@ a.button {
 
 /* Nothing travels; color and opacity still confirm what happened. */
 @media (prefers-reduced-motion: reduce) {
-  .brand:hover .logo-spark,
+  .brand:hover .logo-moon,
   .star .star-companion,
   .star-born .star-shape,
   .table tbody tr,
