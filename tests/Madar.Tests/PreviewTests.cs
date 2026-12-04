@@ -53,6 +53,24 @@ public sealed class PreviewTests : IDisposable
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
     }
 
+    [Theory]
+    [InlineData(Commit, HttpStatusCode.OK)]
+    [InlineData("1111111111111111111111111111111111111111", HttpStatusCode.NotFound)]
+    [InlineData("main", HttpStatusCode.NotFound)]
+    [InlineData("../../etc", HttpStatusCode.NotFound)]
+    public async Task The_sources_of_a_commit_are_given_only_for_the_task_being_written(
+        string commit,
+        HttpStatusCode expected)
+    {
+        var (alice, project) = await CreateProject();
+        await StartRun(project, run => run.Wrote("task/7-add-a-form", Commit));
+
+        using var response = await alice.GetAsync(
+            $"/api/projects/{project}/builder/preview?commit={Uri.EscapeDataString(commit)}", Cancellation);
+
+        Assert.Equal(expected, response.StatusCode);
+    }
+
     public void Dispose() => _app.Dispose();
 
     [Fact]

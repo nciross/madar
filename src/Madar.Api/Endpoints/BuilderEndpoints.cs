@@ -23,8 +23,8 @@ internal static class BuilderEndpoints
         group.MapPost("/cancel", async (Guid id, ISender sender, CancellationToken cancellationToken) =>
             await sender.Send(new CancelRunCommand(id), cancellationToken) ? Results.Accepted() : Results.NotFound());
 
-        group.MapGet("/preview", (Guid id, ISender sender, CancellationToken cancellationToken) =>
-            Found(sender.Send(new GetPreviewQuery(id), cancellationToken)));
+        group.MapGet("/preview", (Guid id, string? commit, ISender sender, CancellationToken cancellationToken) =>
+            Found(sender.Send(new GetPreviewQuery(id, commit), cancellationToken)));
         group.MapGet("/preview/version", (Guid id, ISender sender, CancellationToken cancellationToken) =>
             Found(sender.Send(new GetPreviewVersionQuery(id), cancellationToken)));
         group.MapGet("/files", (Guid id, ISender sender, CancellationToken cancellationToken) =>

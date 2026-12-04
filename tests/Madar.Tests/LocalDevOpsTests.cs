@@ -28,6 +28,35 @@ public sealed class LocalDevOpsTests
         Assert.Equal(2, (await _devOps.ListCommitsAsync("demo", Cancellation)).Count);
     }
 
+    [Fact]
+    public async Task A_folder_reads_as_it_was_at_a_task_commit()
+    {
+        await _devOps.CreateAsync("demo", [new("src/web/src/App.tsx", "one"), new("README.md", "r")], Cancellation);
+        var first = await _devOps.OpenPullRequestAsync(
+            "demo", "task/1-a", "A", (await _devOps.CreateAsync("demo", "A", "a", Cancellation)).Id,
+            [new("src/web/src/App.tsx", "two"), new("src/web/src/Page.tsx", "page")], Cancellation);
+        await _devOps.OpenPullRequestAsync(
+            "demo", "task/2-b", "B", (await _devOps.CreateAsync("demo", "B", "b", Cancellation)).Id,
+            [new("src/web/src/App.tsx", "three")], Cancellation);
+
+        var files = await _devOps.ReadFolderAtAsync("demo", "src/web/src/", first.Head!, Cancellation);
+
+        Assert.Equal(
+            [("src/web/src/App.tsx", "two"), ("src/web/src/Page.tsx", "page")],
+            files.Select(file => (file.Path, file.Content)).OrderBy(file => file.Path));
+    }
+
+    [Theory]
+    [InlineData("--output=/tmp/x")]
+    [InlineData("main")]
+    [InlineData("HEAD~1")]
+    public async Task Only_a_full_commit_id_reaches_git(string commit)
+    {
+        await _devOps.CreateAsync("demo", [new("README.md", "one")], Cancellation);
+
+        await Assert.ThrowsAsync<DevOpsException>(() => _devOps.ReadFolderAtAsync("demo", "src/", commit, Cancellation));
+    }
+
     [Theory]
     [InlineData("../outside.txt")]
     [InlineData(".git/config")]
