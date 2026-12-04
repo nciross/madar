@@ -2,8 +2,10 @@ using Azure.Core;
 using Azure.Identity;
 using Madar.Application.Building;
 using Madar.Application.DevOps;
+using Madar.Application.Previews;
 using Madar.Infrastructure.Building;
 using Madar.Infrastructure.DevOps;
+using Madar.Infrastructure.Previews;
 using Madar.Infrastructure.Templates;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -25,6 +27,11 @@ public static class BuildingServices
         services.AddHttpClient<IChatModel, FoundryChatModel>(http => http.Timeout = ModelTimeout)
             .ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler { AllowAutoRedirect = false });
         services.AddHostedService<BuildWorker>();
+
+        // Saved previews and the whole-app sandboxes come with their Azure resources; until then the
+        // studio previews the screens only (specs/005-live-preview).
+        services.AddSingleton<IPreviewStore, UnavailablePreviewStore>();
+        services.AddSingleton<IPreviewSessions, UnavailablePreviewSessions>();
 
         if (configuration["DevOps:Mode"] == "Local")
         {
