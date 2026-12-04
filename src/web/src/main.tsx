@@ -6,6 +6,7 @@ import { App } from "./app/App";
 import { createAuth } from "./app/auth";
 import { applyLanguage, text } from "./i18n";
 import { applyAccent } from "./ui/Accent";
+import { applyAccessibility } from "./ui/Accessibility";
 import { applyCollapsed, applyLayout } from "./ui/Layout";
 import { applyTheme } from "./ui/Theme";
 import "@fontsource-variable/reem-kufi";
@@ -21,6 +22,7 @@ applyTheme();
 applyAccent();
 applyLayout();
 applyCollapsed();
+applyAccessibility();
 applyLanguage();
 
 const root = document.getElementById("root");

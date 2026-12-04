@@ -551,15 +551,8 @@
 }
 
 /* Loading: the golden sun goes round the robot's orbit while the robot bobs and blinks. */
-.loader {
-  display: grid;
-  place-items: center;
-  padding: var(--space-xl) 0;
-}
-
-.loader-mark {
-  overflow: visible;
-  animation: loader-bob 1.6s ease-in-out infinite;
+.boot {
+  background: var(--color-background);
 }
 
 .loader-sun {
@@ -574,12 +567,6 @@
   animation: loader-blink 3.2s infinite;
 }
 
-@keyframes loader-bob {
-  50% {
-    translate: 0 -5px;
-  }
-}
-
 @keyframes loader-blink {
   0%,
   90%,
@@ -592,15 +579,7 @@
   }
 }
 
-/* Before the app's code arrives, the same robot waits in the middle of the page. */
-#root > .boot {
-  display: grid;
-  place-items: center;
-  min-height: 100dvh;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .loader-mark,
   .loader-eyes rect {
     animation: none;
   }
@@ -742,4 +721,46 @@
   .bone {
     animation: none;
   }
+}
+
+/* Accessibility, from Preferences. Text size scales everything sized in rem. */
+:root[data-text="90"] {
+  font-size: 90%;
+}
+
+:root[data-text="110"] {
+  font-size: 110%;
+}
+
+:root[data-text="125"] {
+  font-size: 125%;
+}
+
+:root[data-text="150"] {
+  font-size: 150%;
+}
+
+/* A thick outline, set apart from what it surrounds, wherever the keyboard is. */
+:root[data-focus="strong"] :focus-visible {
+  outline-width: 3px;
+  outline-style: solid;
+  outline-offset: 3px;
+}
+
+:root[data-links="underline"] main a:not(.button, .side-nav a) {
+  text-decoration: underline;
+}
+
+/* Less motion chosen here, for a device that does not ask for it: everything settles at once. */
+:root[data-motion="reduce"] *,
+:root[data-motion="reduce"] ::before,
+:root[data-motion="reduce"] ::after {
+  /* biome-ignore lint/complexity/noImportantStyles: the person's own choice must win over every animation. */
+  animation-duration: 1ms !important;
+  /* biome-ignore lint/complexity/noImportantStyles: the person's own choice must win over every animation. */
+  animation-iteration-count: 1 !important;
+  /* biome-ignore lint/complexity/noImportantStyles: the person's own choice must win over every animation. */
+  transition-duration: 1ms !important;
+  /* biome-ignore lint/complexity/noImportantStyles: the person's own choice must win over every animation. */
+  scroll-behavior: auto !important;
 }

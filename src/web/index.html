@@ -7,6 +7,7 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
+    <link rel="stylesheet" href="/boot.css" />
     <meta name="theme-color" content="#0f6cbd" />
     <title>Madar</title>
     <meta name="description" content="One place to build: turn an idea into an app, built the same way as every app in the company." />
@@ -19,8 +20,8 @@
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
-    <!-- Shown until the app has loaded: the logo's sun going round its orbit. -->
-    <div id="root"><div class="boot" role="status" aria-label="Madar"><svg viewBox="0 0 256 256" width="72" height="72" aria-hidden="true"><g fill="#0f6cbd" stroke="#0f6cbd"><ellipse cx="119" cy="150" rx="100" ry="68" transform="rotate(-10 119 150)" fill="none" stroke-width="24"/><path d="M132.36 82.82V58.82" fill="none" stroke-width="18" stroke-linecap="round"/><circle cx="132.36" cy="49.82" r="14" stroke="none"/><g stroke="none"><rect x="82" y="126.41" width="24" height="40" rx="12"/><rect x="132" y="117.59" width="24" height="40" rx="12"/></g></g><circle r="20" fill="#f2a93b"><animateMotion dur="1.6s" repeatCount="indefinite" path="M217.48 132.64A100 68 -10 1 1 20.52 167.36A100 68 -10 1 1 217.48 132.64"/></circle></svg></div></div>
+    <!-- Shown until the app has loaded: the logo's sun going round its orbit, over a running bar. -->
+    <div id="root"><div class="boot" role="status" aria-label="Madar"><svg class="boot-mark" viewBox="0 0 256 256" width="88" height="88" aria-hidden="true"><g fill="#0f6cbd" stroke="#0f6cbd"><ellipse cx="119" cy="150" rx="100" ry="68" transform="rotate(-10 119 150)" fill="none" stroke-width="24"/><path d="M132.36 82.82V58.82" fill="none" stroke-width="18" stroke-linecap="round"/><circle cx="132.36" cy="49.82" r="14" stroke="none"/><g stroke="none"><rect x="82" y="126.41" width="24" height="40" rx="12"/><rect x="132" y="117.59" width="24" height="40" rx="12"/></g></g><circle r="20" fill="#f2a93b"><animateMotion dur="1.6s" repeatCount="indefinite" path="M217.48 132.64A100 68 -10 1 1 20.52 167.36A100 68 -10 1 1 217.48 132.64"/></circle></svg><div class="boot-bar"></div></div></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -1,5 +1,6 @@
 import { type MouseEvent, type ReactNode, useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
+import { lessMotion } from "../ui/Accessibility";
 
 const changed = "madar:navigate";
 
@@ -20,7 +21,7 @@ export function navigate(path: string) {
     flushSync(() => window.dispatchEvent(new Event(changed)));
   };
 
-  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const still = lessMotion();
   if (still || path === window.location.pathname || !document.startViewTransition) {
     move();
   } else {

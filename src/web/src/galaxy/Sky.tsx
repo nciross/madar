@@ -11,6 +11,7 @@ import {
   WORDMARK,
   WORDMARK_WEIGHT,
 } from "../brand/geometry";
+import { stillness } from "../ui/Accessibility";
 import { armAngle } from "./layout";
 
 /*
@@ -81,7 +82,7 @@ export function Sky({ excited = false }: { excited?: boolean }) {
     const sun = robot.querySelector<SVGCircleElement>(".mascot-sun");
     let sunTurn: number = MOON.t;
 
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const still = stillness();
     let stars: Star[] = [];
     let grains: Grain[] = [];
     const sparks: Spark[] = [];
