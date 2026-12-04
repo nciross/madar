@@ -1,6 +1,5 @@
 import { ArrowRight, Wrench } from "lucide-react";
 import { Link } from "../app/navigation";
-import { Mark } from "../brand/Logo";
 import { useText } from "../i18n";
 import { BuildIcon } from "../icons/MadarIcons";
 import type { Draft } from "../projects/CreateProject";
@@ -10,6 +9,7 @@ import type { Project } from "../projects/types";
 import { Empty } from "../ui/Empty";
 import { when } from "../ui/format";
 import { StageIcon, stages } from "../ui/StageIcon";
+import { BuildScene } from "./BuildScene";
 import { IdeaBox } from "./IdeaBox";
 import { sections } from "./sections";
 
@@ -49,7 +49,7 @@ export function Dashboard({ firstName, onStart, projects, selectedId, bornId, on
   return (
     <div className="dashboard">
       <section className="home" aria-labelledby="home-title">
-        <Mark className="home-mark" />
+        <BuildScene />
         <h1 id="home-title">{t.workspace.greeting(firstName)}</h1>
         <IdeaBox onStart={onStart} />
         <ol className="stages" aria-label={t.stages.label}>
