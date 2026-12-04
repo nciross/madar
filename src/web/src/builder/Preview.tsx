@@ -28,16 +28,18 @@ export function Preview({ builder }: { builder: Builder }) {
     }
     let current = true;
     import("../preview/bundle").then(async ({ bundle, explain }) => {
-      let result: Built;
       try {
-        result = { bundle: await bundle(files) };
+        const next = await bundle(files);
+        if (current) {
+          setBuilt({ bundle: next });
+          setProblem(undefined);
+          setRound((value) => value + 1);
+        }
       } catch (error) {
-        result = { problem: explain(error) };
-      }
-      if (current) {
-        setBuilt(result);
-        setProblem(undefined);
-        setRound((value) => value + 1);
+        // The last working version stays on screen, with what went wrong above it.
+        if (current) {
+          setBuilt((previous) => ({ bundle: previous?.bundle, problem: explain(error) }));
+        }
       }
     });
     return () => {
