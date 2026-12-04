@@ -1,6 +1,7 @@
-import { Code as CodeIcon, ExternalLink, FileCode, GitCommitHorizontal } from "lucide-react";
+import { ExternalLink, FileCode, GitCommitHorizontal } from "lucide-react";
 import { useState } from "react";
 import { useText } from "../i18n";
+import { CodeIcon } from "../icons/MadarIcons";
 import { Empty } from "../ui/Empty";
 import { when } from "../ui/format";
 import { Skeleton } from "../ui/Skeleton";

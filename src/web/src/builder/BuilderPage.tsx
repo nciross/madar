@@ -1,15 +1,8 @@
-import {
-  ArrowLeft,
-  Code as CodeIcon,
-  Eye,
-  Info,
-  ListTodo,
-  MessageSquare,
-  Workflow,
-} from "lucide-react";
+import { ArrowLeft, Info } from "lucide-react";
 import { useState } from "react";
 import { Link } from "../app/navigation";
 import { useText } from "../i18n";
+import { BoardIcon, ChatIcon, CodeIcon, PipelinesIcon, PreviewIcon } from "../icons/MadarIcons";
 import { Skeleton } from "../ui/Skeleton";
 import { Board } from "./Board";
 import { Chat } from "./Chat";
@@ -20,10 +13,10 @@ import { Preview } from "./Preview";
 import { useBuilder } from "./useBuilder";
 
 const tabs = [
-  { path: "", key: "preview", icon: Eye, view: Preview },
+  { path: "", key: "preview", icon: PreviewIcon, view: Preview },
   { path: "/code", key: "code", icon: CodeIcon, view: Code },
-  { path: "/board", key: "board", icon: ListTodo, view: Board },
-  { path: "/pipelines", key: "pipelines", icon: Workflow, view: Pipelines },
+  { path: "/board", key: "board", icon: BoardIcon, view: Board },
+  { path: "/pipelines", key: "pipelines", icon: PipelinesIcon, view: Pipelines },
 ] as const;
 
 type Props = { projectId: string; tab: string; isAdmin: boolean };
@@ -71,7 +64,7 @@ export default function BuilderPage({ projectId, tab, isAdmin }: Props) {
           <fieldset className="panes">
             <legend className="visually-hidden">{t.studio.show}</legend>
             <button type="button" aria-pressed={pane === "chat"} onClick={() => setPane("chat")}>
-              <MessageSquare aria-hidden="true" />
+              <ChatIcon aria-hidden="true" />
               {t.studio.chat}
             </button>
             <button type="button" aria-pressed={pane === "view"} onClick={() => setPane("view")}>

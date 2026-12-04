@@ -1,5 +1,6 @@
-import { CircleCheck, CircleX, ExternalLink, LoaderCircle, Workflow } from "lucide-react";
+import { CircleCheck, CircleX, ExternalLink, LoaderCircle } from "lucide-react";
 import { useText } from "../i18n";
+import { PipelinesIcon } from "../icons/MadarIcons";
 import { Empty } from "../ui/Empty";
 import { runState, when } from "../ui/format";
 import { Skeleton } from "../ui/Skeleton";
@@ -12,7 +13,7 @@ export function Pipelines({ builder }: { builder: Builder }) {
   const runs = useView<PipelineRun[]>(builder.id, "pipelines", !builder.isLocal);
 
   if (builder.isLocal) {
-    return <Empty icon={Workflow} text={t.pipelines.local} />;
+    return <Empty icon={PipelinesIcon} text={t.pipelines.local} />;
   }
   if (runs.isPending) {
     return <Skeleton label={t.pipelines.loading} />;
@@ -25,7 +26,7 @@ export function Pipelines({ builder }: { builder: Builder }) {
     );
   }
   if (runs.data.length === 0) {
-    return <Empty icon={Workflow} text={t.pipelines.empty} />;
+    return <Empty icon={PipelinesIcon} text={t.pipelines.empty} />;
   }
 
   return (

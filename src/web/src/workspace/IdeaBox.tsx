@@ -1,6 +1,7 @@
-import { AppWindow, ArrowRight, Bot } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { type FormEvent, type KeyboardEvent, useState } from "react";
 import { useText } from "../i18n";
+import { AgentIcon, AppIcon } from "../icons/MadarIcons";
 import type { Draft } from "../projects/CreateProject";
 
 /** Where every app starts: the idea in the employee's own words, as an app or an agent. */
@@ -42,11 +43,11 @@ export function IdeaBox({ onStart }: { onStart: (idea: Draft) => void }) {
         <fieldset className="segmented">
           <legend className="visually-hidden">{t.idea.kind}</legend>
           <button type="button" aria-pressed={!agent} onClick={() => setAgent(false)}>
-            <AppWindow aria-hidden="true" />
+            <AppIcon aria-hidden="true" />
             {t.common.app}
           </button>
           <button type="button" aria-pressed={agent} onClick={() => setAgent(true)}>
-            <Bot aria-hidden="true" />
+            <AgentIcon aria-hidden="true" />
             {t.common.agent}
           </button>
         </fieldset>

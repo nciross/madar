@@ -114,7 +114,7 @@ components:
 
 The owner asked for Madar to look like the Outlook app: the Microsoft 365 tool every employee opens each morning. A blue header edge to edge, pill tabs with the current one white, white rows that each start with a coloured initials avatar, Fluent's small-cornered buttons, and a charcoal dark mode. Each person chooses a light, dark or system theme; every colour is defined once with both values.
 
-Madar keeps two things of its own: the logo, a round robot whose orbit crosses its face as a grin, with a moon on the orbit and a spark on its antenna (one idea, flat and rounded), and the sign-in sky, where that robot flies after the pointer among the stars. Each app's stage (idea, questions, build, test, production) is shown with a standard icon from the same set as every other icon.
+Madar keeps two things of its own: the logo, an orbit that is also a robot's head (eyes inside, an antenna on top, an amber moon on the orbit: the AI and the app it builds), and the sign-in sky, where that robot flies after the pointer among the stars. Madar draws its own icons in the logo's language: a line in the text colour and one solid accent in the icon's colour, like the moon. The kit and its rules are in docs/brand/README.md.
 
 **Key Characteristics:**
 - A blue header in light, charcoal in dark, with white text.
@@ -192,8 +192,8 @@ White cards of ruled rows. Each row starts with a 40px round initials avatar in 
 ### Idea Box
 A white card: a borderless 1.125rem textarea, the App/Agent pill choice, a one-line hint, and the blue Start button; its edge turns blue while it has focus.
 
-### Stage Icons
-Standard Lucide icons, the same set as every other icon: a lightbulb for idea, a question bubble for questions, a hammer for build, a flask for test, a rocket for production. Blue, and green in production; always paired with their word.
+### Madar's Icons
+Madar's own two-tone icons (docs/brand/README.md): a 2-unit line on a 24-unit grid in the text colour, and one solid accent in the icon's colour, like the logo's moon. Stages: a lightbulb with an amber glow for idea, a speech bubble with a violet dot for questions, a hammer with a blue head for build, a flask with teal liquid for test, a rocket with a green flame for production; always paired with their word. Workspace sections, the studio's views, app and agent have theirs. Generic actions (close, arrows, sign out) stay with Lucide at the same weight.
 
 ## Do's and Don'ts
 
