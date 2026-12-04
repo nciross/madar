@@ -1,12 +1,6 @@
-const rows = ["first", "second", "third", "fourth"];
+import { Loader } from "../brand/Loader";
 
-/** Holds the place of a list while it loads. */
+/** Holds the place of what is loading, with Madar's own loading animation. */
 export function Skeleton({ label }: { label: string }) {
-  return (
-    <div className="skeleton" role="status" aria-label={label}>
-      {rows.map((row) => (
-        <span key={row} className="skeleton-row" />
-      ))}
-    </div>
-  );
+  return <Loader label={label} />;
 }

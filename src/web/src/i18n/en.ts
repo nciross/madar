@@ -4,6 +4,7 @@
  */
 export const en = {
   common: {
+    loading: "Loading Madar",
     cancel: "Cancel",
     close: "Close",
     dismiss: "Dismiss",
@@ -122,6 +123,22 @@ export const en = {
     agentHint: "Agents are kept with your idea until their workflow editor arrives.",
     appHint: "Next, name it. The studio then writes it and shows it running.",
     start: "Start",
+    try: "Or start from an example:",
+    examples: [
+      {
+        label: "Room booking",
+        text: "Let people book the training room and see who else is coming.",
+      },
+      {
+        label: "Leave requests",
+        text: "Let employees request leave and see whether their manager approved it.",
+      },
+      { label: "Visitor log", text: "Register visitors at reception and print their badge." },
+      {
+        label: "Equipment loans",
+        text: "Track who borrowed which laptop or projector, and when it is due back.",
+      },
+    ],
   },
   table: {
     name: "Name",
@@ -274,6 +291,8 @@ export const en = {
   },
   admin: {
     title: "Administration",
+    settingsTitle: "Platform settings",
+    settingsHint: "They apply to every project. Each save is kept in the history below.",
     loading: "Loading settings",
     forbidden: "Only Madar administrators can open this page.",
     fields: {

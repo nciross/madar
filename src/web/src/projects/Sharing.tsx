@@ -5,6 +5,7 @@ import { Avatar } from "../app/Avatar";
 import { request } from "../app/api";
 import { getAccessToken } from "../app/auth";
 import { text, useText } from "../i18n";
+import { Skeleton } from "../ui/Skeleton";
 import { toast } from "../ui/Toasts";
 import type { Share } from "./types";
 
@@ -55,7 +56,7 @@ export function Sharing({ projectId, projectName }: Props) {
         <Users aria-hidden="true" />
         {t.sharing.title}
       </h3>
-      {shares.isPending && <p>{t.sharing.loading}</p>}
+      {shares.isPending && <Skeleton label={t.sharing.loading} />}
       {shares.data?.length === 0 && <p className="muted">{t.sharing.onlyYou}</p>}
       <ul className="people">
         {shares.data?.map((person) => (

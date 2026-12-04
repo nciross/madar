@@ -2,6 +2,7 @@ import type { Messages } from "./en";
 
 export const es: Messages = {
   common: {
+    loading: "Cargando Madar",
     cancel: "Cancelar",
     close: "Cerrar",
     dismiss: "Descartar",
@@ -126,6 +127,25 @@ export const es: Messages = {
     agentHint: "Los agentes se guardan con tu idea hasta que llegue su editor de flujos.",
     appHint: "Después, ponle un nombre. El estudio la escribe y la muestra funcionando.",
     start: "Empezar",
+    try: "O empieza con un ejemplo:",
+    examples: [
+      {
+        label: "Reserva de salas",
+        text: "Que la gente reserve la sala de formación y vea quién más viene.",
+      },
+      {
+        label: "Solicitudes de vacaciones",
+        text: "Que los empleados pidan vacaciones y vean si su responsable las aprobó.",
+      },
+      {
+        label: "Registro de visitas",
+        text: "Registrar a los visitantes en recepción e imprimir su acreditación.",
+      },
+      {
+        label: "Préstamo de equipos",
+        text: "Saber quién se llevó qué portátil o proyector y cuándo debe devolverlo.",
+      },
+    ],
   },
   table: {
     name: "Nombre",
@@ -278,6 +298,8 @@ export const es: Messages = {
   },
   admin: {
     title: "Administración",
+    settingsTitle: "Configuración de la plataforma",
+    settingsHint: "Se aplica a todos los proyectos. Cada guardado queda en el historial de abajo.",
     loading: "Cargando la configuración",
     forbidden: "Solo los administradores de Madar pueden abrir esta página.",
     fields: {

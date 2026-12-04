@@ -75,16 +75,24 @@ export function Chat({ builder, onShowPreview }: Props) {
         {conversation.isPending && <Skeleton label={t.chat.loading} />}
         {conversation.data && messages.length === 0 && <Start builder={builder} onDraft={draft} />}
         <ol className="messages" role="log" aria-live="polite" aria-label={t.chat.messages}>
-          {messages.map((message) => (
+          {messages.map((message, index) => (
             <li
               key={message.id}
-              className={`message message-${message.author.toLowerCase()}`}
-              dir="auto"
+              className={`message-row message-row-${message.author.toLowerCase()}`}
             >
-              <span className="visually-hidden">
-                {message.author === "Person" ? t.chat.fromYou : t.chat.fromStudio}
-              </span>
-              {message.text}
+              {/* The robot shows once, beside the last of the studio's messages in a row. */}
+              {message.author !== "Person" &&
+                (messages[index + 1]?.author === message.author ? (
+                  <span className="message-mark" />
+                ) : (
+                  <Mark className="message-mark" />
+                ))}
+              <div className={`message message-${message.author.toLowerCase()}`} dir="auto">
+                <span className="visually-hidden">
+                  {message.author === "Person" ? t.chat.fromYou : t.chat.fromStudio}
+                </span>
+                {message.text}
+              </div>
             </li>
           ))}
         </ol>

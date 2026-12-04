@@ -1,7 +1,9 @@
+import { InteractionStatus } from "@azure/msal-browser";
 import { AuthenticatedTemplate, UnauthenticatedTemplate, useMsal } from "@azure/msal-react";
 import { Settings } from "lucide-react";
 import { lazy, Suspense, useEffect } from "react";
 import { AdminPage } from "../admin/AdminPage";
+import { Loader } from "../brand/Loader";
 import { Logo } from "../brand/Logo";
 import { HelpPage } from "../help/HelpPage";
 import { useText } from "../i18n";
@@ -22,6 +24,18 @@ import { Welcome } from "./Welcome";
 const BuilderPage = lazy(() => import("../builder/BuilderPage"));
 
 export function App() {
+  const { inProgress } = useMsal();
+  const t = useText();
+  // While sign-in starts or comes back from Microsoft, neither view can show yet: the same
+  // loader as everywhere else holds the page, as the one in index.html did before the app loaded.
+  if (inProgress === InteractionStatus.Startup || inProgress === InteractionStatus.HandleRedirect) {
+    return (
+      <div className="boot">
+        <Loader label={t.common.loading} />
+      </div>
+    );
+  }
+
   return (
     <>
       <AuthenticatedTemplate>
