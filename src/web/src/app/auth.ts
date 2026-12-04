@@ -4,10 +4,19 @@ import {
   PublicClientApplication,
 } from "@azure/msal-browser";
 
-type ClientConfig = { tenantId: string; clientId: string; scope: string };
+type ClientConfig = {
+  tenantId: string;
+  clientId: string;
+  scope: string;
+  previewOrigin?: string | null;
+};
 
 let msal: IPublicClientApplication;
 let scopes: string[];
+let preview: string | null = null;
+
+/** The preview host's origin, or null when the preview runs in a sandboxed frame on Madar's own origin. */
+export const previewOrigin = () => preview;
 
 export async function createAuth(): Promise<IPublicClientApplication> {
   const response = await fetch("/api/config");
@@ -21,6 +30,7 @@ export async function createAuth(): Promise<IPublicClientApplication> {
   }
 
   scopes = [config.scope];
+  preview = config.previewOrigin ?? null;
   msal = new PublicClientApplication({
     auth: {
       clientId: config.clientId,
