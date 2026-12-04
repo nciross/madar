@@ -19,6 +19,7 @@ internal sealed class ProjectConfiguration : IEntityTypeConfiguration<Project>
         builder.Property(project => project.OwnerId).HasMaxLength(64);
         builder.Property(project => project.CreatedAt);
         builder.Property(project => project.LiveSince);
+        builder.Property(project => project.Logo).HasMaxLength(ProjectLogo.MaxLength);
         builder.HasIndex(project => project.CreatedAt);
     }
 }

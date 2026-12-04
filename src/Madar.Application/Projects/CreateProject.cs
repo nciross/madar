@@ -18,7 +18,7 @@ public sealed class CreateProjectValidator : AbstractValidator<CreateProjectComm
     }
 }
 
-public sealed class CreateProjectHandler(IAppDbContext db, ICurrentUser user, TimeProvider clock)
+public sealed class CreateProjectHandler(IAppDbContext db, ICurrentUser user, TimeProvider clock, ILogoChooser logos)
     : ICommandHandler<CreateProjectCommand, ProjectDto>
 {
     public async ValueTask<ProjectDto> Handle(CreateProjectCommand command, CancellationToken cancellationToken)
@@ -30,9 +30,11 @@ public sealed class CreateProjectHandler(IAppDbContext db, ICurrentUser user, Ti
             .ToHashSetAsync(cancellationToken);
         var project = Project.Create(
             Slug.MakeUnique(slug, taken), command.Name, command.Description, command.Kind, user.Id, clock.GetUtcNow());
+        project.ChooseLogo(await logos.ChooseAsync(command.Name, command.Description, command.Kind, cancellationToken));
         db.Projects.Add(project);
         await db.SaveChangesAsync(cancellationToken);
         return new ProjectDto(
-            project.Id, project.Name, project.Description, project.Kind, IsMine: true, IsFavorite: false, user.Name, project.CreatedAt, project.LiveSince);
+            project.Id, project.Name, project.Description, project.Kind, IsMine: true, IsFavorite: false, user.Name, project.CreatedAt, project.LiveSince,
+            project.Logo!);
     }
 }

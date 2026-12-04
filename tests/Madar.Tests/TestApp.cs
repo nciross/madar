@@ -4,6 +4,8 @@ using System.Security.Cryptography;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Madar.Application.Building;
+using Madar.Application.Projects;
+using Madar.Domain.Projects;
 using Madar.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Hosting;
@@ -55,6 +57,8 @@ public sealed class TestApp : WebApplicationFactory<Program>
         {
             services.RemoveAllOptions();
             services.AddSingleton<IChatModel>(Model);
+            // The scripted answers are for the builder; logos come from the words, as without AI.
+            services.AddSingleton<ILogoChooser, GuessedLogos>();
             services.AddDbContext<AppDbContext>(options => options.UseInMemoryDatabase(_database));
             services.PostConfigure<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme, options =>
             {
@@ -100,4 +104,11 @@ internal static class TestServices
             service.ServiceType == typeof(IDbContextOptionsConfiguration<AppDbContext>)).ToList();
         registered.ForEach(service => services.Remove(service));
     }
+}
+
+/// <summary>Chooses logos without the AI, so the scripted answers stay for the builder.</summary>
+internal sealed class GuessedLogos : ILogoChooser
+{
+    public Task<string> ChooseAsync(string name, string description, ProjectKind kind, CancellationToken cancellationToken) =>
+        Task.FromResult(LogoGuess.From(name, description, kind));
 }

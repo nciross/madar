@@ -38,6 +38,19 @@ public sealed class Project
 
     public DateTimeOffset CreatedAt { get; }
 
+    /// <summary>One of <see cref="ProjectLogo.All"/>, chosen from the description. Null before it was chosen.</summary>
+    public string? Logo { get; private set; }
+
+    public void ChooseLogo(string logo)
+    {
+        if (!ProjectLogo.IsKnown(logo))
+        {
+            throw new ArgumentException($"Unknown logo: {logo}.", nameof(logo));
+        }
+
+        Logo = logo;
+    }
+
     /// <summary>When the project went live. Null while it is in progress.</summary>
     public DateTimeOffset? LiveSince { get; private set; }
 

@@ -11,6 +11,8 @@ export type Project = {
   createdAt: string;
   /** Null while the project is in progress. */
   liveSince: string | null;
+  /** The emblem the AI chose from the description; see icons/ProjectEmblems. */
+  logo?: string;
 };
 
 export type Share = { userId: string; name: string; email: string };
