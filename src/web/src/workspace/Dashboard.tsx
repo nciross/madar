@@ -2,13 +2,14 @@ import { ArrowRight, Wrench } from "lucide-react";
 import { Link } from "../app/navigation";
 import { useText } from "../i18n";
 import { BuildIcon } from "../icons/MadarIcons";
+import { BuildSpot, stageSpots } from "../icons/MadarSpots";
 import type { Draft } from "../projects/CreateProject";
 import { ProjectAvatar } from "../projects/ProjectAvatar";
 import { ProjectTable } from "../projects/ProjectTable";
 import type { Project } from "../projects/types";
 import { Empty } from "../ui/Empty";
 import { when } from "../ui/format";
-import { StageIcon, stages } from "../ui/StageIcon";
+import { stages } from "../ui/StageIcon";
 import { BuildScene } from "./BuildScene";
 import { IdeaBox } from "./IdeaBox";
 import { sections } from "./sections";
@@ -55,7 +56,7 @@ export function Dashboard({ firstName, onStart, projects, selectedId, bornId, on
         <ol className="stages" aria-label={t.stages.label}>
           {stages.map((stage) => (
             <li key={stage.id}>
-              <StageIcon stage={stage.id} size={20} />
+              <StageSpotIcon stage={stage.id} />
               {t.stages[stage.id]}
             </li>
           ))}
@@ -70,7 +71,7 @@ export function Dashboard({ firstName, onStart, projects, selectedId, bornId, on
           </h2>
         </header>
         {building.length === 0 ? (
-          <Empty icon={BuildIcon} text={t.workspace.nothingBuilding} />
+          <Empty icon={BuildSpot} text={t.workspace.nothingBuilding} />
         ) : (
           <ul className="continue">
             {building.map((project) => (
@@ -127,4 +128,10 @@ export function Dashboard({ firstName, onStart, projects, selectedId, bornId, on
       )}
     </div>
   );
+}
+
+/** A stage in the home page's strip, as its spot icon. */
+function StageSpotIcon({ stage }: { stage: keyof typeof stageSpots }) {
+  const Spot = stageSpots[stage];
+  return <Spot size={34} />;
 }

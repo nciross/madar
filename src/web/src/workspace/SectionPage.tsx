@@ -1,7 +1,8 @@
-import { Search, SearchX } from "lucide-react";
+import { Search } from "lucide-react";
 import { useState } from "react";
 import { Galaxy } from "../galaxy/Galaxy";
 import { useText } from "../i18n";
+import { SearchSpot, sectionSpots } from "../icons/MadarSpots";
 import { ProjectTable } from "../projects/ProjectTable";
 import type { Project } from "../projects/types";
 import { Empty } from "../ui/Empty";
@@ -28,7 +29,7 @@ export function SectionPage({ section, projects, selectedId, bornId, onSelect }:
   };
 
   if (projects.length === 0) {
-    return <Empty icon={section.icon} text={words.empty} />;
+    return <Empty icon={sectionSpots[section.key]} text={words.empty} />;
   }
 
   const wanted = search.trim().toLowerCase();
@@ -52,7 +53,7 @@ export function SectionPage({ section, projects, selectedId, bornId, onSelect }:
         <Switch label={t.workspace.galaxyView} checked={galaxy} onChange={setGalaxy} />
       </div>
       {shown.length === 0 ? (
-        <Empty icon={SearchX} text={t.workspace.noMatch} />
+        <Empty icon={SearchSpot} text={t.workspace.noMatch} />
       ) : galaxy ? (
         <Galaxy
           projects={shown.toReversed()}

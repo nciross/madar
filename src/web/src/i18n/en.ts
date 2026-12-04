@@ -160,6 +160,11 @@ export const en = {
   },
   create: {
     title: "New project",
+    subtitle: "Give it a name and say what it should do. The studio starts from this.",
+    kind: "What would you like to build?",
+    appHint: "Screens people use, with their own data.",
+    agentHint: "An assistant that follows a workflow.",
+    namePlaceholder: "For example: Leave requests",
     agentSwitch: "Create an agent instead of an app",
     agentNotice:
       "You can create an agent and share it now. Its workflow editor is coming; until then only apps have a studio.",

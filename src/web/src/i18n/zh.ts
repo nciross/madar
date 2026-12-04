@@ -145,6 +145,11 @@ export const zh: Messages = {
   },
   create: {
     title: "新建项目",
+    subtitle: "给它起个名字，说说它应该做什么。工作室会从这里开始。",
+    kind: "你想构建什么？",
+    appHint: "人们使用的界面，带有自己的数据。",
+    agentHint: "按工作流程工作的助手。",
+    namePlaceholder: "例如：请假申请",
     agentSwitch: "创建智能体而不是应用",
     agentNotice:
       "你现在就可以创建并共享智能体。其工作流编辑器即将推出；在此之前，只有应用拥有工作室。",

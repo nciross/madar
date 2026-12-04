@@ -1,7 +1,8 @@
 import { Link } from "../app/navigation";
 import { useText } from "../i18n";
 import { PreferencesIcon, SharedIcon } from "../icons/MadarIcons";
-import { StageIcon, stages } from "../ui/StageIcon";
+import { stageSpots } from "../icons/MadarSpots";
+import { stages } from "../ui/StageIcon";
 
 /** How Madar works, in a page: the stages of an app, sharing, preferences, and who to ask. */
 export function HelpPage() {
@@ -17,7 +18,7 @@ export function HelpPage() {
         <ol className="help-stages">
           {stages.map((stage) => (
             <li key={stage.id}>
-              <StageIcon stage={stage.id} size={28} />
+              <StageSpot stage={stage.id} />
               <span>
                 <strong>{t.stages[stage.id]}</strong>
                 <span className="muted">{t.help[stage.id]}</span>
@@ -52,4 +53,9 @@ export function HelpPage() {
       </section>
     </main>
   );
+}
+
+function StageSpot({ stage }: { stage: keyof typeof stageSpots }) {
+  const Spot = stageSpots[stage];
+  return <Spot size={48} />;
 }

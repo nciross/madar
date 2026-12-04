@@ -167,6 +167,11 @@ export const es: Messages = {
   },
   create: {
     title: "Nuevo proyecto",
+    subtitle: "Ponle un nombre y di qué debe hacer. El estudio parte de aquí.",
+    kind: "¿Qué quieres construir?",
+    appHint: "Pantallas que la gente usa, con sus propios datos.",
+    agentHint: "Un asistente que sigue un flujo de trabajo.",
+    namePlaceholder: "Por ejemplo: Solicitudes de vacaciones",
     agentSwitch: "Crear un agente en lugar de una aplicación",
     agentNotice:
       "Puedes crear un agente y compartirlo ya. Su editor de flujos está en camino; hasta entonces solo las aplicaciones tienen estudio.",

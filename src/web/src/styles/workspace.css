@@ -733,3 +733,109 @@
 .more:hover .lucide {
   translate: 4px 0;
 }
+
+/* New project: a drawn header, and app or agent as two cards with their own spot icons. */
+.create-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.create-header h2 {
+  margin-bottom: var(--space-xs);
+}
+
+.create-header .muted {
+  display: block;
+  font-size: 0.875rem;
+}
+
+.kind-choice {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.kind-legend {
+  grid-column: 1 / -1;
+  margin-bottom: var(--space-sm);
+  padding: 0;
+  font-weight: 600;
+}
+
+.kind {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition:
+    border-color 150ms var(--ease),
+    background 150ms var(--ease);
+}
+
+.kind:hover {
+  border-color: var(--color-border);
+}
+
+.kind[aria-pressed="true"] {
+  border-color: var(--color-primary);
+  background: var(--color-selected);
+}
+
+.kind-text {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.kind-text .muted {
+  font-size: 0.8125rem;
+}
+
+/* Spot icons: the soft round backdrop follows the theme. */
+.spot {
+  flex: none;
+  overflow: visible;
+}
+
+.spot-backdrop {
+  fill: var(--illus-halo);
+}
+
+/* Section titles lead with their spot icon. */
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* Empty states with a spot icon: the drawing above the sentence, centred. */
+.empty:has(> .spot) {
+  flex-direction: column;
+  justify-content: center;
+  padding-block: var(--space-xl);
+  text-align: center;
+}
+
+.empty > .spot {
+  width: 72px;
+  height: 72px;
+}
+
+.notify-empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-sm);
+  padding-block: var(--space-md);
+  text-align: center;
+}

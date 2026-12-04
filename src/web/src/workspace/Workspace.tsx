@@ -4,6 +4,7 @@ import { AccountMenu } from "../app/AccountMenu";
 import { Link, navigate, usePath } from "../app/navigation";
 import { useText } from "../i18n";
 import { WorkspaceIcon } from "../icons/MadarIcons";
+import { sectionSpots } from "../icons/MadarSpots";
 import { CreateProject, type Draft } from "../projects/CreateProject";
 import { ProjectDetails } from "../projects/ProjectDetails";
 import type { Project } from "../projects/types";
@@ -116,7 +117,10 @@ export function Workspace({ userName, email, isAdmin, accountInSidebar }: Props)
         {/* The home page opens with the idea box instead; section pages keep their title. */}
         {section && (
           <header className="page-header" inert={panelOpen && drawer}>
-            <h1>{t.sections[section.key].title}</h1>
+            <h1 className="section-title">
+              <SectionSpot section={section.key} />
+              {t.sections[section.key].title}
+            </h1>
             <button type="button" className="button" onClick={() => start()}>
               <Plus aria-hidden="true" />
               {t.workspace.newProject}
@@ -198,4 +202,9 @@ function Count({ value }: { value: number }) {
       {value}
     </span>
   );
+}
+
+function SectionSpot({ section }: { section: keyof typeof sectionSpots }) {
+  const Spot = sectionSpots[section];
+  return <Spot size={44} />;
 }

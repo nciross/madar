@@ -4,7 +4,7 @@ import { type FormEvent, useState } from "react";
 import { request } from "../app/api";
 import { getAccessToken } from "../app/auth";
 import { useText } from "../i18n";
-import { Switch } from "../ui/Switch";
+import { AgentSpot, AppSpot } from "../icons/MadarSpots";
 import type { Project } from "./types";
 
 /** An idea typed on the home page arrives here with its kind; only the name is still missing. */
@@ -32,15 +32,39 @@ export function CreateProject({ draft, onCreated, onCancel }: Props) {
   }
 
   return (
-    <form className="form-stack" onSubmit={submit}>
-      <h2>{t.create.title}</h2>
-      <Switch
-        label={t.create.agentSwitch}
-        off={t.common.app}
-        on={t.common.agent}
-        checked={agent}
-        onChange={setAgent}
-      />
+    <form className="form-stack create" onSubmit={submit}>
+      <header className="create-header">
+        {agent ? <AgentSpot size={56} /> : <AppSpot size={56} />}
+        <span>
+          <h2>{t.create.title}</h2>
+          <span className="muted">{t.create.subtitle}</span>
+        </span>
+      </header>
+
+      {/* App or agent: two cards, each drawn, instead of a bare switch. */}
+      <fieldset className="kind-choice">
+        <legend className="kind-legend">{t.create.kind}</legend>
+        {(
+          [
+            { value: false, label: t.common.app, hint: t.create.appHint, Spot: AppSpot },
+            { value: true, label: t.common.agent, hint: t.create.agentHint, Spot: AgentSpot },
+          ] as const
+        ).map(({ value, label, hint, Spot }) => (
+          <button
+            key={label}
+            type="button"
+            className="kind"
+            aria-pressed={agent === value}
+            onClick={() => setAgent(value)}
+          >
+            <Spot size={44} />
+            <span className="kind-text">
+              <strong>{label}</strong>
+              <span className="muted">{hint}</span>
+            </span>
+          </button>
+        ))}
+      </fieldset>
       {agent && <p className="notice">{t.create.agentNotice}</p>}
       <label htmlFor="name">{t.create.name}</label>
       <input
@@ -52,6 +76,7 @@ export function CreateProject({ draft, onCreated, onCancel }: Props) {
         maxLength={60}
         required
         autoComplete="off"
+        placeholder={t.create.namePlaceholder}
         onChange={(event) => setName(event.target.value)}
       />
       <label htmlFor="description">{t.create.what}</label>
