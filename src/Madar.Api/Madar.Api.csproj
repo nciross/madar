@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
   <PropertyGroup>
     <ContainerRepository>madar</ContainerRepository>
-    <ContainerFamily>noble-chiseled-extra</ContainerFamily>
+    <ContainerFamily>resolute-chiseled-extra</ContainerFamily>
     <ContainerRuntimeIdentifier>linux-x64</ContainerRuntimeIdentifier>
   </PropertyGroup>
   <ItemGroup>
