@@ -1,6 +1,7 @@
 import { LayoutDashboard, Plus } from "lucide-react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Link, navigate, usePath } from "../app/navigation";
+import { useText } from "../i18n";
 import { CreateProject, type Draft } from "../projects/CreateProject";
 import { ProjectDetails } from "../projects/ProjectDetails";
 import type { Project } from "../projects/types";
@@ -11,6 +12,7 @@ import { SectionPage } from "./SectionPage";
 import { sections } from "./sections";
 
 export function Workspace({ userName }: { userName: string | undefined }) {
+  const t = useText();
   const path = usePath();
   const projects = useProjects();
   const refresh = useRefreshProjects();
@@ -80,17 +82,17 @@ export function Workspace({ userName }: { userName: string | undefined }) {
 
   return (
     <div className="workspace">
-      <nav className="side-nav" aria-label="Workspace" inert={panelOpen && drawer}>
+      <nav className="side-nav" aria-label={t.nav.workspace} inert={panelOpen && drawer}>
         <Link to="/" current={!section}>
           {!section && <span className="side-marker" />}
           <LayoutDashboard aria-hidden="true" />
-          <span>My dashboard</span>
+          <span>{t.nav.workspace}</span>
         </Link>
         {sections.map((entry) => (
           <Link key={entry.path} to={entry.path} current={entry === section}>
             {entry === section && <span className="side-marker" />}
             <entry.icon aria-hidden="true" />
-            <span>{entry.title}</span>
+            <span>{t.sections[entry.key].title}</span>
             {projects.data && <Count value={all.filter(entry.includes).length} />}
           </Link>
         ))}
@@ -100,20 +102,20 @@ export function Workspace({ userName }: { userName: string | undefined }) {
         {/* The home page opens with the idea box instead; section pages keep their title. */}
         {section && (
           <header className="page-header" inert={panelOpen && drawer}>
-            <h1>{section.title}</h1>
+            <h1>{t.sections[section.key].title}</h1>
             <button type="button" className="button" onClick={() => start()}>
               <Plus aria-hidden="true" />
-              New project
+              {t.workspace.newProject}
             </button>
           </header>
         )}
 
         <div className={panelOpen ? "split split-open" : "split"}>
           <div className="content" inert={panelOpen && drawer}>
-            {projects.isPending && <Skeleton label="Loading projects" />}
+            {projects.isPending && <Skeleton label={t.workspace.loading} />}
             {projects.isError && (
               <p className="error" role="alert">
-                Projects could not be loaded. {projects.error.message}
+                {t.workspace.loadFailed(projects.error.message)}
               </p>
             )}
             {projects.data &&
@@ -144,7 +146,7 @@ export function Workspace({ userName }: { userName: string | undefined }) {
               type="button"
               className="scrim"
               tabIndex={-1}
-              aria-label="Close the panel"
+              aria-label={t.workspace.closePanel}
               onClick={close}
             />
           )}
@@ -153,7 +155,7 @@ export function Workspace({ userName }: { userName: string | undefined }) {
               ref={panel}
               className="panel"
               tabIndex={-1}
-              aria-label="Project panel"
+              aria-label={t.workspace.panel}
               onKeyDown={(event) => event.key === "Escape" && close()}
             >
               {creating ? (

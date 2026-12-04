@@ -3,6 +3,7 @@ import { ExternalLink, Rocket } from "lucide-react";
 import { useRef, useState } from "react";
 import { request } from "../app/api";
 import { getAccessToken } from "../app/auth";
+import { type Messages, text, useText } from "../i18n";
 import { toast } from "../ui/Toasts";
 import type { Builder, Live, PipelineRun } from "./types";
 import { useView } from "./useBuilder";
@@ -11,6 +12,7 @@ const POLL_MS = 15_000;
 
 /** Where the app runs, and the one action that moves it forward. */
 export function Delivery({ builder }: { builder: Builder }) {
+  const t = useText();
   const [requested, setRequested] = useState<string>();
   const live = useQuery({
     queryKey: ["builder", builder.id, "live"],
@@ -28,9 +30,7 @@ export function Delivery({ builder }: { builder: Builder }) {
       }),
     onSuccess: (_, version) => {
       setRequested(version);
-      toast(
-        `Deploying ${version} to test. It can take several minutes; this page updates by itself.`,
-      );
+      toast(text().delivery.started(version));
       return queryClient.invalidateQueries({ queryKey: ["builder", builder.id] });
     },
     onError: (error) => toast(error.message, { tone: "error" }),
@@ -45,38 +45,35 @@ export function Delivery({ builder }: { builder: Builder }) {
   return (
     <div className="delivery">
       <span className="delivery-place">
-        <span className="delivery-label">Test</span>
+        <span className="delivery-label">{t.delivery.test}</span>
         {deploying ? (
-          <span className="status">Deploying {requested}</span>
+          <span className="status">{t.delivery.deploying(requested)}</span>
         ) : test ? (
           <span className={test.status === "succeeded" ? "status status-live" : "status"}>
-            {test.version} · {state(test.status)}
+            {test.version} · {state(test.status, t)}
           </span>
         ) : (
-          <span className="muted">Not deployed yet</span>
+          <span className="muted">{t.delivery.notDeployed}</span>
         )}
       </span>
       {test?.status === "succeeded" && test.url && !deploying && (
         <a className="button-quiet" href={test.url} target="_blank" rel="noreferrer">
           <ExternalLink aria-hidden="true" />
-          Open the test app
+          {t.delivery.open}
         </a>
       )}
       {builder.isMine && newer && (
         <button type="button" className="button" onClick={() => dialog.current?.showModal()}>
           <Rocket aria-hidden="true" />
-          Deploy {newer} to test
+          {t.delivery.deploy(newer)}
         </button>
       )}
 
       <dialog ref={dialog} className="confirm" aria-labelledby="deploy-title">
-        <h2 id="deploy-title">Deploy {newer} to test?</h2>
+        <h2 id="deploy-title">{t.delivery.ask(newer ?? "")}</h2>
         <p>
-          {test
-            ? `It replaces ${test.version}, which keeps running until ${newer} is ready.`
-            : "It becomes the first version of this app in test."}{" "}
-          People in the company can open it with its address once it runs. It can take several
-          minutes.
+          {test ? t.delivery.replaces(test.version, newer ?? "") : t.delivery.first}{" "}
+          {t.delivery.reach}
         </p>
         <div className="actions">
           <button
@@ -86,10 +83,10 @@ export function Delivery({ builder }: { builder: Builder }) {
             onClick={() => newer && deploy.mutate(newer)}
           >
             <Rocket aria-hidden="true" />
-            {deploy.isPending ? "Deploying…" : "Deploy to test"}
+            {deploy.isPending ? t.delivery.working : t.delivery.confirm}
           </button>
           <button type="button" className="button-quiet" onClick={() => dialog.current?.close()}>
-            Cancel
+            {t.common.cancel}
           </button>
         </div>
       </dialog>
@@ -97,9 +94,9 @@ export function Delivery({ builder }: { builder: Builder }) {
   );
 }
 
-function state(status: string) {
+function state(status: string, t: Messages) {
   if (status === "succeeded") {
-    return "running";
+    return t.delivery.running;
   }
-  return status === "failed" ? "failed, the previous version still runs" : "deploying";
+  return status === "failed" ? t.delivery.failed : t.delivery.inProgress;
 }

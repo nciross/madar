@@ -105,6 +105,28 @@ h3 > .lucide {
   view-transition-name: bar;
 }
 
+/* On the blue header the mark is white, like Docker's on its blue. */
+.bar .logo-head {
+  fill: var(--color-on-header);
+}
+
+.bar .logo-antenna {
+  stroke: var(--color-on-header);
+}
+
+.bar .logo-face {
+  stroke: var(--color-header);
+}
+
+.bar .logo-ring {
+  stroke: var(--color-on-header-muted);
+}
+
+.bar .logo-moon {
+  fill: var(--color-on-header);
+  stroke: var(--color-header);
+}
+
 .bar :focus-visible {
   outline-color: var(--color-on-header);
 }
@@ -122,33 +144,46 @@ h3 > .lucide {
 }
 
 .logo-mark {
-  width: 36px;
+  width: 44px;
   overflow: visible;
 }
 
+/* Lowercase and heavy, friendly like Docker's wordmark. */
 .logo-word {
-  font: 600 1.375rem / 1 var(--font-brand);
+  font: 700 1.5rem / 1 var(--font-brand);
+  letter-spacing: -0.01em;
 }
 
-.logo-orbit {
-  fill: none;
-  stroke: var(--color-sky-dust);
-  stroke-width: 2;
+.logo-head {
+  fill: var(--color-logo);
 }
 
-.logo-star {
-  fill: var(--color-app);
+.logo-antenna {
+  stroke: var(--color-logo);
 }
 
-.logo-satellite {
-  fill: var(--color-on-header);
-  offset-path: path("M44 24A20 9 0 1 1 4 24A20 9 0 1 1 44 24");
-  offset-rotate: 0deg;
-  animation: orbit 1.8s var(--ease);
+/* The eyes are cut out of the head: they take the colour of what is behind it. */
+.logo-face {
+  stroke: var(--color-surface);
 }
 
-.brand:hover .logo-satellite {
-  animation-name: orbit-again;
+.logo-spark {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.logo-ring {
+  stroke: var(--color-logo-ring);
+}
+
+.logo-moon {
+  fill: var(--color-logo);
+  stroke: var(--color-surface);
+}
+
+/* The spark on the antenna twinkles when the logo is pointed at. */
+.brand:hover .logo-spark {
+  animation: twinkle 520ms var(--ease);
 }
 
 .nav {
@@ -156,19 +191,32 @@ h3 > .lucide {
   gap: var(--space-md);
 }
 
+/* Pill tabs on the blue bar, the current one white, like Outlook's Prioritaire. */
 .nav a {
   position: relative;
   display: inline-flex;
   align-items: center;
   gap: var(--space-sm);
-  min-height: var(--target);
-  color: inherit;
+  min-height: 40px;
+  padding: 0 var(--space-md);
+  border-radius: var(--radius-pill);
+  color: var(--color-on-header);
   text-decoration: none;
 }
 
+.nav a:hover {
+  background: var(--color-rail-active);
+}
+
+.nav a[aria-current="page"] {
+  background: var(--color-surface);
+  color: var(--color-primary);
+}
+
 .nav a::after {
+  display: none;
   position: absolute;
-  inset: auto 0 4px;
+  inset: auto 0 -8px;
   height: 2px;
   border-radius: 1px;
   background: currentcolor;
@@ -224,69 +272,310 @@ h3 > .lucide {
   background: var(--color-rail-active);
 }
 
-/* Light, dark or the device's choice. */
-.theme-switch {
-  display: inline-flex;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius);
-}
-
-.bar .theme-switch {
-  margin-inline-start: auto;
-  border-color: color-mix(in srgb, var(--color-on-header) 25%, transparent);
-}
-
-.theme-switch button {
+/* The person's menu: who is signed in, the theme, then Sign out. */
+.account-button {
   display: inline-flex;
   align-items: center;
   gap: var(--space-sm);
-  min-height: 38px;
-  padding: 0 12px;
+  min-height: var(--target);
+  margin-inline-start: auto;
+  padding: 0 var(--space-sm) 0 4px;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-pill);
   background: none;
-  color: var(--color-text-muted);
+  color: inherit;
   font: inherit;
-  font-size: 0.875rem;
   cursor: pointer;
 }
 
-.bar .theme-switch button {
-  color: var(--color-on-header-muted);
+.account-button:hover {
+  background: var(--color-rail-active);
 }
 
-.theme-switch button[aria-pressed="true"] {
+.account-button .lucide {
+  width: 16px;
+  height: 16px;
+}
+
+.account-menu {
+  position: fixed;
+  inset: 64px var(--space-md) auto auto;
+  width: min(20rem, calc(100vw - 2 * var(--space-md)));
+  margin: 0;
+  padding: var(--space-sm);
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow:
+    0 0 2px rgb(0 0 0 / 12%),
+    0 8px 16px rgb(0 0 0 / 14%);
+}
+
+.account-menu:popover-open {
+  display: grid;
+  gap: var(--space-sm);
+  animation: page-in 150ms var(--ease);
+}
+
+.account-who {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-sm);
+  overflow-wrap: anywhere;
+}
+
+.account-section {
+  display: grid;
+  gap: var(--space-sm);
+  padding: var(--space-sm);
+  border-block: 1px solid var(--color-line);
+}
+
+.account-label {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.account-menu :focus-visible {
+  outline-color: var(--color-primary);
+}
+
+.account-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: var(--target);
+  padding: 0 var(--space-sm);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.account-item:hover {
+  background: var(--color-raised);
+}
+
+.account-item-hint {
+  margin-inline-start: auto;
+  font-size: 0.875rem;
+}
+
+.account-section .account-item {
+  width: 100%;
+}
+
+/* Preferences: each choice is a card with a small picture of what it does. */
+.preferences {
+  max-width: 52rem;
+}
+
+.choices {
+  display: grid;
+  gap: var(--space-sm);
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.choices legend {
+  padding: 0;
+  margin-bottom: var(--space-sm);
+}
+
+@media (max-width: 59.99rem) {
+  .layout-choices {
+    display: none;
+  }
+}
+
+.choice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-sm);
+}
+
+.choice {
+  display: grid;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-sm) var(--space-md);
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  box-shadow: var(--shadow);
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: border-color 150ms;
+}
+
+.choice:hover {
+  border-color: var(--color-line);
+}
+
+.choice[aria-pressed="true"] {
+  border-color: var(--color-primary);
+}
+
+.choice-preview {
+  display: block;
+  height: 88px;
+  overflow: hidden;
+  border-radius: var(--radius-control);
+  background: var(--color-background);
+}
+
+.choice-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding-inline: var(--space-sm);
+  font-weight: 600;
+}
+
+.choice-label .lucide {
+  color: var(--color-primary);
+}
+
+.choice-check {
+  margin-inline-start: auto;
+}
+
+.choice-hint {
+  padding-inline: var(--space-sm);
+  font-size: 0.875rem;
+}
+
+/* Each language written in itself. */
+.language-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+
+.language {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: var(--target);
+  padding: 0 var(--space-md);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.language:hover {
+  border-color: var(--color-border);
+}
+
+.language[aria-pressed="true"] {
+  border-color: var(--color-primary);
   background: var(--color-selected);
   color: var(--color-primary-strong);
   font-weight: 600;
 }
 
-.bar .theme-switch button[aria-pressed="true"] {
-  background: var(--color-rail-active);
-  color: var(--color-on-header);
+.language .choice-check {
+  width: 18px;
+  height: 18px;
 }
 
-.theme-switch .lucide {
-  width: 16px;
-  height: 16px;
+/* Colour swatches, as in Outlook's theme picker. */
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin-top: var(--space-sm);
 }
 
-/* On a phone the icons carry it; the names stay for screen readers. */
-@media (max-width: 47.99rem) {
-  .theme-switch span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
+.swatch {
+  display: grid;
+  place-items: center;
+  width: var(--target);
+  height: var(--target);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #ffffff;
+  cursor: pointer;
+  transition: scale 150ms var(--ease);
+}
 
-  .theme-switch button {
-    padding: 0 8px;
-  }
+.swatch:hover {
+  scale: 1.08;
+}
+
+.swatch[aria-pressed="true"] {
+  outline: 2px solid var(--color-text);
+  outline-offset: 3px;
+}
+
+.swatch .lucide {
+  width: 22px;
+  height: 22px;
+}
+
+/* Miniature screens: header, sections and content, drawn with backgrounds only. */
+.preview-shape {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.layout-sidebar {
+  background:
+    linear-gradient(var(--color-header), var(--color-header)) top / 100% 14px no-repeat,
+    linear-gradient(var(--color-surface), var(--color-surface)) 0 14px / 28% 100% no-repeat,
+    linear-gradient(var(--color-line), var(--color-line)) 34% 28px / 58% 8px no-repeat,
+    linear-gradient(var(--color-line), var(--color-line)) 34% 44px / 46% 8px no-repeat;
+}
+
+.layout-top {
+  background:
+    linear-gradient(var(--color-header), var(--color-header)) top / 100% 26px no-repeat,
+    linear-gradient(var(--color-on-header), var(--color-on-header)) 8px 17px / 22% 6px no-repeat,
+    linear-gradient(var(--color-line), var(--color-line)) 8px 40px / 84% 8px no-repeat,
+    linear-gradient(var(--color-line), var(--color-line)) 8px 56px / 70% 8px no-repeat;
+}
+
+/* Theme previews use the theme's own values, whatever theme is showing now. */
+.theme-light {
+  background:
+    linear-gradient(var(--preview-light-header), var(--preview-light-header)) top / 100% 14px
+    no-repeat,
+    linear-gradient(var(--preview-light-card), var(--preview-light-card)) 12px 26px / 70% 44px
+    no-repeat,
+    var(--preview-light-page);
+}
+
+.theme-dark {
+  background:
+    linear-gradient(var(--preview-dark-header), var(--preview-dark-header)) top / 100% 14px
+    no-repeat,
+    linear-gradient(var(--preview-dark-card), var(--preview-dark-card)) 12px 26px / 70% 44px
+    no-repeat,
+    var(--preview-dark-page);
+}
+
+.theme-system {
+  background:
+    linear-gradient(to right, transparent 50%, var(--preview-dark-page) 50%),
+    linear-gradient(var(--preview-light-header), var(--preview-light-header)) top / 100% 14px
+    no-repeat,
+    var(--preview-light-page);
 }
 
 /* Controls */
@@ -326,9 +615,9 @@ textarea {
   justify-content: center;
   gap: var(--space-sm);
   min-height: var(--target);
-  padding: 0 var(--space-md);
+  padding: 0 20px;
   border: 0;
-  border-radius: var(--radius);
+  border-radius: var(--radius-control);
   font: inherit;
   font-weight: 600;
   cursor: pointer;
@@ -351,7 +640,7 @@ textarea {
   height: var(--target);
   padding: 0;
   border: 0;
-  border-radius: var(--radius);
+  border-radius: 50%;
   background: none;
   color: var(--color-primary);
   cursor: pointer;
@@ -372,7 +661,7 @@ textarea {
   translate: 3px 0;
 }
 
-/* Golden actions. Gold is for actions and the star, nothing else. */
+/* Outlook blue actions with Fluent's small corners. */
 .button {
   background: var(--color-action);
   color: var(--color-on-action);
@@ -437,6 +726,15 @@ textarea {
   transform: translateX(16px);
 }
 
+/* Right to left, for Arabic: the switch turns on toward the start, arrows point the way text reads. */
+:root[dir="rtl"] .switch[aria-checked="true"] .switch-thumb {
+  transform: translateX(-16px);
+}
+
+:root[dir="rtl"] .flip-rtl {
+  scale: -1 1;
+}
+
 /* Pages */
 
 .page,
@@ -454,12 +752,15 @@ textarea {
   margin-inline: auto;
 }
 
+/* On a phone the sections are pills on the blue bar, like Outlook's Prioritaire and Autres. */
 .side-nav {
   display: flex;
+  gap: var(--space-sm);
   view-transition-name: side-nav;
   overflow-x: auto;
+  padding: 0 var(--space-sm) var(--space-md);
   background: var(--color-header);
-  color: var(--color-on-header-muted);
+  color: var(--color-on-header);
 }
 
 .side-nav a {
@@ -475,35 +776,54 @@ textarea {
   text-decoration: none;
 }
 
+.side-nav a {
+  border-radius: var(--radius-pill);
+}
+
 .side-nav a:hover {
-  color: var(--color-on-header);
+  background: var(--color-rail-active);
 }
 
 .side-marker {
   position: absolute;
   z-index: -1;
-  inset: 4px;
-  border-radius: var(--radius);
-  background: var(--color-rail-active);
+  inset: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
   view-transition-name: side-marker;
 }
 
 .side-nav a[aria-current="page"] {
-  color: var(--color-on-header);
+  color: var(--color-primary);
   font-weight: 600;
+}
+
+.side-nav .count {
+  background: var(--color-rail-active);
+  color: var(--color-on-header);
+}
+
+.side-nav a[aria-current="page"] .count {
+  background: var(--color-selected);
+  color: var(--color-primary);
+}
+
+@media (min-width: 60rem) {
+  :root:not([data-nav="top"]) .side-nav .count {
+    background: var(--color-raised);
+    color: var(--color-text-muted);
+  }
 }
 
 .side-nav :focus-visible {
   outline-color: var(--color-on-header);
-}
-
-.side-nav .count {
-  background: color-mix(in srgb, var(--color-on-header) 12%, transparent);
-  color: inherit;
-}
-
-.side-nav :focus-visible {
   outline-offset: -3px;
+}
+
+@media (min-width: 60rem) {
+  :root:not([data-nav="top"]) .side-nav :focus-visible {
+    outline-color: var(--color-primary);
+  }
 }
 
 .count {
@@ -715,20 +1035,71 @@ textarea {
   overflow: hidden;
   padding: var(--space-lg) var(--space-md);
   background: var(--color-sky);
-  color: var(--color-on-header);
+  color: var(--color-sky-text);
 }
 
-.welcome-sky .logo {
-  position: relative;
-  gap: var(--space-md);
+/* The sign-in sky: stars, and the robot flying after the pointer. */
+.sky {
+  position: absolute;
+  inset: 0;
 }
 
-.welcome-sky .logo-mark {
-  width: 72px;
+.mascot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: clamp(120px, 18vw, 220px);
+  overflow: visible;
+  pointer-events: none;
+  will-change: transform;
 }
 
-.welcome-sky .logo-word {
-  font-size: 2.5rem;
+.mascot-head {
+  fill: var(--color-logo-on-sky);
+}
+
+.mascot-spark {
+  fill: var(--color-app);
+}
+
+.mascot-antenna {
+  stroke: var(--color-logo-on-sky);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+
+.mascot-ring {
+  fill: none;
+  stroke: var(--color-sky-dust);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.mascot-eyes {
+  fill: var(--color-sky);
+}
+
+.mascot-eyes rect {
+  transform-box: fill-box;
+  transform-origin: center;
+  scale: 1 var(--blink, 1);
+}
+
+.mascot-glints {
+  fill: var(--color-sky-text);
+}
+
+.mascot-grin {
+  fill: none;
+  stroke: var(--color-sky);
+  stroke-width: 3.4;
+  stroke-linecap: round;
+}
+
+.mascot-moon {
+  fill: var(--color-sky-text);
+  stroke: var(--color-sky);
+  stroke-width: 2;
 }
 
 .welcome-text {
@@ -779,6 +1150,15 @@ a.button {
   min-width: 0;
   font-size: 1.25rem;
   overflow-wrap: anywhere;
+}
+
+/* Where an app or agent is made: the studio, named above the project. */
+.studio-kind {
+  display: block;
+  color: var(--color-primary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
 }
 
 .builder-problem {
@@ -969,16 +1349,8 @@ a.button {
 }
 
 .chat-mark {
-  width: 48px;
+  width: 56px;
   overflow: visible;
-}
-
-.chat-mark .logo-orbit {
-  stroke: var(--color-border);
-}
-
-.chat-mark .logo-satellite {
-  fill: var(--color-primary);
 }
 
 .idea-card {
@@ -1335,12 +1707,13 @@ a.button {
 }
 
 /* Continue building: the owner's apps in progress, one click from the builder. */
-/* Ruled rows, not a box: the hairline system lists more without cards. */
 .continue {
   display: grid;
   margin: 0;
   padding: 0;
-  border-block: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  box-shadow: var(--shadow);
   list-style: none;
 }
 
@@ -1456,30 +1829,14 @@ a.button {
   outline-offset: 1px;
 }
 
-/* The khatam star: an app's stage, one point at a time. */
-.stage-star {
+/* An app's stage: a standard icon from the same set as the rest of Madar, beside its word. */
+.stage-icon {
   flex: none;
-  overflow: visible;
+  color: var(--color-primary);
 }
 
-.stage-point {
-  fill: transparent;
-  stroke: var(--color-action);
-  stroke-width: 1.4;
-  stroke-linejoin: round;
-  transition: fill 320ms var(--ease);
-}
-
-.stage-point-on {
-  fill: var(--color-action);
-}
-
-.stage-core {
-  fill: var(--color-header);
-}
-
-.stage-production .stage-core {
-  fill: var(--color-terra);
+.stage-production {
+  color: var(--color-live-ink);
 }
 
 /* Home: the idea first. */
@@ -1498,22 +1855,21 @@ a.button {
   font-size: clamp(1.75rem, 2.4vw + 1rem, 2.375rem);
   letter-spacing: -0.015em;
   text-wrap: balance;
-  color: var(--color-primary-strong);
 }
 
 .idea-box {
   display: grid;
   gap: var(--space-md);
   padding: var(--space-md);
-  border: 1px solid var(--color-line);
-  border-radius: 14px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
   background: var(--color-surface);
   box-shadow: var(--shadow);
   transition: border-color 150ms;
 }
 
 .idea-box:focus-within {
-  border-color: var(--color-action);
+  border-color: var(--color-primary);
 }
 
 .idea-box textarea {
@@ -1556,7 +1912,7 @@ a.button {
   margin: 0;
   padding: 0;
   border: 0;
-  border-radius: var(--radius);
+  border-radius: var(--radius-pill);
   background: var(--color-raised);
 }
 
@@ -1567,7 +1923,7 @@ a.button {
   min-height: 40px;
   padding: 0 var(--space-md);
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-pill);
   background: none;
   color: var(--color-text-muted);
   font: inherit;
@@ -1613,13 +1969,7 @@ a.button {
 
 .welcome-side {
   display: grid;
-  grid-template-rows: auto 1fr;
   background: var(--color-background);
-}
-
-.welcome-side > .theme-switch {
-  justify-self: end;
-  margin: var(--space-md);
 }
 
 .welcome-steps {
@@ -1731,7 +2081,8 @@ a.button {
 
 .table {
   width: 100%;
-  border: 1px solid var(--color-line);
+  border: 0;
+  box-shadow: var(--shadow);
   border-collapse: separate;
   border-spacing: 0;
   border-radius: var(--radius);
@@ -1874,6 +2225,64 @@ a.button {
 .row-button:is(:hover, :focus-visible, [aria-pressed="true"]) .row-chevron {
   opacity: 1;
   translate: 0;
+}
+
+/* Initials in a coloured circle, as in Outlook's message list. */
+.project-avatar {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--color-on-persona);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.persona-1 {
+  background: var(--color-persona-1);
+}
+.persona-2 {
+  background: var(--color-persona-2);
+}
+.persona-3 {
+  background: var(--color-persona-3);
+}
+.persona-4 {
+  background: var(--color-persona-4);
+}
+.persona-5 {
+  background: var(--color-persona-5);
+}
+.persona-6 {
+  background: var(--color-persona-6);
+}
+.persona-7 {
+  background: var(--color-persona-7);
+}
+.persona-8 {
+  background: var(--color-persona-8);
+}
+
+.project-avatar-badge {
+  position: absolute;
+  inset-inline-end: -4px;
+  bottom: -4px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--color-surface);
+  border-radius: 50%;
+  background: var(--color-agent-ink);
+}
+
+.project-avatar-badge .lucide {
+  width: 12px;
+  height: 12px;
+  color: var(--color-on-persona);
 }
 
 .kind-icon {
@@ -2163,25 +2572,40 @@ a.button {
     padding: var(--space-xl) 4rem;
   }
 
-  .workspace {
+  :root:not([data-nav="top"]) .workspace {
     display: grid;
-    grid-template-columns: 15rem minmax(0, 1fr);
+    grid-template-columns: 16rem minmax(0, 1fr);
     min-height: calc(100dvh - 60px);
   }
 
-  .side-nav {
+  /* Outlook's folder pane: flat, beside the list. */
+  :root:not([data-nav="top"]) .side-nav {
     flex-direction: column;
     gap: 4px;
-    padding: var(--space-lg) var(--space-sm);
+    padding: var(--space-md) var(--space-sm);
     border-inline-end: 1px solid var(--color-line);
-    border-bottom: 0;
+    background: var(--color-surface);
+    color: var(--color-text);
   }
 
-  .side-nav a {
-    border-radius: var(--radius);
+  :root:not([data-nav="top"]) .side-nav a {
+    border-radius: var(--radius-control);
+  }
+
+  :root:not([data-nav="top"]) .side-nav a:hover {
+    background: var(--color-raised);
+  }
+
+  :root:not([data-nav="top"]) .side-marker {
+    border-radius: var(--radius-control);
+    background: var(--color-selected);
   }
 
   .bar {
+    padding-inline: var(--space-lg);
+  }
+
+  :root[data-nav="top"] .side-nav {
     padding-inline: var(--space-lg);
   }
 
@@ -2220,15 +2644,10 @@ a.button {
   }
 }
 
-@keyframes orbit {
-  from {
-    offset-distance: -100%;
-  }
-}
-
-@keyframes orbit-again {
-  from {
-    offset-distance: -100%;
+@keyframes twinkle {
+  50% {
+    rotate: 45deg;
+    scale: 1.35;
   }
 }
 
@@ -2313,8 +2732,7 @@ a.button {
 
 /* Nothing travels; color and opacity still confirm what happened. */
 @media (prefers-reduced-motion: reduce) {
-  .logo-satellite,
-  .brand:hover .logo-satellite,
+  .brand:hover .logo-spark,
   .star .star-companion,
   .star-born .star-shape,
   .table tbody tr,

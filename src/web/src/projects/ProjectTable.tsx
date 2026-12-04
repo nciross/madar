@@ -1,7 +1,8 @@
 import { ChevronRight } from "lucide-react";
+import { useText } from "../i18n";
 import { day } from "../ui/format";
 import { FavoriteButton } from "./FavoriteButton";
-import { KindIcon } from "./KindIcon";
+import { ProjectAvatar } from "./ProjectAvatar";
 import { StatusBadge } from "./StatusBadge";
 import type { Project } from "./types";
 
@@ -13,15 +14,16 @@ type Props = {
 };
 
 export function ProjectTable({ projects, selectedId, bornId, onSelect }: Props) {
+  const t = useText();
   return (
     <table className="table">
       <thead>
         <tr>
-          <th scope="col">Name</th>
-          <th scope="col">Status</th>
-          <th scope="col">Owner</th>
-          <th scope="col">Created</th>
-          <th scope="col">Favorite</th>
+          <th scope="col">{t.table.name}</th>
+          <th scope="col">{t.table.status}</th>
+          <th scope="col">{t.table.owner}</th>
+          <th scope="col">{t.table.created}</th>
+          <th scope="col">{t.table.favorite}</th>
         </tr>
       </thead>
       <tbody>
@@ -34,19 +36,23 @@ export function ProjectTable({ projects, selectedId, bornId, onSelect }: Props) 
                 aria-pressed={project.id === selectedId}
                 onClick={() => onSelect(project.id)}
               >
-                <KindIcon kind={project.kind} />
+                <ProjectAvatar project={project} />
                 <span className="row-name">
                   {project.name}
-                  <span className="row-kind">{project.kind}</span>
+                  <span className="row-kind">
+                    {project.kind === "Agent" ? t.common.agent : t.common.app}
+                  </span>
                 </span>
-                <ChevronRight className="row-chevron" aria-hidden="true" />
+                <ChevronRight className="row-chevron flip-rtl" aria-hidden="true" />
               </button>
             </td>
             <td>
               <StatusBadge project={project} />
             </td>
-            <td data-label="Owner">{project.isMine ? "You" : (project.ownerName ?? "Unknown")}</td>
-            <td data-label="Created">{day(project.createdAt)}</td>
+            <td data-label={t.table.owner}>
+              {project.isMine ? t.common.you : (project.ownerName ?? t.common.unknown)}
+            </td>
+            <td data-label={t.table.created}>{day(project.createdAt)}</td>
             <td className="favorite-cell">
               <FavoriteButton project={project} />
             </td>

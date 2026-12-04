@@ -16,20 +16,20 @@ Employees, most without a development background, turning an idea into an app: d
 ## Decisions from the owner
 
 - No mauve. Light, dark and system themes, chosen by each person.
-- Golden buttons. Motion is welcome where it shows state.
+- An Outlook-app look (replaces the earlier Zellige and LinkedIn requests). Motion is welcome where it shows state.
 - Home asks "I have an idea", then app or agent, then 3 to 6 questions the AI adapts to the idea, then a summary to confirm, then building with the live preview. Agent ideas are saved until agents have a builder.
 - The galaxy stays on sign-in, with a golden core.
 
 ## Direction contract
 
-THESIS: Every app is one tile of the same pattern: its own colours, one shared geometry. Refuses the neutral grey AI-builder panel with one accent.
+THESIS: Madar reads like the Outlook app every employee opens each morning; refuses a novel look they would have to learn.
 
-OWN-WORLD: Light: cool lime-wash ground (the detector flagged the first warm plaster as the cream-palette default), white tile surfaces, indigo shell rail, gold actions, terracotta second accent, cobalt links. Dark: night-indigo ground, deep tile surfaces, gold actions brighter, plaster text. Hairline rules instead of boxed cards. The eight-pointed khatam star of the logo is the only motif.
+OWN-WORLD: Light: neutral grey page, white cards (8px, Fluent low shadow), Outlook blue #0f6cbd header edge to edge with white text, pill tabs with the current one white, blue 4px-corner buttons, rows led by persona-coloured initials avatars. Dark: charcoal header and cards on near-black, blue #479ef5. Logo: a blue round robot whose orbit crosses its face as a grin, white on the header. Gold only in the sign-in galaxy.
 
-STORY: The visitor sees what to build next, starts an idea in one box, answers questions, watches it built, deploys it, and knows each app's stage at a glance.
+STORY: The visitor sees what to build next, starts an idea in one box, watches it built, deploys it, and knows each app's stage at a glance.
 
-FIRST VIEWPORT: Indigo rail left with mark and destinations; top bar with Light/Dark/System and the person; centred "What should we build, <name>?", the idea box with App/Agent and a golden Start at its right edge; the five stages beneath; "Continue building" as ruled rows, each led by its progress star.
+FIRST VIEWPORT: Blue header (wordmark, pill tabs for administrators, theme switch, person); folder pane on the left (section pills on the blue strip on a phone); centred "What should we build, <name>?", the idea box with App/Agent and a blue Start; the five stages; Continue building as rows led by initials avatars.
 
-FORM: assigned direction, candidate 4 of 7 grounded. seed:90acd06b8bcdc7bb. Raises: status updates in place row by row (split-flap); hairline rule system for lists (high-density); five same-scale stages everywhere (botanical); one eight-point grid for spacing and motif (Crouwel).
+FORM: seed: none (pinned). The owner pinned the look in words: "make theme like outlook app", with a screenshot of the Outlook mobile app; it replaces the LinkedIn-like request.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

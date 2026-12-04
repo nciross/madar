@@ -3,6 +3,7 @@ import { Plus } from "lucide-react";
 import { type FormEvent, useState } from "react";
 import { request } from "../app/api";
 import { getAccessToken } from "../app/auth";
+import { useText } from "../i18n";
 import { Switch } from "../ui/Switch";
 import type { Project } from "./types";
 
@@ -12,6 +13,7 @@ export type Draft = { description: string; agent: boolean };
 type Props = { draft?: Draft; onCreated: (project: Project) => void; onCancel: () => void };
 
 export function CreateProject({ draft, onCreated, onCancel }: Props) {
+  const t = useText();
   const [name, setName] = useState("");
   const [description, setDescription] = useState(draft?.description ?? "");
   const [agent, setAgent] = useState(draft?.agent ?? false);
@@ -31,21 +33,16 @@ export function CreateProject({ draft, onCreated, onCancel }: Props) {
 
   return (
     <form className="form-stack" onSubmit={submit}>
-      <h2>New project</h2>
+      <h2>{t.create.title}</h2>
       <Switch
-        label="Create an agent instead of an app"
-        off="App"
-        on="Agent"
+        label={t.create.agentSwitch}
+        off={t.common.app}
+        on={t.common.agent}
         checked={agent}
         onChange={setAgent}
       />
-      {agent && (
-        <p className="notice">
-          You can create an agent and share it now. Its workflow editor is coming; until then only
-          apps have a builder.
-        </p>
-      )}
-      <label htmlFor="name">Name</label>
+      {agent && <p className="notice">{t.create.agentNotice}</p>}
+      <label htmlFor="name">{t.create.name}</label>
       <input
         id="name"
         value={name}
@@ -57,7 +54,7 @@ export function CreateProject({ draft, onCreated, onCancel }: Props) {
         autoComplete="off"
         onChange={(event) => setName(event.target.value)}
       />
-      <label htmlFor="description">What should it do?</label>
+      <label htmlFor="description">{t.create.what}</label>
       <textarea
         id="description"
         value={description}
@@ -68,16 +65,15 @@ export function CreateProject({ draft, onCreated, onCancel }: Props) {
         onChange={(event) => setDescription(event.target.value)}
       />
       <p id="description-help" className="muted field-help">
-        In your own words, for example: “Let people request leave and see whether it is approved.”
-        The builder starts from this.
+        {t.create.help}
       </p>
       <div className="actions">
         <button type="submit" className="button" disabled={create.isPending}>
           <Plus aria-hidden="true" />
-          Create project
+          {t.create.submit}
         </button>
         <button type="button" className="button-quiet" onClick={onCancel}>
-          Cancel
+          {t.common.cancel}
         </button>
       </div>
       {create.isError && (

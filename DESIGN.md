@@ -1,58 +1,63 @@
 ---
 name: Madar
-description: The enterprise's application factory, in zellige and gold.
+description: The enterprise's application factory, in an Outlook-like Fluent theme.
 colors:
-  lime-wash: "#eef1f5"
-  tile-white: "#ffffff"
-  wash-raised: "#f5f7fa"
-  ink: "#1b1f2e"
-  ink-muted: "#535a6c"
-  hairline: "#d8dde7"
-  control-edge: "#7d8597"
-  indigo-rail: "#1c2a52"
-  rail-active: "#2c3d71"
-  cobalt: "#2f4a8a"
-  wash-selected: "#e2e8f4"
-  gold: "#c8952a"
-  gold-strong: "#b07f1a"
-  on-gold: "#221804"
-  terracotta: "#b4533a"
-  danger: "#b3261e"
-  night-ground: "#0e1424"
-  night-tile: "#161e36"
-  night-raised: "#1b2443"
-  night-ink: "#ece6d8"
-  night-ink-muted: "#a9b0c6"
-  night-hairline: "#28325a"
-  night-rail: "#0a1020"
-  night-cobalt: "#a9bff2"
-  night-gold: "#e8c46c"
+  neutral-grey: "#f5f5f5"
+  card-white: "#ffffff"
+  wash: "#fafafa"
+  ink: "#242424"
+  ink-muted: "#616161"
+  hairline: "#e0e0e0"
+  control-edge: "#8a8a8a"
+  outlook-blue: "#0f6cbd"
+  outlook-blue-deep: "#115ea3"
+  blue-wash: "#ebf3fc"
+  live-green: "#0e700e"
+  agent-amber: "#a3521b"
+  danger: "#c50f1f"
+  persona-gold: "#8a650a"
+  persona-blue: "#0f6cbd"
+  persona-brown: "#8e562e"
+  persona-teal: "#03787c"
+  persona-purple: "#5c2e91"
+  persona-orange: "#b0470b"
+  persona-green: "#407005"
+  persona-indigo: "#3b55d6"
+  dark-page: "#141414"
+  dark-card: "#292929"
+  dark-header: "#1f1f1f"
+  dark-ink: "#ffffff"
+  dark-ink-muted: "#adadad"
+  dark-blue: "#479ef5"
   sky: "#12172e"
+  logo: "#0f6cbd"
+  dark-logo: "#479ef5"
+  logo-ring: "#5aa8f0"
   galaxy-gold: "#f2c35b"
 typography:
   display:
-    fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontFamily: "Segoe UI, -apple-system, system-ui, Roboto, Helvetica Neue, sans-serif"
     fontSize: "clamp(1.75rem, 2.4vw + 1rem, 2.375rem)"
     fontWeight: 600
     lineHeight: 1.2
     letterSpacing: "-0.015em"
   headline:
-    fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontFamily: "Segoe UI, -apple-system, system-ui, Roboto, Helvetica Neue, sans-serif"
     fontSize: "1.75rem"
     fontWeight: 600
     lineHeight: 1.2
   title:
-    fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontFamily: "Segoe UI, -apple-system, system-ui, Roboto, Helvetica Neue, sans-serif"
     fontSize: "1.25rem"
     fontWeight: 600
     lineHeight: 1.3
   body:
-    fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontFamily: "Segoe UI, -apple-system, system-ui, Roboto, Helvetica Neue, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.5
   label:
-    fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontFamily: "Segoe UI, -apple-system, system-ui, Roboto, Helvetica Neue, sans-serif"
     fontSize: "0.875rem"
     fontWeight: 400
     lineHeight: 1.5
@@ -62,8 +67,9 @@ typography:
     fontWeight: 600
     lineHeight: 1
 rounded:
-  md: "10px"
-  box: "14px"
+  control: "4px"
+  card: "8px"
+  pill: "999px"
 spacing:
   sm: "8px"
   md: "16px"
@@ -71,29 +77,32 @@ spacing:
   xl: "40px"
 components:
   button-primary:
-    backgroundColor: "{colors.gold}"
-    textColor: "{colors.on-gold}"
-    rounded: "{rounded.md}"
-    padding: "0 16px"
+    backgroundColor: "{colors.outlook-blue}"
+    textColor: "{colors.card-white}"
+    rounded: "{rounded.control}"
+    padding: "0 20px"
     height: "44px"
   button-primary-hover:
-    backgroundColor: "{colors.gold-strong}"
+    backgroundColor: "{colors.outlook-blue-deep}"
   button-quiet:
-    textColor: "{colors.cobalt}"
-    rounded: "{rounded.md}"
-    padding: "0 16px"
+    textColor: "{colors.outlook-blue}"
+    rounded: "{rounded.control}"
+    padding: "0 20px"
     height: "44px"
-  idea-box:
-    backgroundColor: "{colors.tile-white}"
-    rounded: "{rounded.box}"
-    padding: "16px"
-  rail:
-    backgroundColor: "{colors.indigo-rail}"
-    textColor: "{colors.tile-white}"
+  header:
+    backgroundColor: "{colors.outlook-blue}"
+    textColor: "{colors.card-white}"
+  tab-pill-current:
+    backgroundColor: "{colors.card-white}"
+    textColor: "{colors.outlook-blue}"
+    rounded: "{rounded.pill}"
+  card:
+    backgroundColor: "{colors.card-white}"
+    rounded: "{rounded.card}"
   input:
-    backgroundColor: "{colors.tile-white}"
+    backgroundColor: "{colors.card-white}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.md}"
+    rounded: "{rounded.card}"
     height: "44px"
 ---
 
@@ -101,111 +110,100 @@ components:
 
 ## Overview
 
-**Creative North Star: "Zellige and gold"**
+**Creative North Star: "Your inbox for ideas"**
 
-Every app is one tile of the same pattern: its own colours, one shared geometry. Madar is where employees turn an idea into an app, and every app is built the same way. The interface says so with one motif, the eight-pointed khatam star of the logo, which fills point by point as an app moves through its five stages: idea, questions, build, test, production.
+The owner asked for Madar to look like the Outlook app: the Microsoft 365 tool every employee opens each morning. A blue header edge to edge, pill tabs with the current one white, white rows that each start with a coloured initials avatar, Fluent's small-cornered buttons, and a charcoal dark mode. Each person chooses a light, dark or system theme; every colour is defined once with both values.
 
-It is a working tool first. A person should know where everything is before noticing the world, which enters through four things only: the indigo shell, golden actions, hairline-ruled lists, and the star. The galaxy that forms on the sign-in page is the one authored moment. Each person chooses a light, dark or system theme; every colour is defined once with both values.
-
-The owner rejected mauve and asked for golden buttons and a dark theme alongside the light one.
+Madar keeps two things of its own: the logo, a round robot whose orbit crosses its face as a grin, with a moon on the orbit and a spark on its antenna (one idea, flat and rounded), and the sign-in sky, where that robot flies after the pointer among the stars. Each app's stage (idea, questions, build, test, production) is shown with a standard icon from the same set as every other icon.
 
 **Key Characteristics:**
-- An indigo shell, the same in both themes: the top bar and the workspace rail.
-- Gold for actions and for the star, nothing else.
-- Lists as hairline-ruled rows, not stacks of cards.
-- The khatam star as the only motif.
+- A blue header in light, charcoal in dark, with white text.
+- Pill tabs; the current one white with blue text.
+- Rows led by a round initials avatar in a persona colour.
+- Blue actions with 4px corners; cards with 8px corners and Fluent's low shadow.
 
 ## Colors
 
-Restrained: a cool lime-wash ground, tile-white surfaces, an indigo shell, gold actions, terracotta as the one second accent. Each token pairs a light and a dark value through `light-dark()`.
+Outlook's: neutral greys and white, one blue for the header and every action. Each token pairs a light and a dark value through `light-dark()`.
 
 ### Primary
-- **Saffron Gold** (gold; night-gold in dark): every primary action button, the Start of the idea box, and the filled points of the star. Its text is the near-black on-gold.
-- **Zellige Indigo** (indigo-rail; night-rail in dark): the top bar and the workspace rail, in both themes, and the core of the star.
+- **Outlook Blue** (outlook-blue; dark-blue in dark): the header bar, primary buttons, links, quiet buttons, focus rings, selection, the person's chat messages and the stage icons.
 
 ### Secondary
-- **Cobalt Glaze** (cobalt; night-cobalt in dark): links, quiet buttons, icons, focus rings, and the person's own chat messages.
-
-### Tertiary
-- **Terracotta** (terracotta): the core of the star once an app is in production, and agent icons.
+- **Persona colours** (persona-gold to persona-indigo): one per project for its initials avatar, chosen from the name so it never changes; dark enough for white initials at 4.5:1 in both themes.
+- **Live Green** and **Agent Amber**: the Live status chip and the agent badge.
 
 ### Neutral
-- **Lime Wash** (lime-wash; night-ground): the page ground.
-- **Tile White** (tile-white; night-tile): surfaces: the idea box, panels, tables, inputs.
-- **Ink** (ink; night-ink) and **Muted Ink** (ink-muted; night-ink-muted): text, at 4.5:1 or more on every surface.
-- **Hairline** (hairline; night-hairline): rules between rows and around surfaces. **Control Edge** (control-edge): input borders at 3:1.
+- **Neutral Grey** (neutral-grey; dark-page): the page.
+- **Card White** (card-white; dark-card): cards, panels, the folder pane, inputs.
+- **Ink** and **Muted Ink**: text, at 4.5:1 or more on every surface.
+- **Hairline** and **Control Edge**: rules, and input borders at 3:1.
 
 ### Named Rules
-**The Gold Is Earned Rule.** Gold marks what the person does next and how far an app has come: action buttons and the star. Never text, never decoration, never a background region.
+**The One Blue Rule.** The header and everything you can act on share one blue; nothing decorative is blue.
 
-**The Same Shell Rule.** The indigo top bar and rail do not change with the theme; only the work area does.
+**The Gold Belongs To The Galaxy Rule.** Gold appears in the sign-in galaxy only. The logo is Outlook blue, white on the header.
 
 ## Typography
 
-**Body Font:** the device's system font (system-ui, Segoe UI, Roboto).
+**Body Font:** Segoe UI, with the device's interface font as fallback.
 **Wordmark:** Reem Kufi, only in the Madar wordmark.
 
-**Character:** a working tool's voice: the system face at a clear scale, with one larger, tighter line for the home question.
-
 ### Hierarchy
-- **Display** (600, clamp 1.75rem to 2.375rem, 1.2, -0.015em): the home question, "What should we build, <name>?", centred.
-- **Headline** (600, 1.75rem, 1.2): page titles.
-- **Title** (600, 1.25rem, 1.3): section titles, led by an icon in cobalt.
-- **Body** (400, 1rem, 1.5): everything read; paragraphs avoid a lone last word (`text-wrap: pretty`).
-- **Label** (400, 0.875rem): hints, dates, captions, stage names.
+- **Display** (600, clamp 1.75rem to 2.375rem): the home question, centred.
+- **Headline** (600, 1.75rem): page titles.
+- **Title** (600, 1.25rem): section titles.
+- **Body** (400, 1rem, 1.5): everything read; row titles in 600.
+- **Label** (400, 0.875rem): hints, dates, counts.
 
 ## Layout
 
-Mobile first. The workspace is the indigo rail and a work area; from 60rem the rail sits on the left at 15rem, below that it scrolls across the top. The home block is centred at 56rem: the question, the idea box, then the five-stage strip. The project panel sits beside the lists from 80rem and is a drawer with a backdrop below that. The builder puts the chat beside the preview from 60rem and switches between them on a phone.
-
-Spacing is one eight-point scale (8, 16, 24, 40px), the same grid as the star's geometry. Groups are tight (8px), sections generous (40px).
+Mobile first. On a phone, the blue header continues into a strip of section pills, like Outlook's Prioritaire and Autres. From 60rem each person chooses: a flat 16rem folder pane on the left (the default), or the same pill strip under the header as a top menu. The home block is centred at 56rem. The project panel sits beside the lists from 80rem and is a drawer with a backdrop below that. Spacing is one scale: 8, 16, 24, 40px.
 
 ## Elevation & Depth
 
-Light theme: surfaces lift with one soft shadow (`0 1px 2px rgb(28 42 82 / 6%), 0 10px 28px rgb(28 42 82 / 8%)`) on the idea box and panels only. Dark theme: depth comes from the surface colours, with a one-pixel edge (`0 1px 0 rgb(0 0 0 / 40%)`) instead of a cast shadow. Lists and tables carry no shadow.
-
-**The Flat Lists Rule.** Rows are separated by hairlines, never lifted.
+Fluent's low elevation for cards and panels: `0 0 2px rgb(0 0 0 / 12%), 0 1px 2px rgb(0 0 0 / 14%)`, doubled in opacity in the dark theme. The header and folder pane are flat.
 
 ## Shapes
 
-Gently rounded controls and surfaces (10px); the idea box is a touch softer (14px). Stage stars, avatars and switch thumbs are the only round or star shapes.
+Buttons and the folder pane's items have 4px corners; cards and inputs 8px; tabs, language choices and segmented choices are pills; colour swatches are round; avatars and icon buttons are round.
 
 ## Components
 
 ### Buttons
-- **Primary:** gold with near-black text, 44px tall, 10px radius, bold; the darker gold on hover; a 3px cobalt focus ring.
-- **Quiet:** cobalt text on no background, the selected wash on hover.
-- **Disabled:** 60% opacity.
+- **Primary:** Outlook blue, white text, 4px corners, 44px tall, bold; deeper blue on hover.
+- **Quiet:** blue text, no background; a pale blue wash on hover.
+
+### Header
+Blue (charcoal in dark), white text: the wordmark; for administrators, Workspace and Administration as pill tabs, the current one white with blue text; then the person's avatar and name, which open the account menu.
+
+### Account Menu
+A white popover under the avatar, as in Microsoft 365: the person's name and email, Preferences, then Sign out. It closes on Escape or a click outside.
+
+### Preferences
+A page saved on the device at once. Language: English, Français, Español, العربية or 中文, each written in itself; Arabic turns the whole interface right to left. Theme: Light, Dark or System, as choice cards with a miniature of their result. Colour: eight round swatches, as in Outlook (blue, indigo, purple, pink, orange, green, teal, graphite); the header, buttons, links, selection and logo take it, and the dark theme keeps its charcoal header. Layout (wider screens only): the left sidebar or the top menu. The sign-in page has no controls but Sign in.
+
+### Folder Pane and Section Pills
+From 60rem: a flat white pane, icon, label and count per section, the current one on a pale blue wash in blue. On a phone: pills on the blue strip, the current one white with blue text, counts on a darker blue chip.
+
+### Rows, Lists and Tables
+White cards of ruled rows. Each row starts with a 40px round initials avatar in the project's persona colour; an agent's avatar wears a small robot badge.
 
 ### Idea Box
-Tile-white, 14px radius, soft shadow; its border turns gold while it has focus. A borderless 1.125rem textarea, then the App/Agent segmented choice on a tinted well, a one-line hint, and the golden Start at the right edge.
+A white card: a borderless 1.125rem textarea, the App/Agent pill choice, a one-line hint, and the blue Start button; its edge turns blue while it has focus.
 
-### Inputs / Fields
-Tile-white, control-edge border (3:1), 10px radius, 44px tall; the border turns cobalt on hover.
-
-### Navigation
-The top bar is indigo in both themes: wordmark, the administrator's menu, the theme switch, the person, quiet Sign out. The workspace rail continues it below: muted labels, the current item white on a lighter indigo marker that slides between items.
-
-### Theme Switch
-Three choices, Light, Dark and System, as a segmented control with icons; on a phone the icons alone, with the names kept for screen readers. The choice is kept on the device; System follows it.
-
-### Stage Star
-The khatam star: eight gold-outlined points around an indigo core. It fills one, two, four, six and eight points for idea, questions, build, test and production, each point easing in with a 40ms stagger; in production the core turns terracotta. It leads every app row and the status badge, with a text label beside it.
-
-### Lists and Tables
-Hairline-ruled rows on the ground; tables keep a thin frame on a tile surface and become stacked cards of facts below 44rem.
+### Stage Icons
+Standard Lucide icons, the same set as every other icon: a lightbulb for idea, a question bubble for questions, a hammer for build, a flask for test, a rocket for production. Blue, and green in production; always paired with their word.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** use gold (gold, night-gold) only for primary actions and the star.
-- **Do** pair the star with words: a stage is never shown by the star alone.
-- **Do** define every new colour once with `light-dark()`, and check it at 4.5:1 for text and 3:1 for control edges in both themes.
-- **Do** keep the galaxy on the sign-in page, and in the optional galaxy view, with its golden core.
+- **Do** keep the header blue (charcoal in dark) and the current tab a white pill.
+- **Do** start every project row with its initials avatar.
+- **Do** define every new colour once with `light-dark()` and check it in both themes.
 
 ### Don't:
 - **Don't** use mauve, purple gradients or gradient text.
-- **Don't** spread the zellige pattern beyond the star and the sign-in galaxy.
-- **Don't** fake material: no bevels, embossing or glazed edges in CSS.
-- **Don't** box each list item in its own card.
+- **Don't** use gold outside the sign-in galaxy.
+- **Don't** use pill shapes for action buttons; actions have 4px corners, tabs are pills.
 - **Don't** make anything reachable only through the galaxy.

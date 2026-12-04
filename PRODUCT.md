@@ -35,7 +35,7 @@ A software factory that looks like a chat-and-preview builder but gives every ap
 - Build by chatting with an agent beside a live preview, with the code, board and pipelines of the app one click away. No technical setup.
 - Administrators configure the Azure subscription and the Azure DevOps organization in an administration panel. Every change is kept with its author.
 - People see only their own projects and those a colleague shared with them. The owner decides who.
-- After sign-in, people land on their workspace: my dashboard, in progress, live, my projects, favorites, and shared with me.
+- After sign-in, people land on their **Workspace**: its home, in progress, live, my projects, favorites, and shared with me. Making an app or an agent happens in the **Studio**: the conversation, the live preview, the code, the board and the pipelines of one project.
 - See the repository, board and pipeline.
 - Apps deploy to test when their owner decides. Madar itself is delivered to production on every merge.
 - From idea to pull request: a spec, then one Azure Boards ticket per task, implemented one by one, each with a pull request that closes its ticket.
@@ -44,8 +44,9 @@ A software factory that looks like a chat-and-preview builder but gives every ap
 
 ## Brand Commitments
 
-- The name Madar means *orbit* in Arabic. The logo is a star with a satellite on its orbit.
-- The interface is a working tool in the "Zellige and gold" world, chosen by the owner: no mauve, light, dark and system themes chosen by each person, golden buttons, and the logo's eight-pointed star as the one motif.
+- The name Madar means *orbit* in Arabic. The logo is a round robot, the AI that builds the apps, whose orbit crosses its face as a grin: flat and rounded, like the marks of the developer tools employees already know.
+- The interface looks like the Outlook app, as the owner asked: a blue header, pill tabs, rows led by initials avatars, Fluent buttons, with light, dark and system themes and eight colours chosen by each person. Gold stays in the sign-in sky.
+- Madar speaks English, French, Spanish, Arabic (right to left) and Chinese; each person chooses on the Preferences page, and the device language is the default. What people and the AI write is shown as written.
 - The galaxy stays as the sign-in moment and as an optional view; nothing is reachable only through it.
 - The owner rejected green and mauve.
 

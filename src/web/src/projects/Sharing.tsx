@@ -4,12 +4,14 @@ import { type FormEvent, useState } from "react";
 import { Avatar } from "../app/Avatar";
 import { request } from "../app/api";
 import { getAccessToken } from "../app/auth";
+import { text, useText } from "../i18n";
 import { toast } from "../ui/Toasts";
 import type { Share } from "./types";
 
 type Props = { projectId: string; projectName: string };
 
 export function Sharing({ projectId, projectName }: Props) {
+  const t = useText();
   const [email, setEmail] = useState("");
   const queryClient = useQueryClient();
   const path = `/api/projects/${projectId}/shares`;
@@ -25,7 +27,7 @@ export function Sharing({ projectId, projectName }: Props) {
       request<Share>(path, getAccessToken, { method: "POST", body: { email: address } }),
     onSuccess: (person) => {
       setEmail("");
-      toast(`${person.name} can now see ${projectName}.`);
+      toast(text().sharing.added(person.name, projectName));
       return refresh();
     },
   });
@@ -35,8 +37,8 @@ export function Sharing({ projectId, projectName }: Props) {
         method: "DELETE",
       }),
     onSuccess: (_, person) => {
-      toast(`${person.name} no longer sees ${projectName}.`, {
-        action: { label: "Undo", run: () => add.mutate(person.email) },
+      toast(text().sharing.removed(person.name, projectName), {
+        action: { label: text().common.undo, run: () => add.mutate(person.email) },
       });
       return refresh();
     },
@@ -51,10 +53,10 @@ export function Sharing({ projectId, projectName }: Props) {
     <section className="sharing">
       <h3>
         <Users aria-hidden="true" />
-        Shared with
+        {t.sharing.title}
       </h3>
-      {shares.isPending && <p>Loading people…</p>}
-      {shares.data?.length === 0 && <p className="muted">Only you can see this project.</p>}
+      {shares.isPending && <p>{t.sharing.loading}</p>}
+      {shares.data?.length === 0 && <p className="muted">{t.sharing.onlyYou}</p>}
       <ul className="people">
         {shares.data?.map((person) => (
           <li key={person.userId}>
@@ -66,8 +68,8 @@ export function Sharing({ projectId, projectName }: Props) {
             <button
               type="button"
               className="icon-button"
-              title="Stop sharing"
-              aria-label={`Stop sharing with ${person.name}`}
+              title={t.sharing.stop}
+              aria-label={t.sharing.stopWith(person.name)}
               disabled={remove.isPending}
               onClick={() => remove.mutate(person)}
             >
@@ -77,23 +79,23 @@ export function Sharing({ projectId, projectName }: Props) {
         ))}
       </ul>
       <form className="share-form" onSubmit={submit}>
-        <label htmlFor="share-email">Share with a colleague</label>
+        <label htmlFor="share-email">{t.sharing.label}</label>
         <input
           id="share-email"
           type="email"
           required
           value={email}
-          placeholder="name@company.com"
+          placeholder={t.sharing.placeholder}
           autoComplete="off"
           aria-describedby="share-help"
           onChange={(event) => setEmail(event.target.value)}
         />
         <p id="share-help" className="muted field-help">
-          They see the project in their workspace. They must have signed in to Madar once.
+          {t.sharing.help}
         </p>
         <button type="submit" className="button" disabled={add.isPending}>
           <UserPlus aria-hidden="true" />
-          Share
+          {t.sharing.share}
         </button>
       </form>
       {[shares.error, add.error, remove.error].map(

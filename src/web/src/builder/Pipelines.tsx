@@ -1,24 +1,21 @@
 import { CircleCheck, CircleX, ExternalLink, LoaderCircle, Workflow } from "lucide-react";
+import { useText } from "../i18n";
 import { Empty } from "../ui/Empty";
 import { runState, when } from "../ui/format";
 import { Skeleton } from "../ui/Skeleton";
 import type { Builder, PipelineRun } from "./types";
 import { useView } from "./useBuilder";
 
-/** Every pipeline run, for administrators. Deploying happens from the builder's header. */
+/** Every pipeline run, for administrators. Deploying happens from the studio's header. */
 export function Pipelines({ builder }: { builder: Builder }) {
+  const t = useText();
   const runs = useView<PipelineRun[]>(builder.id, "pipelines", !builder.isLocal);
 
   if (builder.isLocal) {
-    return (
-      <Empty
-        icon={Workflow}
-        text="Pipelines and deployment need Azure DevOps. This project is in a local folder, so nothing runs or deploys."
-      />
-    );
+    return <Empty icon={Workflow} text={t.pipelines.local} />;
   }
   if (runs.isPending) {
-    return <Skeleton label="Loading the pipelines" />;
+    return <Skeleton label={t.pipelines.loading} />;
   }
   if (runs.isError) {
     return (
@@ -28,7 +25,7 @@ export function Pipelines({ builder }: { builder: Builder }) {
     );
   }
   if (runs.data.length === 0) {
-    return <Empty icon={Workflow} text="No pipeline has run yet." />;
+    return <Empty icon={Workflow} text={t.pipelines.empty} />;
   }
 
   return (
@@ -38,7 +35,7 @@ export function Pipelines({ builder }: { builder: Builder }) {
           <RunIcon status={run.status} />
           <span className="person">
             <strong>
-              {run.name === builder.slug ? "Build" : "Deployment"} {run.version}
+              {run.name === builder.slug ? t.pipelines.build : t.pipelines.deployment} {run.version}
             </strong>
             <span className="muted">
               {runState(run.status)}, <time dateTime={run.startedAt}>{when(run.startedAt)}</time> ·{" "}
@@ -51,7 +48,7 @@ export function Pipelines({ builder }: { builder: Builder }) {
               href={run.url}
               target="_blank"
               rel="noreferrer"
-              aria-label={`Open ${run.name} ${run.version} in Azure DevOps`}
+              aria-label={t.pipelines.open(run.name, run.version)}
             >
               <ExternalLink aria-hidden="true" />
             </a>

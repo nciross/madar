@@ -4,7 +4,7 @@
 
 *Madar* (مدار) means *orbit* in Arabic: every app turns around the same center.
 
-![The builder: a conversation with the AI on the left, and the app it builds running in a live preview on the right](docs/screenshots/builder-preview.png)
+![The studio: a conversation with the AI on the left, and the app it builds running in a live preview on the right](docs/screenshots/builder-preview.png)
 <sub>Sample data from a local run.</sub>
 
 ## The idea
@@ -39,9 +39,9 @@ These screenshots come from a local run with sample projects, people and convers
 
 | | |
 |---|---|
-| ![Sign-in page with the Madar galaxy](docs/screenshots/sign-in.png) | ![Workspace home: the idea box with App or Agent and a golden Start, then the apps to continue, each with its stage star](docs/screenshots/workspace.png) |
+| ![Sign-in page: the Madar robot flying among the stars, following the pointer](docs/screenshots/sign-in.png) | ![Workspace home: the idea box with App or Agent and a Start button, then the apps to continue, each with its initials avatar](docs/screenshots/workspace.png) |
 | **Sign in** with the company account | **Home**: describe an idea, then continue building |
-| ![Builder board in the dark theme: the AI's plan as Azure Boards work items, to do, doing and done](docs/screenshots/builder-board.png) | ![Project panel: details, status and the colleagues it is shared with](docs/screenshots/project-sharing.png) |
+| ![Studio board in the dark theme: the AI's plan as Azure Boards work items, to do, doing and done](docs/screenshots/builder-board.png) | ![Project panel: details, status and the colleagues it is shared with](docs/screenshots/project-sharing.png) |
 | **Board**: the AI's plan, one Azure Boards work item per task | **Sharing**: only the owner decides who can see a project |
 
 <p align="center"><img src="docs/screenshots/workspace-phone.png" width="300" alt="The workspace on a phone, with the project list as cards"><br><em>Mobile first: the same workspace on a phone</em></p>
