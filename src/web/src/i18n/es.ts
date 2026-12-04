@@ -23,10 +23,8 @@ export const es: Messages = {
   account: {
     menu: (name) => `Cuenta y preferencias${name ? `: ${name}` : ""}`,
     preferences: "Preferencias",
-    preferencesHint: "Diseño, color, tema e idioma",
     signOut: "Cerrar sesión",
     help: "Ayuda",
-    helpHint: "Cómo funciona Madar",
   },
   welcome: {
     title: "Convierte una idea en una aplicación",
@@ -43,9 +41,6 @@ export const es: Messages = {
     light: "Claro",
     dark: "Oscuro",
     system: "Sistema",
-    lightHint: "Siempre claro.",
-    darkHint: "Siempre oscuro.",
-    systemHint: "Sigue a tu dispositivo.",
     named: (theme) => `Tema ${theme.toLowerCase()}`,
   },
   preferences: {
@@ -54,9 +49,7 @@ export const es: Messages = {
     layout: "Diseño",
     layoutPhone: "En un teléfono, las secciones siempre aparecen como pestañas bajo el encabezado.",
     sidebar: "Barra lateral",
-    sidebarHint: "Las secciones en un panel junto a tu trabajo.",
     top: "Menú superior",
-    topHint: "Las secciones como pestañas bajo el encabezado, más espacio para las listas.",
     colour: "Color",
     colourHint: "El encabezado, los botones y los enlaces toman este color.",
     colours: {

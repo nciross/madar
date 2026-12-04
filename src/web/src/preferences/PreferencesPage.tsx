@@ -16,7 +16,11 @@ const themes = [
   { value: "system", icon: Monitor },
 ] as const;
 
-/** Each person's choices for how Madar looks and speaks, kept on this device. */
+/**
+ * Each person's choices for how Madar looks and speaks, kept on this device. One row per
+ * setting, as in the settings of Windows or Outlook: its name and what it does on the left, the
+ * choices on the right.
+ */
 export function PreferencesPage() {
   const t = useText();
   const language = useLanguage();
@@ -26,14 +30,12 @@ export function PreferencesPage() {
 
   return (
     <main className="page preferences">
-      <h1>{t.preferences.title}</h1>
-      <p className="muted preferences-saved">{t.preferences.saved}</p>
+      <header className="preferences-header">
+        <h1>{t.preferences.title}</h1>
+        <p className="muted">{t.preferences.saved}</p>
+      </header>
 
-      <fieldset className="choices pref-language">
-        <legend>
-          <h2>{t.preferences.language}</h2>
-        </legend>
-        <p className="muted">{t.preferences.languageHint}</p>
+      <Setting id="pref-language" title={t.preferences.language} hint={t.preferences.languageHint}>
         <div className="language-grid">
           {languages.map((choice) => (
             <button
@@ -49,18 +51,14 @@ export function PreferencesPage() {
             </button>
           ))}
         </div>
-      </fieldset>
+      </Setting>
 
-      <fieldset className="choices pref-theme">
-        <legend>
-          <h2>{t.theme.label}</h2>
-        </legend>
+      <Setting id="pref-theme" title={t.theme.label}>
         <div className="choice-grid">
           {themes.map((choice) => (
             <Choice
               key={choice.value}
               label={t.theme[choice.value]}
-              hint={t.theme[`${choice.value}Hint`]}
               icon={<choice.icon aria-hidden="true" />}
               chosen={theme === choice.value}
               preview={<span className={`preview-shape theme-${choice.value}`} />}
@@ -71,13 +69,9 @@ export function PreferencesPage() {
             />
           ))}
         </div>
-      </fieldset>
+      </Setting>
 
-      <fieldset className="choices pref-colour">
-        <legend>
-          <h2>{t.preferences.colour}</h2>
-        </legend>
-        <p className="muted">{t.preferences.colourHint}</p>
+      <Setting id="pref-colour" title={t.preferences.colour} hint={t.preferences.colourHint}>
         <div className="swatches">
           {accents.map((choice) => (
             <button
@@ -97,20 +91,20 @@ export function PreferencesPage() {
             </button>
           ))}
         </div>
-      </fieldset>
+      </Setting>
 
       {/* Only wider screens have the choice; a phone always shows sections as tabs. */}
-      <fieldset className="choices layout-choices pref-layout">
-        <legend>
-          <h2>{t.preferences.layout}</h2>
-        </legend>
-        <p className="muted">{t.preferences.layoutPhone}</p>
+      <Setting
+        id="pref-layout"
+        title={t.preferences.layout}
+        hint={t.preferences.layoutPhone}
+        className="layout-choices"
+      >
         <div className="choice-grid">
           {layouts.map((choice) => (
             <Choice
               key={choice.value}
               label={t.preferences[choice.value]}
-              hint={t.preferences[`${choice.value}Hint`]}
               icon={<choice.icon aria-hidden="true" />}
               chosen={layout === choice.value}
               preview={<span className={`preview-shape layout-${choice.value}`} />}
@@ -121,21 +115,43 @@ export function PreferencesPage() {
             />
           ))}
         </div>
-      </fieldset>
+      </Setting>
     </main>
+  );
+}
+
+type SettingProps = {
+  id: string;
+  title: string;
+  hint?: string;
+  className?: string;
+  children: ReactNode;
+};
+
+/** One setting: its name and what it does, then its choices, grouped under that name. */
+function Setting({ id, title, hint, className, children }: SettingProps) {
+  return (
+    <section className={["setting", className].filter(Boolean).join(" ")} aria-labelledby={id}>
+      <div className="setting-label">
+        <h2 id={id}>{title}</h2>
+        {hint && <p className="muted">{hint}</p>}
+      </div>
+      <fieldset className="setting-control" aria-labelledby={id}>
+        {children}
+      </fieldset>
+    </section>
   );
 }
 
 type ChoiceProps = {
   label: string;
-  hint: string;
   icon: ReactNode;
   chosen: boolean;
   preview: ReactNode;
   onChoose: () => void;
 };
 
-function Choice({ label, hint, icon, chosen, preview, onChoose }: ChoiceProps) {
+function Choice({ label, icon, chosen, preview, onChoose }: ChoiceProps) {
   return (
     <button type="button" className="choice" aria-pressed={chosen} onClick={onChoose}>
       <span className="choice-preview" aria-hidden="true">
@@ -146,7 +162,6 @@ function Choice({ label, hint, icon, chosen, preview, onChoose }: ChoiceProps) {
         {label}
         {chosen && <Check className="choice-check" aria-hidden="true" />}
       </span>
-      <span className="muted choice-hint">{hint}</span>
     </button>
   );
 }

@@ -25,10 +25,8 @@ export const en = {
   account: {
     menu: (name: string | undefined) => `Account and preferences${name ? `: ${name}` : ""}`,
     preferences: "Preferences",
-    preferencesHint: "Layout, colour, theme and language",
     signOut: "Sign out",
     help: "Help",
-    helpHint: "How Madar works",
   },
   welcome: {
     title: "Turn an idea into an app",
@@ -44,9 +42,6 @@ export const en = {
     light: "Light",
     dark: "Dark",
     system: "System",
-    lightHint: "Always light.",
-    darkHint: "Always dark.",
-    systemHint: "Follows your device.",
     named: (theme: string) => `${theme} theme`,
   },
   preferences: {
@@ -55,9 +50,7 @@ export const en = {
     layout: "Layout",
     layoutPhone: "On a phone, sections always show as tabs under the header.",
     sidebar: "Left sidebar",
-    sidebarHint: "Sections in a pane beside your work.",
     top: "Top menu",
-    topHint: "Sections as tabs under the header, more room for lists.",
     colour: "Colour",
     colourHint: "The header, buttons and links take this colour.",
     colours: {
