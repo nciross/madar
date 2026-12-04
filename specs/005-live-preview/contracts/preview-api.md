@@ -4,38 +4,39 @@ All `/api` routes require sign-in and answer 404 for a project the person may no
 
 ## Madar API
 
-### `GET /api/projects/{id}/preview/version`
+### `GET /api/projects/{id}/builder/preview/version`
 
 Light, read from the database only. Polled by the studio.
 
 ```json
 {
-  "commit": "9f1c…",
   "source": "task",
   "branch": "task/412-add-booking-form",
+  "commit": "9f1c…",
+  "running": true,
   "saved": { "commit": "4a2e…", "state": "Ready" },
-  "server": { "state": "Ready", "commit": "4a2e…" },
-  "running": true
+  "server": { "state": "Ready", "commit": "4a2e…", "position": null, "error": null }
 }
 ```
 
-- `source`: `task` while a task branch is being written, else `main`.
-- `saved`: the latest merged `PreviewVersion`, or null.
-- `server`: the project's `PreviewSession`, or null (Phase C).
+- `source`: `task` while a task branch is being written, else `main`; `commit` is null for `main`.
+- `running`: a run is queued or running (the studio then asks every second).
+- `saved`: the latest merged `PreviewVersion`, or null (added with T015).
+- `server`: the project's `PreviewSession`, or null when no sandbox pool is configured (Phase C).
 
-### `GET /api/projects/{id}/preview?commit={sha}`
+### `GET /api/projects/{id}/builder/preview?commit={sha}`
 
 Unchanged shape (the `src/web/src` sources). New optional `commit`: reads that commit, which must be the run's `PreviewCommit` or a `PreviewVersion` of the project; any other value answers 404.
 
-### `GET /api/projects/{id}/preview/saved`
+### `GET /api/projects/{id}/builder/preview/saved`
 
 The screens bundle of the latest `Ready` merged version, `application/javascript`, cacheable by commit (`ETag` = commit). 404 when there is none.
 
-### `GET /api/projects/{id}/picture`
+### `GET /api/projects/{id}/builder/picture`
 
 The picture of the latest `Ready` merged version, `image/png`, `ETag` = commit. 404 when there is none.
 
-### `POST /api/projects/{id}/preview/server` (Phase C)
+### `POST /api/projects/{id}/builder/preview/server` (Phase C)
 
 Starts or joins the project's session for the latest version and issues a ticket for the caller.
 

@@ -16,7 +16,7 @@
 
 ## Phase B — opening at once (US2)
 
-1. With Azure DevOps, merge one task of an app. Expected: the pipeline run has a `preview` artifact with `screens.js` and `picture.png`; within a minute `GET /api/projects/{id}/preview/version` shows `saved.state = Ready`.
+1. With Azure DevOps, merge one task of an app. Expected: the pipeline run has a `preview` artifact with `screens.js` and `picture.png`; within a minute `GET /api/projects/{id}/builder/preview/version` shows `saved.state = Ready`.
 2. Reload the studio. Expected: screens within 1 second, before any bundling.
 3. Open the workspace. Expected: the app's card shows its picture; an app with no version keeps its logo.
 

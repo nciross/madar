@@ -1,4 +1,5 @@
 using Madar.Application.Building;
+using Madar.Application.Previews;
 using Mediator;
 using Microsoft.AspNetCore.Http.HttpResults;
 
@@ -24,6 +25,8 @@ internal static class BuilderEndpoints
 
         group.MapGet("/preview", (Guid id, ISender sender, CancellationToken cancellationToken) =>
             Found(sender.Send(new GetPreviewQuery(id), cancellationToken)));
+        group.MapGet("/preview/version", (Guid id, ISender sender, CancellationToken cancellationToken) =>
+            Found(sender.Send(new GetPreviewVersionQuery(id), cancellationToken)));
         group.MapGet("/files", (Guid id, ISender sender, CancellationToken cancellationToken) =>
             Found(sender.Send(new ListFilesQuery(id), cancellationToken)));
         group.MapGet("/file", (Guid id, string path, ISender sender, CancellationToken cancellationToken) =>
