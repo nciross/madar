@@ -682,7 +682,8 @@ a.button {
   background: var(--color-surface);
 }
 
-/* Editor tabs: the open one joins the page, with the accent's line on top. */
+/* Editor tabs: the open one joins the page, with the accent's line on top. Direct links only:
+   the delivery actions at the end of the strip keep their own look. */
 .editor-tabs {
   display: flex;
   align-items: stretch;
@@ -693,7 +694,7 @@ a.button {
   scrollbar-width: thin;
 }
 
-.editor-tabs a {
+.editor-tabs > a {
   position: relative;
   display: inline-flex;
   flex: none;
@@ -707,19 +708,19 @@ a.button {
   text-decoration: none;
 }
 
-.editor-tabs a:hover {
+.editor-tabs > a:hover {
   background: var(--color-raised);
   color: var(--color-text);
 }
 
-.editor-tabs a[aria-current="page"] {
+.editor-tabs > a[aria-current="page"] {
   margin-bottom: -1px;
   background: var(--color-surface);
   color: var(--color-text);
   font-weight: 600;
 }
 
-.editor-tabs a[aria-current="page"]::before {
+.editor-tabs > a[aria-current="page"]::before {
   content: "";
   position: absolute;
   inset: 0 0 auto;

@@ -996,6 +996,11 @@
   overflow: visible;
 }
 
+/* Right to left the owner stands on the right: the links are drawn mirrored to match. */
+:root[dir="rtl"] .graph-links {
+  scale: -1 1;
+}
+
 .graph-link {
   fill: none;
   stroke: var(--color-primary);
