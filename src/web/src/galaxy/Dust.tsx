@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { stillness } from "../ui/Accessibility";
 import { armAngle } from "./layout";
 
 const GRAINS = 3200;
@@ -34,7 +35,7 @@ export function Dust() {
       };
     });
 
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const still = stillness();
     let frame = 0;
     let started: number | undefined;
 

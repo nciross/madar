@@ -1,0 +1,90 @@
+/*
+ * The first screen, before the app's code arrives: Madar's robot in the middle of the page, its
+ * golden sun going round the orbit, over a slim bar that runs while loading. A file of its own,
+ * loaded first, because the content security policy allows no inline style. The app's loader uses
+ * the same classes, so the screen does not jump when the code takes over.
+ */
+html,
+body {
+  margin: 0;
+}
+
+.boot {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 28px;
+  background: #ffffff;
+}
+
+:root[data-theme="dark"] .boot {
+  background: #141414;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .boot {
+    background: #141414;
+  }
+}
+
+.boot-mark {
+  width: 88px;
+  height: 88px;
+  overflow: visible;
+  animation: boot-bob 1.6s ease-in-out infinite;
+}
+
+.boot-bar {
+  position: relative;
+  width: 132px;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: rgb(15 108 189 / 16%);
+}
+
+.boot-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40%;
+  border-radius: inherit;
+  background: var(--color-primary, #0f6cbd);
+  animation: boot-run 1.3s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes boot-run {
+  from {
+    translate: -100% 0;
+  }
+
+  to {
+    translate: 250% 0;
+  }
+}
+
+@keyframes boot-bob {
+  50% {
+    translate: 0 -5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boot-mark,
+  .boot-bar::after {
+    animation: none;
+  }
+
+  .boot-bar::after {
+    width: 100%;
+    opacity: 0.5;
+  }
+}
+
+:root[data-motion="reduce"] .boot-mark,
+:root[data-motion="reduce"] .boot-bar::after {
+  animation: none;
+}

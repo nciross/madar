@@ -1,3 +1,4 @@
+import { lessMotion } from "../ui/Accessibility";
 import { useMedia } from "../ui/useMedia";
 import { ANTENNA, ANTENNA_WEIGHT, BALL, ELLIPSE, EYES, MOON, RING_WEIGHT } from "./geometry";
 
@@ -19,15 +20,16 @@ export const ORBIT_LOOP = `M${startX} ${startY}A${ELLIPSE.rx} ${ELLIPSE.ry} ${EL
 
 /**
  * Madar's loading animation, made from its logo: the golden sun goes round the robot's orbit while
- * the robot bobs and blinks. Still, with the sun in its place, when motion is reduced.
+ * the robot bobs and blinks, over a running bar. The same screen as the one in index.html, styled
+ * by public/boot.css, so nothing jumps when the code takes over. Still when motion is reduced.
  */
-export function Loader({ label, size = 72 }: { label: string; size?: number }) {
-  const still = useMedia("(prefers-reduced-motion: reduce)");
+export function Loader({ label, size = 88 }: { label: string; size?: number }) {
+  const still = useMedia("(prefers-reduced-motion: reduce)") || lessMotion();
 
   return (
-    <div className="loader" role="status" aria-label={label}>
+    <div className="boot" role="status" aria-label={label}>
       <svg
-        className="loader-mark"
+        className="boot-mark loader-mark"
         viewBox="0 0 256 256"
         width={size}
         height={size}
@@ -59,6 +61,7 @@ export function Loader({ label, size = 72 }: { label: string; size?: number }) {
           </circle>
         )}
       </svg>
+      <div className="boot-bar" />
     </div>
   );
 }
