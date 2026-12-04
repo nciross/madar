@@ -304,6 +304,7 @@ export const zh: Messages = {
     phone: "手机宽度",
     restart: "重新启动预览",
     writing: "正在显示进行中的任务",
+    fixLater: "工作室完成本次运行后，你可以请求修复。",
     title: (name) => `${name} 的预览`,
   },
   admin: {

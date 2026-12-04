@@ -337,6 +337,7 @@ export const fr: Messages = {
     phone: "Largeur téléphone",
     restart: "Relancer l'aperçu",
     writing: "Affiche la tâche en cours",
+    fixLater: "Vous pourrez demander une correction quand le studio aura fini.",
     title: (name) => `Aperçu de ${name}`,
   },
   admin: {

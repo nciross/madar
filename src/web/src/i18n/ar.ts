@@ -314,6 +314,7 @@ export const ar: Messages = {
     phone: "عرض الهاتف",
     restart: "إعادة تشغيل المعاينة",
     writing: "يعرض المهمة الجارية",
+    fixLater: "يمكنك طلب الإصلاح عندما ينتهي الاستوديو من هذا العمل.",
     title: (name) => `معاينة ${name}`,
   },
   admin: {
