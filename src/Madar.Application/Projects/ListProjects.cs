@@ -17,7 +17,7 @@ public sealed class ListProjectsHandler(IAppDbContext db, ICurrentUser user)
         CancellationToken cancellationToken)
     {
         var userId = user.Id;
-        return await db.ProjectsVisibleTo(userId)
+        var projects = await db.ProjectsVisibleTo(userId)
             .AsNoTracking()
             .OrderByDescending(project => project.CreatedAt)
             .Take(PageSize)
@@ -30,7 +30,13 @@ public sealed class ListProjectsHandler(IAppDbContext db, ICurrentUser user)
                 db.ProjectFavorites.Any(favorite => favorite.ProjectId == project.Id && favorite.UserId == userId),
                 db.Users.Where(owner => owner.Id == project.OwnerId).Select(owner => owner.Name).FirstOrDefault(),
                 project.CreatedAt,
-                project.LiveSince))
+                project.LiveSince,
+                project.Logo ?? string.Empty))
             .ToListAsync(cancellationToken);
+
+        // Projects from before logos were chosen get one from their words.
+        return [.. projects.Select(project => project.Logo.Length > 0
+            ? project
+            : project with { Logo = LogoGuess.From(project.Name, project.Description, project.Kind) })];
     }
 }

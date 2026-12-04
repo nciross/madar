@@ -1,6 +1,7 @@
 using FluentValidation;
 using Madar.Application.Building;
 using Madar.Application.Common;
+using Madar.Application.Projects;
 using Mediator;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -16,6 +17,7 @@ public static class DependencyInjection
         services.AddScoped<BuilderAgent>();
         services.AddScoped<BuildExecutor>();
         services.AddScoped<ProjectLookup>();
+        services.AddScoped<ILogoChooser, ModelLogoChooser>();
         services.AddSingleton(TimeProvider.System);
         return services;
     }

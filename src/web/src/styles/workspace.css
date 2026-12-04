@@ -659,6 +659,33 @@
   font-weight: 600;
 }
 
+/* An emblem on a tile in the person's accent, light or dark with the theme, like an app's icon. */
+.project-logo {
+  border-radius: 12px;
+  background: var(--color-selected);
+  color: var(--color-primary);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-primary) 16%, transparent);
+}
+
+.emblem {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.emblem .emblem-fill {
+  fill: currentColor;
+  stroke: none;
+}
+
+.emblem .emblem-cut {
+  fill: var(--color-selected);
+}
+
 .persona-1 {
   background: var(--color-persona-1);
 }
@@ -694,13 +721,13 @@
   height: 20px;
   border: 2px solid var(--color-surface);
   border-radius: 50%;
-  background: var(--color-agent-ink);
+  background: var(--color-surface);
+  box-shadow: 0 0 0 1px var(--color-line);
 }
 
 .project-avatar-badge .lucide {
-  width: 12px;
-  height: 12px;
-  color: var(--color-on-persona);
+  width: 14px;
+  height: 14px;
 }
 
 .kind-icon {

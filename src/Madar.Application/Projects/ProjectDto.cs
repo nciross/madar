@@ -11,4 +11,5 @@ public sealed record ProjectDto(
     bool IsFavorite,
     string? OwnerName,
     DateTimeOffset CreatedAt,
-    DateTimeOffset? LiveSince);
+    DateTimeOffset? LiveSince,
+    string Logo);
