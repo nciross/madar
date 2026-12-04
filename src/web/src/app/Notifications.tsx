@@ -1,6 +1,7 @@
 import { Bell } from "lucide-react";
 import { useState } from "react";
 import { useText } from "../i18n";
+import { NotificationsSpot } from "../icons/MadarSpots";
 import { ProjectAvatar } from "../projects/ProjectAvatar";
 import { useProjects } from "../projects/useProjects";
 import { navigate } from "./navigation";
@@ -64,7 +65,10 @@ export function Notifications() {
       >
         <h2 className="notify-title">{t.notifications.title}</h2>
         {shared.length === 0 ? (
-          <p className="muted notify-empty">{t.notifications.empty}</p>
+          <p className="muted notify-empty">
+            <NotificationsSpot size={56} />
+            {t.notifications.empty}
+          </p>
         ) : (
           <ul className="notify-list">
             {shared.map((project) => (

@@ -171,6 +171,11 @@ export const fr: Messages = {
   },
   create: {
     title: "Nouveau projet",
+    subtitle: "Donnez-lui un nom et dites ce qu'il doit faire. Le studio part de là.",
+    kind: "Que voulez-vous construire ?",
+    appHint: "Des écrans que les gens utilisent, avec leurs propres données.",
+    agentHint: "Un assistant qui suit un flux de travail.",
+    namePlaceholder: "Par exemple : Demandes de congé",
     agentSwitch: "Créer un agent plutôt qu'une application",
     agentNotice:
       "Vous pouvez créer un agent et le partager dès maintenant. Son éditeur de flux arrive ; d'ici là, seules les applications ont un studio.",
