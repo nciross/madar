@@ -1,0 +1,841 @@
+/* The frame of every page: base styles, icons, the header and its menus, Help and Preferences. Imported in order from main.tsx. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--color-background);
+  color: var(--color-text);
+  font: 400 1rem / 1.5 var(--font-body);
+  accent-color: var(--color-primary);
+  caret-color: var(--color-primary);
+  scrollbar-color: var(--color-border) var(--color-background);
+}
+
+::selection {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd {
+  margin: 0;
+}
+
+/* No word left alone on the last line of a paragraph. */
+p,
+li,
+dd,
+blockquote {
+  text-wrap: pretty;
+}
+
+h1 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+h3 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+a {
+  color: var(--color-primary);
+  text-underline-offset: 4px;
+}
+
+.lucide {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+/* Madar's own icons: the line takes the text colour, one shape takes the icon's colour. */
+.micon-amber {
+  --icon-accent: var(--color-icon-amber);
+}
+
+.micon-blue {
+  --icon-accent: var(--color-icon-blue);
+}
+
+.micon-green {
+  --icon-accent: var(--color-icon-green);
+}
+
+.micon-violet {
+  --icon-accent: var(--color-icon-violet);
+}
+
+.micon-teal {
+  --icon-accent: var(--color-icon-teal);
+}
+
+.micon-coral {
+  --icon-accent: var(--color-icon-coral);
+}
+
+.micon .micon-accent {
+  fill: var(--icon-accent);
+  stroke: none;
+}
+
+.micon .micon-accent.micon-outlined {
+  stroke: currentColor;
+}
+
+.micon .micon-accent-line {
+  stroke: var(--icon-accent);
+}
+
+h2:has(> .lucide),
+h3:has(> .lucide) {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+h2 > .lucide,
+h3 > .lucide {
+  color: var(--color-primary);
+}
+
+.muted {
+  color: var(--color-text-muted);
+}
+
+.error {
+  color: var(--color-danger);
+}
+
+/* Header */
+
+.bar {
+  /* Always in view, as in Outlook: the header stays at the top while the page scrolls. */
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-lg);
+  min-height: 60px;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-header);
+  color: var(--color-on-header);
+  view-transition-name: bar;
+}
+
+/* On the coloured header the robot is white and its moon a lighter amber. */
+.bar .logo-ink {
+  fill: var(--color-on-header);
+  stroke: var(--color-on-header);
+}
+
+.bar .logo-word {
+  stroke: var(--color-on-header);
+}
+
+.bar .logo-moon {
+  fill: var(--color-logo-moon-on-header);
+}
+
+.bar :focus-visible {
+  outline-color: var(--color-on-header);
+}
+
+/* One drawing: the mark and the constructed wordmark. The lockup never turns for right to left. */
+.logo {
+  display: block;
+  height: 40px;
+  width: auto;
+  overflow: visible;
+}
+
+.logo-mark {
+  width: 44px;
+  overflow: visible;
+}
+
+.logo-ink {
+  fill: var(--color-logo);
+  stroke: var(--color-logo);
+}
+
+.logo-word {
+  stroke: var(--color-logo);
+}
+
+.logo-moon {
+  fill: var(--color-logo-moon);
+  transform-box: view-box;
+  transform-origin: 119px 150px;
+}
+
+/* Pointed at, the moon moves a little way along its orbit. */
+.brand:hover .logo-moon {
+  animation: moon-nudge 700ms var(--ease);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+  color: inherit;
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  gap: var(--space-md);
+}
+
+/* Pill tabs on the blue bar, the current one white, like Outlook's Prioritaire. */
+.nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 40px;
+  padding: 0 var(--space-md);
+  border-radius: var(--radius-pill);
+  color: var(--color-on-header);
+  text-decoration: none;
+}
+
+.nav a:hover {
+  background: var(--color-rail-active);
+}
+
+.nav a[aria-current="page"] {
+  background: var(--color-surface);
+  color: var(--color-primary);
+}
+
+.nav a::after {
+  display: none;
+  position: absolute;
+  inset: auto 0 -8px;
+  height: 2px;
+  border-radius: 1px;
+  background: currentcolor;
+  content: "";
+  scale: 0 1;
+  transition: scale 250ms var(--ease);
+}
+
+.nav a:hover::after,
+.nav a[aria-current="page"]::after {
+  scale: 1;
+}
+
+.nav a[aria-current="page"] {
+  font-weight: 600;
+}
+
+.who {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.avatar {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--color-selected);
+  color: var(--color-primary-strong);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* Signing out is rare, so it is quiet text rather than a second main action. */
+.bar-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: var(--target);
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.bar-button:hover {
+  background: var(--color-rail-active);
+}
+
+/* The person's menu: only the avatar shows; the menu says who is signed in. */
+.account-bar {
+  margin-inline-start: auto;
+}
+
+/* Notifications: a bell before the avatar, its count in the person's colour. */
+.notify-button {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: var(--target);
+  height: var(--target);
+  margin-inline-start: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.notify-button:hover {
+  background: var(--color-rail-active);
+}
+
+.notify-button ~ .account-bar {
+  margin-inline-start: 0;
+}
+
+.notify-count {
+  position: absolute;
+  top: 6px;
+  inset-inline-end: 4px;
+  display: grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 var(--space-xs);
+  border: 2px solid var(--color-header);
+  border-radius: var(--radius-pill);
+  background: var(--color-logo-moon-on-header);
+  color: #1d2740;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.notify-menu {
+  position: fixed;
+  inset-block: 64px auto;
+  inset-inline: auto var(--space-md);
+  width: min(22rem, calc(100vw - 2 * var(--space-md)));
+  max-height: min(28rem, calc(100dvh - 80px));
+  margin: 0;
+  padding: var(--space-sm);
+  overflow-y: auto;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow:
+    0 0 2px rgb(0 0 0 / 12%),
+    0 8px 16px rgb(0 0 0 / 14%);
+}
+
+.notify-menu:popover-open {
+  display: grid;
+  gap: var(--space-xs);
+  animation: page-in 150ms var(--ease);
+}
+
+.notify-title {
+  padding: var(--space-sm);
+  font-size: 1rem;
+}
+
+.notify-empty {
+  padding: 0 var(--space-sm) var(--space-sm);
+}
+
+.notify-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.notify-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  width: 100%;
+  min-height: var(--target);
+  padding: var(--space-sm);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.875rem;
+  text-align: start;
+  cursor: pointer;
+}
+
+.notify-item:hover {
+  background: var(--color-raised);
+}
+
+.notify-item.is-new {
+  background: var(--color-selected);
+  font-weight: 600;
+}
+
+.account-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: var(--target);
+  padding: 0 var(--space-sm) 0 4px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.account-button:hover {
+  background: var(--color-rail-active);
+}
+
+.account-button .lucide {
+  width: 16px;
+  height: 16px;
+}
+
+.account-menu {
+  position: fixed;
+  inset-block: 64px auto;
+  inset-inline: auto var(--space-md);
+  width: min(18rem, calc(100vw - 2 * var(--space-md)));
+  margin: 0;
+  padding: var(--space-sm);
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow:
+    0 0 2px rgb(0 0 0 / 12%),
+    0 8px 16px rgb(0 0 0 / 14%);
+}
+
+.account-menu:popover-open {
+  display: grid;
+  gap: var(--space-sm);
+  animation: page-in 150ms var(--ease);
+}
+
+.account-who {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-sm);
+  overflow-wrap: anywhere;
+}
+
+.account-section {
+  display: grid;
+  gap: var(--space-sm);
+  padding: var(--space-sm);
+  border-block: 1px solid var(--color-line);
+}
+
+.account-label {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.account-menu :focus-visible {
+  outline-color: var(--color-primary);
+}
+
+.account-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: var(--target);
+  padding: 0 var(--space-sm);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.account-item:hover {
+  background: var(--color-raised);
+}
+
+.account-section .account-item {
+  width: 100%;
+}
+
+/* At the foot of the sidebar; the menu opens upward, beside it. */
+.account-side {
+  margin-top: auto;
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--color-line);
+}
+
+.account-side .account-menu {
+  inset-block: auto 72px;
+  inset-inline: var(--space-md) auto;
+}
+
+.account-side .account-button {
+  padding: var(--space-xs);
+}
+
+.account-side .account-button:hover {
+  background: var(--color-raised);
+}
+
+/* Help: the stages of an app, then sharing, preferences and who to ask. */
+.help {
+  max-width: 46rem;
+}
+
+.help section {
+  display: grid;
+  gap: var(--space-sm);
+  margin-top: var(--space-xl);
+}
+
+.help-intro {
+  font-size: 1.125rem;
+}
+
+.help-stages {
+  display: grid;
+  gap: var(--space-md);
+  margin: var(--space-sm) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.help-stages li {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: var(--space-md);
+  align-items: start;
+}
+
+.help-stages strong {
+  display: block;
+}
+
+.help-stages .lucide {
+  width: 28px;
+  height: 28px;
+}
+
+.help-link {
+  justify-self: start;
+}
+
+/* Preferences: each choice is a card with a small picture of what it does. */
+.page.preferences {
+  justify-items: stretch;
+  gap: 0;
+  max-width: 60rem;
+  padding-top: var(--space-md);
+}
+
+.preferences-header {
+  display: grid;
+  gap: var(--space-xs);
+  padding-bottom: var(--space-md);
+}
+
+/* One row per setting, as in the settings of Windows or Outlook. */
+.setting {
+  display: grid;
+  gap: var(--space-sm);
+  padding-block: var(--space-md);
+  border-top: 1px solid var(--color-line);
+}
+
+.setting-label {
+  display: grid;
+  gap: var(--space-xs);
+  align-content: start;
+}
+
+.setting-label h2 {
+  font-size: 1.0625rem;
+}
+
+.setting-label p {
+  font-size: 0.875rem;
+}
+
+.setting-control {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+@media (min-width: 48rem) {
+  .setting {
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: var(--space-xl);
+    align-items: start;
+  }
+}
+
+.preferences .choice-grid {
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 11.5rem));
+  gap: var(--space-sm);
+  margin-top: 0;
+}
+
+.preferences .choice {
+  gap: var(--space-sm);
+  padding-bottom: var(--space-sm);
+}
+
+.preferences .choice-preview {
+  height: 52px;
+}
+
+.preferences .choice-hint {
+  font-size: 0.8125rem;
+}
+
+.preferences .language-grid,
+.preferences .swatches {
+  margin-top: 0;
+}
+
+.choices {
+  display: grid;
+  gap: var(--space-sm);
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.choices legend {
+  padding: 0;
+  margin-bottom: var(--space-sm);
+}
+
+@media (max-width: 59.99rem) {
+  .layout-choices {
+    display: none;
+  }
+}
+
+.choice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-sm);
+}
+
+.choice {
+  display: grid;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-sm) var(--space-md);
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  box-shadow: var(--shadow);
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: border-color 150ms;
+}
+
+.choice:hover {
+  border-color: var(--color-line);
+}
+
+.choice[aria-pressed="true"] {
+  border-color: var(--color-primary);
+}
+
+.choice-preview {
+  display: block;
+  height: 88px;
+  overflow: hidden;
+  border-radius: var(--radius-control);
+  background: var(--color-background);
+}
+
+.choice-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding-inline: var(--space-sm);
+  font-weight: 600;
+}
+
+.choice-label .lucide {
+  color: var(--color-primary);
+}
+
+.choice-check {
+  margin-inline-start: auto;
+}
+
+.choice-hint {
+  padding-inline: var(--space-sm);
+  font-size: 0.875rem;
+}
+
+/* Each language written in itself. */
+.language-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+
+.language {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: var(--target);
+  padding: 0 var(--space-md);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.language:hover {
+  border-color: var(--color-border);
+}
+
+.language[aria-pressed="true"] {
+  border-color: var(--color-primary);
+  background: var(--color-selected);
+  color: var(--color-primary-strong);
+  font-weight: 600;
+}
+
+.language .choice-check {
+  width: 18px;
+  height: 18px;
+}
+
+/* Colour swatches, as in Outlook's theme picker. */
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin-top: var(--space-sm);
+}
+
+.swatch {
+  display: grid;
+  place-items: center;
+  width: var(--target);
+  height: var(--target);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #ffffff;
+  cursor: pointer;
+  transition: scale 150ms var(--ease);
+}
+
+.swatch:hover {
+  scale: 1.08;
+}
+
+.swatch[aria-pressed="true"] {
+  outline: 2px solid var(--color-text);
+  outline-offset: 3px;
+}
+
+.swatch .lucide {
+  width: 22px;
+  height: 22px;
+}
+
+/* Miniature screens: header, sections and content, drawn with backgrounds only. */
+.preview-shape {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.layout-sidebar {
+  background:
+    linear-gradient(var(--color-header), var(--color-header)) top / 100% 14px no-repeat,
+    linear-gradient(var(--color-surface), var(--color-surface)) 0 14px / 28% 100% no-repeat,
+    linear-gradient(var(--color-line), var(--color-line)) 34% 28px / 58% 8px no-repeat,
+    linear-gradient(var(--color-line), var(--color-line)) 34% 44px / 46% 8px no-repeat;
+}
+
+.layout-top {
+  background:
+    linear-gradient(var(--color-header), var(--color-header)) top / 100% 26px no-repeat,
+    linear-gradient(var(--color-on-header), var(--color-on-header)) 8px 17px / 22% 6px no-repeat,
+    linear-gradient(var(--color-line), var(--color-line)) 8px 40px / 84% 8px no-repeat,
+    linear-gradient(var(--color-line), var(--color-line)) 8px 56px / 70% 8px no-repeat;
+}
+
+/* Theme previews use the theme's own values, whatever theme is showing now. */
+.theme-light {
+  background:
+    linear-gradient(var(--preview-light-header), var(--preview-light-header)) top / 100% 14px
+    no-repeat,
+    linear-gradient(var(--preview-light-card), var(--preview-light-card)) 12px 26px / 70% 44px
+    no-repeat,
+    var(--preview-light-page);
+}
+
+.theme-dark {
+  background:
+    linear-gradient(var(--preview-dark-header), var(--preview-dark-header)) top / 100% 14px
+    no-repeat,
+    linear-gradient(var(--preview-dark-card), var(--preview-dark-card)) 12px 26px / 70% 44px
+    no-repeat,
+    var(--preview-dark-page);
+}
+
+.theme-system {
+  background:
+    linear-gradient(to right, transparent 50%, var(--preview-dark-page) 50%),
+    linear-gradient(var(--preview-light-header), var(--preview-light-header)) top / 100% 14px
+    no-repeat,
+    var(--preview-light-page);
+}

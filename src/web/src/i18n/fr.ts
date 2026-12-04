@@ -26,6 +26,17 @@ export const fr: Messages = {
     signOut: "Se déconnecter",
     help: "Aide",
   },
+  notifications: {
+    title: "Notifications",
+    empty: "Vous êtes à jour.",
+    label: (count) => (count ? `Notifications, ${count} nouvelle(s)` : "Notifications"),
+    shared: (owner, project) => `${owner} a partagé ${project} avec vous`,
+  },
+  notFound: {
+    title: "Cette page n'existe pas",
+    text: "L'adresse est peut-être mal saisie, ou la page a été déplacée. Tout ce que vous construisez est dans votre espace de travail.",
+    back: "Retour à l'espace de travail",
+  },
   welcome: {
     title: "Transformez une idée en application",
     idea: "Décrivez votre idée avec vos propres mots.",

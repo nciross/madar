@@ -28,6 +28,17 @@ export const en = {
     signOut: "Sign out",
     help: "Help",
   },
+  notifications: {
+    title: "Notifications",
+    empty: "You're all caught up.",
+    label: (count: number) => (count ? `Notifications, ${count} new` : "Notifications"),
+    shared: (owner: string, project: string) => `${owner} shared ${project} with you`,
+  },
+  notFound: {
+    title: "This page does not exist",
+    text: "The address may be mistyped, or the page has moved. Everything you build is in your workspace.",
+    back: "Back to the workspace",
+  },
   welcome: {
     title: "Turn an idea into an app",
     idea: "Describe your idea in your own words.",

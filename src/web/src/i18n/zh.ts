@@ -26,6 +26,17 @@ export const zh: Messages = {
     signOut: "退出登录",
     help: "帮助",
   },
+  notifications: {
+    title: "通知",
+    empty: "已全部查看。",
+    label: (count) => (count ? `通知，${count} 条新通知` : "通知"),
+    shared: (owner, project) => `${owner} 与你共享了 ${project}`,
+  },
+  notFound: {
+    title: "此页面不存在",
+    text: "地址可能输错了，或者页面已移动。你构建的一切都在你的工作区中。",
+    back: "返回工作区",
+  },
   welcome: {
     title: "把想法变成应用",
     idea: "用你自己的话描述你的想法。",

@@ -71,7 +71,7 @@ export function Chat({ builder, onShowPreview }: Props) {
   return (
     <section className="chat" aria-label={t.chat.label}>
       <div className="chat-messages">
-        {conversation.isPending && <Skeleton label={t.chat.loading} />}
+        {conversation.isPending && <Skeleton label={t.chat.loading} shape="chat" />}
         {conversation.data && messages.length === 0 && <Start builder={builder} onDraft={draft} />}
         <ol className="messages" role="log" aria-live="polite" aria-label={t.chat.messages}>
           {messages.map((message) => (

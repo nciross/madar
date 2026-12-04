@@ -26,6 +26,17 @@ export const es: Messages = {
     signOut: "Cerrar sesión",
     help: "Ayuda",
   },
+  notifications: {
+    title: "Notificaciones",
+    empty: "Estás al día.",
+    label: (count) => (count ? `Notificaciones, ${count} nuevas` : "Notificaciones"),
+    shared: (owner, project) => `${owner} compartió ${project} contigo`,
+  },
+  notFound: {
+    title: "Esta página no existe",
+    text: "Puede que la dirección esté mal escrita o que la página se haya movido. Todo lo que construyes está en tu espacio de trabajo.",
+    back: "Volver al espacio de trabajo",
+  },
   welcome: {
     title: "Convierte una idea en una aplicación",
     idea: "Describe tu idea con tus propias palabras.",
