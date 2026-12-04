@@ -24,6 +24,8 @@ export const zh: Messages = {
     preferences: "偏好设置",
     preferencesHint: "布局、颜色、主题和语言",
     signOut: "退出登录",
+    help: "帮助",
+    helpHint: "Madar 如何运作",
   },
   welcome: {
     title: "把想法变成应用",
@@ -281,6 +283,24 @@ export const zh: Messages = {
     noHistory: "尚未保存任何设置。",
     changed: "已更改",
     by: (who) => `由 ${who}`,
+  },
+  help: {
+    title: "帮助",
+    intro: "Madar 把想法变成可以运行的应用，并且和公司里的其他应用以相同的方式构建。",
+    stagesTitle: "应用是如何制作的",
+    idea: "在工作区用你自己的话描述你的需求。",
+    questions: "你和工作室在对话中确定细节。",
+    build: "工作室规划工作并编写应用。你可以在预览中看到它运行，并提出修改。",
+    test: "准备好后，将它部署到测试环境，与同事一起试用。",
+    production: "当它对所有人都可用时，就会上线。",
+    sharingTitle: "共享",
+    sharing:
+      "打开项目详情，即可通过邮箱与同事共享。对方必须至少登录过一次 Madar。只有负责人可以共享项目。",
+    lookTitle: "语言和外观",
+    look: "在偏好设置中选择你的语言、主题、颜色和布局。",
+    openPreferences: "打开偏好设置",
+    contactTitle: "仍然需要帮助？",
+    contact: "请联系 Madar 管理员：他们负责维护平台。",
   },
   errors: {
     server: "Madar 出了点问题。请稍后再试。",

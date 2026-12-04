@@ -26,6 +26,8 @@ export const en = {
     preferences: "Preferences",
     preferencesHint: "Layout, colour, theme and language",
     signOut: "Sign out",
+    help: "Help",
+    helpHint: "How Madar works",
   },
   welcome: {
     title: "Turn an idea into an app",
@@ -295,6 +297,26 @@ export const en = {
     noHistory: "No settings saved yet.",
     changed: "changed",
     by: (who: string) => `by ${who}`,
+  },
+  help: {
+    title: "Help",
+    intro:
+      "Madar turns an idea into a working app, built the same way as every other app in the company.",
+    stagesTitle: "How an app is made",
+    idea: "Describe what you need in your own words, on the Workspace.",
+    questions: "The studio and you settle the details in the chat.",
+    build:
+      "The studio plans the work and writes the app. You see it running in the preview and ask for changes.",
+    test: "When you are ready, deploy it to test and try it with colleagues.",
+    production: "When it works for everyone, it goes live.",
+    sharingTitle: "Sharing",
+    sharing:
+      "Open a project's details to share it with a colleague by email. They must have signed in to Madar once. Only the owner can share a project.",
+    lookTitle: "Language and look",
+    look: "Choose your language, theme, colour and layout in Preferences.",
+    openPreferences: "Open Preferences",
+    contactTitle: "Still stuck?",
+    contact: "Ask your Madar administrators: they look after the platform.",
   },
   errors: {
     server: "Something went wrong on Madar's side. Try again in a moment.",
