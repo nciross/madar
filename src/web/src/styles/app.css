@@ -2025,172 +2025,94 @@ a.button {
 
 .build-scene {
   justify-self: center;
-  width: min(330px, 82vw);
+  width: min(400px, 90vw);
   overflow: visible;
   margin-block-end: calc(-1 * var(--space-sm));
 }
 
-.scene-glow {
+/* The illustration's own soft shapes, a little deeper in the dark theme. */
+.scene-halo {
+  fill: var(--illus-halo);
+}
+
+.scene-blob-a {
+  fill: var(--illus-lavender);
+}
+
+.scene-blob-b {
+  fill: var(--illus-mint);
+}
+
+.scene-dot-amber {
   fill: var(--color-logo-moon);
-  opacity: 0.16;
+  opacity: 0.55;
 }
 
-.scene-bulb {
-  fill: var(--color-surface);
-  stroke: var(--color-logo-moon);
-  stroke-width: 3;
+.scene-shadow {
+  fill: var(--illus-shadow);
 }
 
-.scene-filament,
-.scene-base {
-  fill: none;
-  stroke: var(--color-logo-moon);
-  stroke-width: 2.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.scene-base {
-  stroke: var(--color-text-muted);
-}
-
-.scene-path {
-  fill: none;
-  stroke: var(--color-border);
-  stroke-width: 2;
-  stroke-dasharray: 4 5;
-  stroke-linecap: round;
-}
-
-.scene-window,
-.scene-bubble {
-  fill: var(--color-surface);
-  stroke: var(--color-primary);
-  stroke-width: 3;
-}
-
-.scene-titlebar {
-  fill: var(--color-selected);
-}
-
-.scene-dot {
-  fill: var(--color-primary);
-  opacity: 0.5;
-}
-
-.scene-heading,
-.scene-picture {
+.scene-bar,
+.scene-ink-fill {
   fill: var(--color-primary);
 }
 
-.scene-picture {
-  opacity: 0.25;
+/* Small life: the leaves sway, the studio types, the coffee steams. */
+.scene-plant {
+  transform-box: view-box;
+  transform-origin: 520px 0;
+  animation: scene-sway 6s ease-in-out infinite alternate;
 }
 
-.scene-line {
-  fill: var(--color-line);
+.scene-typing circle {
+  animation: scene-typing 1.4s ease-in-out infinite;
 }
 
-.scene-button {
-  fill: var(--color-logo-moon);
+.scene-typing circle:nth-child(2) {
+  animation-delay: 0.2s;
 }
 
-.scene-typing {
-  fill: var(--color-primary);
+.scene-typing circle:nth-child(3) {
+  animation-delay: 0.4s;
 }
 
-.scene-flow {
-  fill: none;
-  stroke: var(--color-border);
-  stroke-width: 2.5;
-  stroke-linecap: round;
+.scene-steam {
+  animation: scene-steam 3s ease-in-out infinite;
 }
 
-.scene-node {
-  fill: var(--color-surface);
-  stroke: var(--color-primary);
-  stroke-width: 3;
-}
-
-.scene-node-active {
-  fill: var(--color-logo-moon);
-  stroke: var(--color-logo-moon);
-}
-
-/* It plays once: the bulb lights, the app assembles, the agent answers. */
-.scene-glow {
-  animation: scene-glow 900ms var(--ease) both;
-}
-
-.scene-piece {
-  transform-box: fill-box;
-  transform-origin: left center;
-  animation: scene-build 520ms var(--ease) 300ms both;
-}
-
-.scene-line {
-  animation-delay: 520ms;
-}
-
-.scene-line + .scene-line {
-  animation-delay: 680ms;
-}
-
-.scene-picture {
-  animation-delay: 840ms;
-}
-
-.scene-button {
-  animation-delay: 1000ms;
-}
-
-.scene-agent {
-  animation: scene-arrive 600ms var(--ease) 1100ms both;
-}
-
-.scene-typing {
-  animation: scene-typing 1.2s ease-in-out 1.7s 3;
-}
-
-.scene-typing + .scene-typing {
-  animation-delay: 1.85s;
-}
-
-.scene-typing + .scene-typing + .scene-typing {
-  animation-delay: 2s;
-}
-
-@keyframes scene-glow {
+@keyframes scene-sway {
   from {
-    opacity: 0;
+    rotate: -2deg;
   }
-}
 
-@keyframes scene-build {
-  from {
-    opacity: 0;
-    scale: 0.4 1;
-  }
-}
-
-@keyframes scene-arrive {
-  from {
-    opacity: 0;
-    translate: 0 8px;
+  to {
+    rotate: 3deg;
   }
 }
 
 @keyframes scene-typing {
   50% {
-    opacity: 0.3;
+    opacity: 0.25;
+  }
+}
+
+@keyframes scene-steam {
+  0%,
+  100% {
+    opacity: 0.2;
+    translate: 0 4px;
+  }
+
+  50% {
+    opacity: 0.9;
+    translate: 0 -2px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scene-glow,
-  .scene-piece,
-  .scene-agent,
-  .scene-typing {
+  .scene-plant,
+  .scene-typing circle,
+  .scene-steam {
     animation: none;
   }
 }
