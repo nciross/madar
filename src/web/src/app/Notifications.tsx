@@ -1,6 +1,6 @@
-import { Bell } from "lucide-react";
 import { useState } from "react";
 import { useText } from "../i18n";
+import { NotificationsIcon } from "../icons/MadarIcons";
 import { NotificationsSpot } from "../icons/MadarSpots";
 import { ProjectAvatar } from "../projects/ProjectAvatar";
 import { useProjects } from "../projects/useProjects";
@@ -50,7 +50,7 @@ export function Notifications() {
         aria-label={t.notifications.label(fresh)}
         title={t.notifications.title}
       >
-        <Bell aria-hidden="true" />
+        <NotificationsIcon aria-hidden="true" />
         {fresh > 0 && (
           <span className="notify-count" aria-hidden="true">
             {fresh > 9 ? "9+" : fresh}

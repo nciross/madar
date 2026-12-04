@@ -1,13 +1,12 @@
 import { InteractionStatus } from "@azure/msal-browser";
 import { AuthenticatedTemplate, UnauthenticatedTemplate, useMsal } from "@azure/msal-react";
-import { Settings } from "lucide-react";
-import { lazy, Suspense, useEffect } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { AdminPage } from "../admin/AdminPage";
 import { Loader } from "../brand/Loader";
 import { Logo } from "../brand/Logo";
 import { HelpPage } from "../help/HelpPage";
 import { useText } from "../i18n";
-import { WorkspaceIcon } from "../icons/MadarIcons";
+import { AdministrationIcon, WorkspaceIcon } from "../icons/MadarIcons";
 import { PreferencesPage } from "../preferences/PreferencesPage";
 import { storedLayout } from "../ui/Layout";
 import { Skeleton } from "../ui/Skeleton";
@@ -67,6 +66,9 @@ function SignedIn() {
   // With the sidebar layout on a wide screen, the workspace shows the person's menu at its foot.
   const wide = useMedia("(min-width: 60rem)");
   const accountInSidebar = onWorkspace && wide && storedLayout() === "sidebar";
+  // With the top layout on a wide screen, the sections share the header's one line.
+  const navInBar = onWorkspace && wide && storedLayout() === "top";
+  const [barSlot, setBarSlot] = useState<HTMLElement | null>(null);
   const t = useText();
 
   // Lets colleagues find this person when they share a project.
@@ -80,15 +82,16 @@ function SignedIn() {
         <Link className="brand" to="/">
           <Logo />
         </Link>
-        {/* One destination needs no menu. */}
-        {isAdmin && (
+        {navInBar && <div ref={setBarSlot} className="bar-slot" />}
+        {/* One destination needs no menu; the sections in the header already lead home. */}
+        {isAdmin && !navInBar && (
           <nav className="nav" aria-label={t.nav.main}>
             <Link to="/" current={onWorkspace} label={t.nav.workspace}>
               <WorkspaceIcon aria-hidden="true" />
               <span>{t.nav.workspace}</span>
             </Link>
             <Link to="/admin" current={onAdminPage} label={t.nav.administration}>
-              <Settings aria-hidden="true" />
+              <AdministrationIcon aria-hidden="true" />
               <span>{t.nav.administration}</span>
             </Link>
           </nav>
@@ -121,6 +124,7 @@ function SignedIn() {
           email={account?.username}
           isAdmin={isAdmin}
           accountInSidebar={accountInSidebar}
+          barSlot={navInBar ? barSlot : null}
         />
       )}
       <Toasts />

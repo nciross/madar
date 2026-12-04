@@ -73,42 +73,85 @@ a {
   height: 20px;
 }
 
-/* Madar's own icons: the line takes the text colour, one shape takes the icon's colour. */
-.micon-amber {
-  --icon-accent: var(--color-icon-amber);
+/* Madar's own icons: three tones of the person's accent, as in Fluent's colour icons but in one
+   colour. On a coloured bar they turn single-colour, in the bar's text colour, details cut out. */
+.micon {
+  --hue-l: color-mix(in srgb, var(--color-primary) 26%, #ffffff);
+  --hue-b: var(--color-primary);
+  --hue-d: color-mix(in srgb, var(--color-primary) 70%, #000000);
 }
 
-.micon-blue {
-  --icon-accent: var(--color-icon-blue);
+.micon .mi-l {
+  fill: var(--mi-l, var(--hue-l));
 }
 
-.micon-green {
-  --icon-accent: var(--color-icon-green);
+.micon .mi-b {
+  fill: var(--mi-b, var(--hue-b));
 }
 
-.micon-violet {
-  --icon-accent: var(--color-icon-violet);
+.micon .mi-d {
+  fill: var(--mi-d, var(--hue-d));
 }
 
-.micon-teal {
-  --icon-accent: var(--color-icon-teal);
+.micon .mi-cut {
+  fill: var(--mi-cut, #ffffff);
 }
 
-.micon-coral {
-  --icon-accent: var(--color-icon-coral);
+.micon .mi-moon {
+  fill: var(--mi-moon, #f2a93b);
 }
 
-.micon .micon-accent {
-  fill: var(--icon-accent);
-  stroke: none;
+.micon [class*="mi-line"] {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.micon .micon-accent.micon-outlined {
-  stroke: currentColor;
+.micon .mi-line-b {
+  stroke: var(--mi-b, var(--hue-b));
 }
 
-.micon .micon-accent-line {
-  stroke: var(--icon-accent);
+.micon .mi-line-d {
+  stroke: var(--mi-d, var(--hue-d));
+}
+
+.micon .mi-line-cut {
+  stroke: var(--mi-cut, #ffffff);
+}
+
+.micon .mi-light-line {
+  stroke: var(--mi-l, var(--hue-l));
+}
+
+.micon .mi-ring {
+  stroke: var(--mi-cut, #ffffff);
+  stroke-width: 1.5;
+}
+
+/* Single-colour on the bar: whole shapes in the text colour, light tones fainter, details cut out
+   in the bar's own colour. */
+.bar .micon,
+.side-nav .micon {
+  --mi-l: color-mix(in srgb, currentColor 45%, transparent);
+  --mi-b: currentColor;
+  --mi-d: currentColor;
+  --mi-moon: currentColor;
+  --mi-cut: var(--color-header);
+}
+
+.side-nav a[aria-current="page"] .micon {
+  --mi-cut: var(--color-surface);
+}
+
+/* Menus that open from the bar sit on a light surface: their icons keep their tones. */
+.bar .account-menu .micon,
+.bar .notify-menu .micon {
+  --mi-l: initial;
+  --mi-b: initial;
+  --mi-d: initial;
+  --mi-moon: initial;
+  --mi-cut: initial;
 }
 
 h2:has(> .lucide),
@@ -142,8 +185,8 @@ h3 > .lucide {
   flex-wrap: wrap;
   align-items: center;
   gap: 0 var(--space-lg);
-  min-height: 60px;
-  padding: var(--space-sm) var(--space-md);
+  min-height: var(--bar-height);
+  padding: 0 var(--space-md);
   background: var(--color-header);
   color: var(--color-on-header);
   view-transition-name: bar;
@@ -165,6 +208,11 @@ h3 > .lucide {
 
 .bar :focus-visible {
   outline-color: var(--color-on-header);
+}
+
+/* The slim header holds a smaller lockup. */
+.bar .logo {
+  height: 32px;
 }
 
 /* One drawing: the mark and the constructed wordmark. The lockup never turns for right to left. */
@@ -343,7 +391,7 @@ h3 > .lucide {
 
 .notify-menu {
   position: fixed;
-  inset-block: 64px auto;
+  inset-block: calc(var(--bar-height) + 4px) auto;
   inset-inline: auto var(--space-md);
   width: min(22rem, calc(100vw - 2 * var(--space-md)));
   max-height: min(28rem, calc(100dvh - 80px));
@@ -432,7 +480,7 @@ h3 > .lucide {
 
 .account-menu {
   position: fixed;
-  inset-block: 64px auto;
+  inset-block: calc(var(--bar-height) + 4px) auto;
   inset-inline: auto var(--space-md);
   width: min(18rem, calc(100vw - 2 * var(--space-md)));
   margin: 0;
@@ -462,8 +510,8 @@ h3 > .lucide {
 
 .account-section {
   display: grid;
-  gap: var(--space-sm);
-  padding: var(--space-sm);
+  gap: var(--space-xs);
+  padding-block: var(--space-sm);
   border-block: 1px solid var(--color-line);
 }
 
@@ -492,11 +540,47 @@ h3 > .lucide {
 }
 
 .account-item:hover {
-  background: var(--color-raised);
+  background: var(--color-selected);
+  color: var(--color-primary);
 }
 
+.account-item:active {
+  background: color-mix(in srgb, var(--color-primary) 18%, var(--color-surface));
+}
+
+/* The page the person is on: tinted, with the accent's small bar at its edge, as in Outlook. */
+.account-item[aria-current="page"] {
+  position: relative;
+  background: var(--color-selected);
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.account-item[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  inset-block: 10px;
+  inset-inline-start: 0;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--color-primary);
+}
+
+.account-item .micon {
+  transition: scale 150ms var(--ease);
+}
+
+.account-item:hover .micon {
+  scale: 1.08;
+}
+
+.account-menu > .account-item,
 .account-section .account-item {
   width: 100%;
+}
+
+.account-menu > .account-item {
+  margin-top: var(--space-sm);
 }
 
 /* At the foot of the sidebar; the menu opens upward, beside it. */
@@ -838,4 +922,74 @@ h3 > .lucide {
     linear-gradient(var(--preview-light-header), var(--preview-light-header)) top / 100% 14px
     no-repeat,
     var(--preview-light-page);
+}
+
+/* With the top layout on a wide screen, the sections share the header's line: words with a
+   small icon, the current one underlined, as in Azure DevOps. Counts stay on the pages. */
+.bar-slot {
+  display: flex;
+  align-self: stretch;
+  flex: 1;
+  min-width: 0;
+}
+
+.bar-slot .side-nav {
+  flex: 1;
+  align-items: stretch;
+  gap: 0;
+  min-width: 0;
+  padding: 0;
+  scrollbar-width: none;
+  background: none;
+}
+
+.bar-slot .side-nav a {
+  min-height: 0;
+  padding: 0 var(--space-md);
+  border-radius: 0;
+  font-size: 0.875rem;
+  opacity: 0.86;
+}
+
+.bar-slot .side-nav a:hover {
+  background: var(--color-rail-active);
+  opacity: 1;
+}
+
+.bar-slot .side-nav a[aria-current="page"] {
+  color: inherit;
+  opacity: 1;
+}
+
+.bar-slot .side-marker {
+  inset: auto var(--space-md) 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--color-on-header);
+}
+
+.bar-slot .side-nav a[aria-current="page"] .micon {
+  --mi-cut: var(--color-header);
+}
+
+.bar-slot .side-nav .micon {
+  width: 18px;
+  height: 18px;
+}
+
+.bar-slot .count {
+  display: none;
+}
+
+/* The sidebar folds to its icons: a button at its top, the person's choice kept on this device. */
+.side-fold {
+  display: none;
+}
+
+.account-name {
+  overflow: hidden;
+  color: var(--color-text);
+  font-size: 0.875rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }

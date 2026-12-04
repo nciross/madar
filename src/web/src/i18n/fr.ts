@@ -19,6 +19,8 @@ export const fr: Messages = {
     workspace: "Espace de travail",
     administration: "Administration",
     backToWorkspace: "Retour à l'espace de travail",
+    collapse: "Réduire le menu aux icônes",
+    expand: "Afficher le menu",
   },
   account: {
     menu: (name) => `Compte et préférences${name ? ` : ${name}` : ""}`,

@@ -15,3 +15,18 @@ export function applyLayout(layout: Layout = storedLayout()) {
     localStorage.removeItem(KEY);
   }
 }
+
+const SIDEBAR = "madar:sidebar";
+
+/** Whether the person folded the sidebar to its icons; remembered on this device. */
+export const storedCollapsed = (): boolean => localStorage.getItem(SIDEBAR) === "collapsed";
+
+export function applyCollapsed(collapsed: boolean = storedCollapsed()) {
+  if (collapsed) {
+    document.documentElement.dataset.sidebar = "collapsed";
+    localStorage.setItem(SIDEBAR, "collapsed");
+  } else {
+    delete document.documentElement.dataset.sidebar;
+    localStorage.removeItem(SIDEBAR);
+  }
+}

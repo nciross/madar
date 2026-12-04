@@ -220,7 +220,7 @@
   }
 
   .builder {
-    height: calc(100dvh - 60px);
+    height: calc(100dvh - var(--bar-height));
   }
 
   .builder-body {
@@ -264,15 +264,15 @@
   :root:not([data-nav="top"]) .workspace {
     display: grid;
     grid-template-columns: 16rem minmax(0, 1fr);
-    min-height: calc(100dvh - 60px);
+    min-height: calc(100dvh - var(--bar-height));
   }
 
   /* Outlook's folder pane: flat, beside the list, held in view with the person's menu at its foot. */
   :root:not([data-nav="top"]) .side-nav {
     position: sticky;
-    top: 60px;
+    top: var(--bar-height);
     align-self: start;
-    height: calc(100dvh - 60px);
+    height: calc(100dvh - var(--bar-height));
     overflow-y: auto;
     flex-direction: column;
     gap: var(--space-xs);
@@ -290,9 +290,86 @@
     background: var(--color-raised);
   }
 
+  :root:not([data-nav="top"]) .side-marker::before {
+    content: "";
+    position: absolute;
+    inset-block: 12px;
+    inset-inline-start: 0;
+    width: 3px;
+    border-radius: 3px;
+    background: var(--color-primary);
+  }
+
   :root:not([data-nav="top"]) .side-marker {
     border-radius: var(--radius-control);
     background: var(--color-selected);
+  }
+
+  /* Beside the page the folder pane is light: its icons keep their tones. */
+  :root:not([data-nav="top"]) .side-nav .micon {
+    --mi-l: initial;
+    --mi-b: initial;
+    --mi-d: initial;
+    --mi-moon: initial;
+    --mi-cut: initial;
+  }
+
+  :root:not([data-nav="top"]) .side-fold {
+    display: inline-grid;
+    place-items: center;
+    align-self: flex-end;
+    width: 36px;
+    height: 36px;
+    margin-bottom: var(--space-xs);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-control);
+    background: none;
+    color: var(--color-text-muted);
+    cursor: pointer;
+  }
+
+  :root:not([data-nav="top"]) .side-fold:hover {
+    background: var(--color-raised);
+    color: var(--color-text);
+  }
+
+  :root:not([data-nav="top"]) .account-side .account-button {
+    width: 100%;
+    justify-content: flex-start;
+    border-radius: var(--radius-control);
+  }
+
+  /* Folded: the icons alone, each with its name as a tooltip and for screen readers. */
+  :root:not([data-nav="top"])[data-sidebar="collapsed"] .workspace {
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+  }
+
+  :root:not([data-nav="top"])[data-sidebar="collapsed"] .side-fold {
+    align-self: center;
+  }
+
+  :root:not([data-nav="top"])[data-sidebar="collapsed"] .side-nav a {
+    justify-content: center;
+    padding: 0;
+  }
+
+  :root:not([data-nav="top"])[data-sidebar="collapsed"] .side-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  :root:not([data-nav="top"])[data-sidebar="collapsed"] .side-nav .count,
+  :root:not([data-nav="top"])[data-sidebar="collapsed"] .account-name {
+    display: none;
+  }
+
+  :root:not([data-nav="top"])[data-sidebar="collapsed"] .account-side .account-button {
+    justify-content: center;
   }
 
   .bar {
@@ -454,6 +531,7 @@
   }
 
   .star path,
+  .account-item .micon,
   .switch-thumb,
   .nav a::after,
   .row-chevron,

@@ -19,6 +19,8 @@ export const zh: Messages = {
     workspace: "工作区",
     administration: "管理",
     backToWorkspace: "返回工作区",
+    collapse: "将菜单收起为图标",
+    expand: "展开菜单",
   },
   account: {
     menu: (name) => `账户和偏好设置${name ? `：${name}` : ""}`,

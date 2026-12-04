@@ -21,6 +21,8 @@ export const en = {
     workspace: "Workspace",
     administration: "Administration",
     backToWorkspace: "Back to the workspace",
+    collapse: "Fold the menu to icons",
+    expand: "Show the menu",
   },
   account: {
     menu: (name: string | undefined) => `Account and preferences${name ? `: ${name}` : ""}`,

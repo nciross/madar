@@ -19,6 +19,8 @@ export const es: Messages = {
     workspace: "Espacio de trabajo",
     administration: "Administración",
     backToWorkspace: "Volver al espacio de trabajo",
+    collapse: "Reducir el menú a iconos",
+    expand: "Mostrar el menú",
   },
   account: {
     menu: (name) => `Cuenta y preferencias${name ? `: ${name}` : ""}`,
