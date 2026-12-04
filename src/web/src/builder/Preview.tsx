@@ -107,6 +107,8 @@ export function Preview({ builder }: { builder: Builder }) {
 
   const shown = built?.problem ?? problem;
   const fixRequest = `The preview shows this error. Fix it: ${shown}`;
+  // The studio takes one request at a time: while it works, the fix waits for the end of the run.
+  const busy = version.data?.running ?? false;
   return (
     <div className="preview">
       {shown && (
@@ -117,13 +119,17 @@ export function Preview({ builder }: { builder: Builder }) {
             <button
               type="button"
               className="button-quiet"
-              disabled={fix.isPending || (fix.isSuccess && fix.variables.text === fixRequest)}
+              disabled={
+                busy || fix.isPending || (fix.isSuccess && fix.variables.text === fixRequest)
+              }
+              title={busy ? t.preview.fixLater : undefined}
               onClick={() => fix.mutate({ text: fixRequest })}
             >
               <Wrench aria-hidden="true" />
               {t.preview.fix}
             </button>
           )}
+          {builder.isMine && busy && <span className="muted">{t.preview.fixLater}</span>}
         </p>
       )}
       {built?.bundle && (

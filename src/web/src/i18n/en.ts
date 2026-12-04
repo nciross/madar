@@ -326,6 +326,7 @@ export const en = {
     phone: "Phone width",
     restart: "Restart the preview",
     writing: "Showing the task in progress",
+    fixLater: "You can ask for a fix when the studio has finished this run.",
     title: (name: string) => `Preview of ${name}`,
   },
   admin: {

@@ -333,6 +333,7 @@ export const es: Messages = {
     phone: "Ancho de teléfono",
     restart: "Reiniciar la vista previa",
     writing: "Muestra la tarea en curso",
+    fixLater: "Podrás pedir una corrección cuando el estudio termine.",
     title: (name) => `Vista previa de ${name}`,
   },
   admin: {
