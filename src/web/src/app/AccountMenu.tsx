@@ -51,7 +51,6 @@ export function AccountMenu({ name, email, isAdmin, placement }: Props) {
           <button type="button" className="account-item" onClick={() => open("/preferences")}>
             <PreferencesIcon aria-hidden="true" />
             {t.account.preferences}
-            <span className="muted account-item-hint">{t.account.preferencesHint}</span>
           </button>
           {/* Hides the entry only. The API decides who is an administrator. */}
           {isAdmin && (
@@ -63,7 +62,6 @@ export function AccountMenu({ name, email, isAdmin, placement }: Props) {
           <button type="button" className="account-item" onClick={() => open("/help")}>
             <CircleHelp aria-hidden="true" />
             {t.account.help}
-            <span className="muted account-item-hint">{t.account.helpHint}</span>
           </button>
         </div>
         <button type="button" className="account-item" onClick={signOut}>

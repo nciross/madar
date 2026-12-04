@@ -23,10 +23,8 @@ export const zh: Messages = {
   account: {
     menu: (name) => `账户和偏好设置${name ? `：${name}` : ""}`,
     preferences: "偏好设置",
-    preferencesHint: "布局、颜色、主题和语言",
     signOut: "退出登录",
     help: "帮助",
-    helpHint: "Madar 如何运作",
   },
   welcome: {
     title: "把想法变成应用",
@@ -42,9 +40,6 @@ export const zh: Messages = {
     light: "浅色",
     dark: "深色",
     system: "跟随系统",
-    lightHint: "始终为浅色。",
-    darkHint: "始终为深色。",
-    systemHint: "跟随你的设备。",
     named: (theme) => `${theme}主题`,
   },
   preferences: {
@@ -53,9 +48,7 @@ export const zh: Messages = {
     layout: "布局",
     layoutPhone: "在手机上，各部分始终以标签页形式显示在顶栏下方。",
     sidebar: "左侧边栏",
-    sidebarHint: "各部分显示在工作区旁边的窗格中。",
     top: "顶部菜单",
-    topHint: "各部分以标签页形式显示在顶栏下方，列表空间更大。",
     colour: "颜色",
     colourHint: "顶栏、按钮和链接都会使用这个颜色。",
     colours: {

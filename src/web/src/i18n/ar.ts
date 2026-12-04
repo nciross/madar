@@ -23,10 +23,8 @@ export const ar: Messages = {
   account: {
     menu: (name) => `الحساب والتفضيلات${name ? `: ${name}` : ""}`,
     preferences: "التفضيلات",
-    preferencesHint: "التخطيط واللون والمظهر واللغة",
     signOut: "تسجيل الخروج",
     help: "المساعدة",
-    helpHint: "كيف يعمل مدار",
   },
   welcome: {
     title: "حوِّل فكرتك إلى تطبيق",
@@ -42,9 +40,6 @@ export const ar: Messages = {
     light: "فاتح",
     dark: "داكن",
     system: "النظام",
-    lightHint: "فاتح دائمًا.",
-    darkHint: "داكن دائمًا.",
-    systemHint: "يتبع جهازك.",
     named: (theme) => `المظهر ${theme}`,
   },
   preferences: {
@@ -53,9 +48,7 @@ export const ar: Messages = {
     layout: "التخطيط",
     layoutPhone: "على الهاتف، تظهر الأقسام دائمًا كعلامات تبويب أسفل الشريط العلوي.",
     sidebar: "شريط جانبي",
-    sidebarHint: "الأقسام في لوحة بجانب عملك.",
     top: "قائمة علوية",
-    topHint: "الأقسام كعلامات تبويب أسفل الشريط العلوي، مع مساحة أكبر للقوائم.",
     colour: "اللون",
     colourHint: "يأخذ الشريط العلوي والأزرار والروابط هذا اللون.",
     colours: {

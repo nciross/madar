@@ -23,10 +23,8 @@ export const fr: Messages = {
   account: {
     menu: (name) => `Compte et préférences${name ? ` : ${name}` : ""}`,
     preferences: "Préférences",
-    preferencesHint: "Disposition, couleur, thème et langue",
     signOut: "Se déconnecter",
     help: "Aide",
-    helpHint: "Comment fonctionne Madar",
   },
   welcome: {
     title: "Transformez une idée en application",
@@ -43,9 +41,6 @@ export const fr: Messages = {
     light: "Clair",
     dark: "Sombre",
     system: "Système",
-    lightHint: "Toujours clair.",
-    darkHint: "Toujours sombre.",
-    systemHint: "Suit votre appareil.",
     named: (theme) => `Thème ${theme.toLowerCase()}`,
   },
   preferences: {
@@ -54,9 +49,7 @@ export const fr: Messages = {
     layout: "Disposition",
     layoutPhone: "Sur un téléphone, les sections s'affichent toujours en onglets sous l'en-tête.",
     sidebar: "Barre latérale",
-    sidebarHint: "Les sections dans un volet à côté de votre travail.",
     top: "Menu en haut",
-    topHint: "Les sections en onglets sous l'en-tête, plus de place pour les listes.",
     colour: "Couleur",
     colourHint: "L'en-tête, les boutons et les liens prennent cette couleur.",
     colours: {
