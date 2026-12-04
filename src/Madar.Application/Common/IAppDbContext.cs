@@ -1,5 +1,6 @@
 using Madar.Domain.Administration;
 using Madar.Domain.Building;
+using Madar.Domain.Previews;
 using Madar.Domain.Projects;
 using Madar.Domain.Users;
 using Microsoft.EntityFrameworkCore;
@@ -21,6 +22,8 @@ public interface IAppDbContext
     DbSet<UserAccount> Users { get; }
 
     DbSet<PlatformSettings> PlatformSettings { get; }
+
+    DbSet<PreviewTicket> PreviewTickets { get; }
 
     Task<int> SaveChangesAsync(CancellationToken cancellationToken);
 }

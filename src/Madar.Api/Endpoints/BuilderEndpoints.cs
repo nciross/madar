@@ -27,6 +27,10 @@ internal static class BuilderEndpoints
             Found(sender.Send(new GetPreviewQuery(id, commit), cancellationToken)));
         group.MapGet("/preview/version", (Guid id, ISender sender, CancellationToken cancellationToken) =>
             Found(sender.Send(new GetPreviewVersionQuery(id), cancellationToken)));
+        group.MapPost("/preview/ticket", async (Guid id, ISender sender, CancellationToken cancellationToken) =>
+            await sender.Send(new IssuePreviewTicketCommand(id), cancellationToken) is { } ticket
+                ? Results.Ok(new TicketResponse(ticket))
+                : Results.NotFound());
         group.MapGet("/files", (Guid id, ISender sender, CancellationToken cancellationToken) =>
             Found(sender.Send(new ListFilesQuery(id), cancellationToken)));
         group.MapGet("/file", (Guid id, string path, ISender sender, CancellationToken cancellationToken) =>
@@ -51,4 +55,6 @@ internal static class BuilderEndpoints
     internal sealed record MessageRequest(string Text);
 
     internal sealed record DeployRequest(string Version);
+
+    internal sealed record TicketResponse(string Ticket);
 }

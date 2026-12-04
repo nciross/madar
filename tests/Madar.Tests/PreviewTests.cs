@@ -3,7 +3,10 @@ using System.Net.Http.Json;
 using Madar.Application.Previews;
 using Madar.Application.Projects;
 using Madar.Domain.Building;
+using Madar.Domain.Previews;
 using Madar.Infrastructure.Persistence;
+using Mediator;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Xunit;
 
@@ -71,7 +74,70 @@ public sealed class PreviewTests : IDisposable
         Assert.Equal(expected, response.StatusCode);
     }
 
+    [Fact]
+    public async Task A_ticket_is_handed_out_once_and_only_its_hash_is_kept()
+    {
+        var (alice, project) = await CreateProject();
+
+        using var response = await alice.PostAsync($"/api/projects/{project}/builder/preview/ticket", null, Cancellation);
+        var secret = (await response.Content.ReadFromJsonAsync<TicketBody>(TestApp.Json, Cancellation))!.Ticket;
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Equal(43, secret.Length);
+        using var scope = _app.Services.CreateScope();
+        var stored = Assert.Single(scope.ServiceProvider.GetRequiredService<AppDbContext>().PreviewTickets);
+        Assert.Equal(PreviewTicket.HashOf(secret), stored.Hash);
+        Assert.Equal((project, "alice"), (stored.ProjectId, stored.UserId));
+        Assert.InRange(stored.ExpiresAt - DateTimeOffset.UtcNow, TimeSpan.FromMinutes(29), TimeSpan.FromMinutes(30));
+    }
+
+    [Fact]
+    public async Task Only_people_who_see_the_project_get_a_ticket()
+    {
+        var (alice, project) = await CreateProject();
+        var bob = _app.ClientFor("bob");
+        using var registered = await bob.PutAsync("/api/me", null, Cancellation);
+
+        using var hidden = await bob.PostAsync($"/api/projects/{project}/builder/preview/ticket", null, Cancellation);
+        using var shared = await alice.PostAsJsonAsync(
+            $"/api/projects/{project}/shares", new { email = "bob@example.com" }, Cancellation);
+        using var visible = await bob.PostAsync($"/api/projects/{project}/builder/preview/ticket", null, Cancellation);
+
+        Assert.Equal(HttpStatusCode.NotFound, hidden.StatusCode);
+        Assert.Equal(HttpStatusCode.OK, visible.StatusCode);
+    }
+
+    [Fact]
+    public async Task Expired_tickets_are_removed_and_valid_ones_kept()
+    {
+        var (_, project) = await CreateProject();
+        var (old, _) = PreviewTicket.Issue(project, "alice", DateTimeOffset.UtcNow.AddHours(-2));
+        var (fresh, _) = PreviewTicket.Issue(project, "alice", DateTimeOffset.UtcNow);
+        using var scope = _app.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+        db.PreviewTickets.AddRange(old, fresh);
+        await db.SaveChangesAsync(Cancellation);
+
+        var removed = await scope.ServiceProvider.GetRequiredService<ISender>()
+            .Send(new RemoveExpiredTicketsCommand(), Cancellation);
+
+        Assert.Equal(1, removed);
+        Assert.Equal(fresh.Hash, Assert.Single(db.PreviewTickets.AsNoTracking()).Hash);
+    }
+
+    [Fact]
+    public void Two_tickets_never_share_a_secret()
+    {
+        var (_, first) = PreviewTicket.Issue(Guid.NewGuid(), "alice", Now);
+        var (_, second) = PreviewTicket.Issue(Guid.NewGuid(), "alice", Now);
+
+        Assert.NotEqual(first, second);
+        Assert.Matches("^[A-Za-z0-9_-]{43}$", first);
+    }
+
     public void Dispose() => _app.Dispose();
+
+    private sealed record TicketBody(string Ticket);
 
     [Fact]
     public void A_run_remembers_the_commit_the_AI_wrote_until_the_task_ends()
