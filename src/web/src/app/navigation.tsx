@@ -34,11 +34,13 @@ type LinkProps = {
   className?: string;
   /** Accessible name, for a link that shows only an icon. */
   label?: string;
+  /** A tooltip, for a link shown as its icon only. */
+  title?: string;
   children: ReactNode;
 };
 
 /** A real link, so opening in a new tab still works. */
-export function Link({ to, current, className, label, children }: LinkProps) {
+export function Link({ to, current, className, label, title, children }: LinkProps) {
   function follow(event: MouseEvent) {
     if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey) {
       event.preventDefault();
@@ -51,6 +53,7 @@ export function Link({ to, current, className, label, children }: LinkProps) {
       href={to}
       className={className}
       aria-label={label}
+      title={title}
       aria-current={current ? "page" : undefined}
       onClick={follow}
     >

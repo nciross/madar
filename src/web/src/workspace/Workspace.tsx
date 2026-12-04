@@ -1,5 +1,6 @@
-import { Plus } from "lucide-react";
+import { PanelLeftClose, PanelLeftOpen, Plus } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { AccountMenu } from "../app/AccountMenu";
 import { Link, navigate, usePath } from "../app/navigation";
 import { useText } from "../i18n";
@@ -9,6 +10,7 @@ import { CreateProject, type Draft } from "../projects/CreateProject";
 import { ProjectDetails } from "../projects/ProjectDetails";
 import type { Project } from "../projects/types";
 import { useProjects, useRefreshProjects } from "../projects/useProjects";
+import { applyCollapsed, storedCollapsed } from "../ui/Layout";
 import { Skeleton } from "../ui/Skeleton";
 import { useMedia } from "../ui/useMedia";
 import { Dashboard } from "./Dashboard";
@@ -21,9 +23,11 @@ type Props = {
   isAdmin: boolean;
   /** The person chose the sidebar layout and the screen is wide enough: their menu goes at its foot. */
   accountInSidebar: boolean;
+  /** With the top layout on a wide screen: the header's place for the sections, on its one line. */
+  barSlot: HTMLElement | null;
 };
 
-export function Workspace({ userName, email, isAdmin, accountInSidebar }: Props) {
+export function Workspace({ userName, email, isAdmin, accountInSidebar, barSlot }: Props) {
   const t = useText();
   const path = usePath();
   const projects = useProjects();
@@ -32,6 +36,9 @@ export function Workspace({ userName, email, isAdmin, accountInSidebar }: Props)
   const [draft, setDraft] = useState<Draft>();
   const [selectedId, setSelectedId] = useState<string>();
   const [bornId, setBornId] = useState<string>();
+  const [collapsed, setCollapsed] = useState(storedCollapsed);
+  // Only the sidebar folds; in the header or as a phone's tabs the menu keeps its words.
+  const folded = collapsed && accountInSidebar;
 
   const all = projects.data ?? [];
   const firstName = userName?.split(/\s+/)[0];
@@ -92,26 +99,56 @@ export function Workspace({ userName, email, isAdmin, accountInSidebar }: Props)
     select(project.id);
   }
 
+  function fold() {
+    applyCollapsed(!collapsed);
+    setCollapsed(!collapsed);
+  }
+
+  const menu = (
+    <nav className="side-nav" aria-label={t.nav.workspace} inert={panelOpen && drawer}>
+      {accountInSidebar && (
+        <button
+          type="button"
+          className="side-fold"
+          aria-expanded={!collapsed}
+          aria-label={collapsed ? t.nav.expand : t.nav.collapse}
+          title={collapsed ? t.nav.expand : t.nav.collapse}
+          onClick={fold}
+        >
+          {collapsed ? (
+            <PanelLeftOpen className="flip-rtl" aria-hidden="true" />
+          ) : (
+            <PanelLeftClose className="flip-rtl" aria-hidden="true" />
+          )}
+        </button>
+      )}
+      <Link to="/" current={!section} title={folded ? t.nav.workspace : undefined}>
+        {!section && <span className="side-marker" />}
+        <WorkspaceIcon aria-hidden="true" />
+        <span className="side-label">{t.nav.workspace}</span>
+      </Link>
+      {sections.map((entry) => (
+        <Link
+          key={entry.path}
+          to={entry.path}
+          current={entry === section}
+          title={folded ? t.sections[entry.key].title : undefined}
+        >
+          {entry === section && <span className="side-marker" />}
+          <entry.icon aria-hidden="true" />
+          <span className="side-label">{t.sections[entry.key].title}</span>
+          {projects.data && <Count value={all.filter(entry.includes).length} />}
+        </Link>
+      ))}
+      {accountInSidebar && (
+        <AccountMenu name={userName} email={email} isAdmin={isAdmin} placement="side" />
+      )}
+    </nav>
+  );
+
   return (
     <div className="workspace">
-      <nav className="side-nav" aria-label={t.nav.workspace} inert={panelOpen && drawer}>
-        <Link to="/" current={!section}>
-          {!section && <span className="side-marker" />}
-          <WorkspaceIcon aria-hidden="true" />
-          <span>{t.nav.workspace}</span>
-        </Link>
-        {sections.map((entry) => (
-          <Link key={entry.path} to={entry.path} current={entry === section}>
-            {entry === section && <span className="side-marker" />}
-            <entry.icon aria-hidden="true" />
-            <span>{t.sections[entry.key].title}</span>
-            {projects.data && <Count value={all.filter(entry.includes).length} />}
-          </Link>
-        ))}
-        {accountInSidebar && (
-          <AccountMenu name={userName} email={email} isAdmin={isAdmin} placement="side" />
-        )}
-      </nav>
+      {barSlot ? createPortal(menu, barSlot) : menu}
 
       <main className="workspace-main">
         {/* The home page opens with the idea box instead; section pages keep their title. */}

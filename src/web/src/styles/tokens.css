@@ -55,15 +55,6 @@
   --color-logo: light-dark(#0f6cbd, #479ef5);
   --color-logo-on-sky: #5aa8f0;
 
-  /* Madar's icons: a line in the text colour and one accent, like the logo's moon. Blue follows
-     the person's colour; the others mark what an icon is about. */
-  --color-icon-amber: light-dark(#d68a00, #f7b955);
-  --color-icon-blue: var(--color-primary);
-  --color-icon-green: light-dark(#13a10e, #5ec75a);
-  --color-icon-violet: light-dark(#8764b8, #b99be8);
-  --color-icon-teal: light-dark(#03878c, #3fc4c8);
-  --color-icon-coral: light-dark(#d9532f, #f08a6b);
-
   /* The logo: Madar blue for the robot, amber for its moon. */
   --color-logo-moon: light-dark(#f2a93b, #f7b955);
   --color-logo-moon-on-header: #ffc65c;
@@ -107,6 +98,8 @@
   /* Fluent's low elevation: a soft edge and a short shadow. */
   --shadow: 0 0 2px rgb(0 0 0 / 12%), 0 1px 2px rgb(0 0 0 / 14%);
   --target: 44px;
+  /* The header, as in Microsoft 365: one slim line. */
+  --bar-height: 48px;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 

@@ -1,6 +1,6 @@
-import { ChevronDown, CircleHelp, LogOut, Settings } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { useText } from "../i18n";
-import { PreferencesIcon } from "../icons/MadarIcons";
+import { AdministrationIcon, HelpIcon, PreferencesIcon, SignOutIcon } from "../icons/MadarIcons";
 import { Avatar } from "./Avatar";
 import { signOut } from "./auth";
 import { navigate } from "./navigation";
@@ -14,7 +14,8 @@ type Props = {
 };
 
 /**
- * The person's menu, as in Microsoft 365: only their avatar shows; the menu says who is signed in,
+ * The person's menu, as in Microsoft 365: their avatar in the header, avatar and name in the
+ * sidebar; the menu says who is signed in,
  * then Preferences, Administration for administrators, Help, and Sign out.
  * The browser's popover closes it on Escape or a click outside.
  */
@@ -37,6 +38,8 @@ export function AccountMenu({ name, email, isAdmin, placement }: Props) {
         title={name}
       >
         {name && <Avatar name={name} />}
+        {/* In the sidebar there is room for the name; folded to icons, the avatar alone. */}
+        {placement === "side" && name && <span className="account-name">{name}</span>}
         {placement === "bar" && <ChevronDown aria-hidden="true" />}
       </button>
       <div id={id} popover="auto" className="account-menu">
@@ -55,17 +58,17 @@ export function AccountMenu({ name, email, isAdmin, placement }: Props) {
           {/* Hides the entry only. The API decides who is an administrator. */}
           {isAdmin && (
             <button type="button" className="account-item" onClick={() => open("/admin")}>
-              <Settings aria-hidden="true" />
+              <AdministrationIcon aria-hidden="true" />
               {t.nav.administration}
             </button>
           )}
           <button type="button" className="account-item" onClick={() => open("/help")}>
-            <CircleHelp aria-hidden="true" />
+            <HelpIcon aria-hidden="true" />
             {t.account.help}
           </button>
         </div>
         <button type="button" className="account-item" onClick={signOut}>
-          <LogOut className="flip-rtl" aria-hidden="true" />
+          <SignOutIcon className="flip-rtl" aria-hidden="true" />
           {t.account.signOut}
         </button>
       </div>

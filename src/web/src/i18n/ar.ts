@@ -19,6 +19,8 @@ export const ar: Messages = {
     workspace: "مساحة العمل",
     administration: "الإدارة",
     backToWorkspace: "العودة إلى مساحة العمل",
+    collapse: "طيّ القائمة إلى الأيقونات",
+    expand: "إظهار القائمة",
   },
   account: {
     menu: (name) => `الحساب والتفضيلات${name ? `: ${name}` : ""}`,
