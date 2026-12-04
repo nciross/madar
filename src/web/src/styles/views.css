@@ -72,19 +72,21 @@
   }
 }
 
-@media (max-width: 29.99rem) {
-  /* One line on a phone: tighter gaps, and the avatar without its arrow. */
+/* One line on a phone: links by their icons, tighter gaps, the avatar without its arrow. */
+@media (max-width: 39.99rem) {
   .bar {
     flex-wrap: nowrap;
     gap: 0 var(--space-sm);
   }
 
-  .account-bar .account-button .lucide {
-    display: none;
-  }
-
   .bar-button span,
   .nav a span {
+    display: none;
+  }
+}
+
+@media (max-width: 29.99rem) {
+  .account-bar .account-button .lucide {
     display: none;
   }
 
@@ -99,17 +101,52 @@
   }
 
   .builder-body[data-pane] .chat,
-  .builder-body[data-pane] .builder-view {
+  .builder-body[data-pane] .editor {
     display: grid;
   }
 
+  /* Visual Studio Code's frame: activity bar, side panel and editor, status bar along the bottom. */
   .builder {
+    grid-template-columns: 48px minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
     height: calc(100dvh - var(--bar-height));
   }
 
+  .builder-header {
+    display: none;
+  }
+
+  .activity {
+    display: flex;
+  }
+
+  .builder > .skeleton,
+  .builder > .builder-problem {
+    grid-column: 2;
+  }
+
   .builder-body {
+    grid-column: 2;
+    grid-row: 1;
     grid-template-columns: minmax(20rem, 26rem) minmax(0, 1fr);
     min-height: 0;
+  }
+
+  .builder[data-chat="closed"] .builder-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .builder[data-chat="closed"] .builder-body .chat {
+    display: none;
+  }
+
+  .editor {
+    grid-template-rows: auto auto minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .statusbar {
+    display: flex;
   }
 
   .chat {
@@ -124,6 +161,7 @@
   }
 
   .builder-view {
+    min-height: 0;
     overflow-y: auto;
     padding: var(--space-lg);
   }

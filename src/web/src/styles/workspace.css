@@ -409,7 +409,7 @@
 }
 
 /* Phone first: one pane at a time. */
-.builder-body[data-pane="chat"] .builder-view,
+.builder-body[data-pane="chat"] .editor,
 .builder-body[data-pane="view"] .chat {
   display: none;
 }
