@@ -1,120 +1,4 @@
-/* The galaxy view, panels and drawers, motion, the loader and the skeletons. Imported in order from main.tsx. */
-
-/* Galaxy view */
-
-.galaxy {
-  position: relative;
-  min-height: 30rem;
-  overflow: hidden;
-  border-radius: var(--radius);
-  background: var(--color-sky);
-  color: var(--color-sky-text);
-}
-
-.galaxy :focus-visible {
-  outline-color: var(--color-app);
-}
-
-.dust {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.stars {
-  position: absolute;
-  inset: 0;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.stars li {
-  position: absolute;
-}
-
-.star {
-  position: absolute;
-  display: grid;
-  justify-items: center;
-  min-width: var(--target);
-  padding: var(--space-xs);
-  border: 0;
-  border-radius: var(--radius);
-  background: none;
-  color: inherit;
-  font: inherit;
-  transform: translate(-50%, -26px);
-  cursor: pointer;
-}
-
-.star-shape {
-  flex: none;
-  width: 44px;
-  fill: var(--color-app);
-  overflow: visible;
-}
-
-.star .star-agent {
-  fill: var(--color-agent);
-}
-
-.star-orbit {
-  fill: none;
-  stroke: var(--color-agent);
-  stroke-width: 1.5;
-}
-
-.star .star-companion {
-  transform-origin: 24px 24px;
-  animation: turn 14s linear infinite;
-}
-
-.star path {
-  transform-origin: 24px 24px;
-  transition: transform 250ms var(--ease);
-}
-
-.star:hover path,
-.star[aria-pressed="true"] path {
-  transform: scale(1.35) rotate(22.5deg);
-}
-
-.star-name {
-  max-width: 8.5rem;
-  overflow: hidden;
-  padding: 0 var(--space-xs);
-  border-radius: 4px;
-  background: var(--color-sky);
-  font-size: 0.875rem;
-  line-height: 1.4;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.star[aria-pressed="true"] .star-name {
-  background: var(--color-app);
-  color: var(--color-sky);
-}
-
-.stars-dense .star:not(:hover, :focus-visible, [aria-pressed="true"]) .star-name {
-  visibility: hidden;
-}
-
-.star:is(:hover, :focus-visible, [aria-pressed="true"]) {
-  z-index: 1;
-}
-
-.star-born .star-shape {
-  animation: born 900ms var(--ease);
-}
-
-@media (max-width: 59.99rem) {
-  .stars-busy .star:not(:hover, :focus-visible, [aria-pressed="true"]) .star-name {
-    visibility: hidden;
-  }
-}
+/* Responsive layout, panels and drawers, motion, the loader and the skeletons. Imported in order from main.tsx. */
 
 @container (min-width: 44rem) {
   .table thead {
@@ -383,10 +267,6 @@
   .workspace-main {
     padding: var(--space-lg) var(--space-xl) var(--space-xl);
   }
-
-  .galaxy {
-    min-height: 36rem;
-  }
 }
 
 /* Beside the lists when there is room, a drawer over them when there is not. */
@@ -503,8 +383,6 @@
 /* Nothing travels; color and opacity still confirm what happened. */
 @media (prefers-reduced-motion: reduce) {
   .brand:hover .logo-moon,
-  .star .star-companion,
-  .star-born .star-shape,
   .table tbody tr,
   .message,
   .board-card,
@@ -530,7 +408,6 @@
     animation-duration: 2.4s;
   }
 
-  .star path,
   .account-item .micon,
   .switch-thumb,
   .nav a::after,

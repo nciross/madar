@@ -116,13 +116,6 @@
   animation: page-in 200ms var(--ease);
 }
 
-/* A live project wears a ring, so status reads without color alone. */
-.star-live .star-shape {
-  border-radius: 50%;
-  outline: 2px solid var(--color-sky-text);
-  outline-offset: 1px;
-}
-
 /* An app's stage: one of Madar's own icons, its line in the text colour, beside its word. */
 .stage-icon {
   flex: none;
@@ -865,4 +858,213 @@
   gap: var(--space-sm);
   padding-block: var(--space-md);
   text-align: center;
+}
+
+/* Cards: logo first, the description in two lines, status, owner and bookmark at the foot. */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  transition:
+    border-color 150ms var(--ease),
+    box-shadow 150ms var(--ease);
+}
+
+.card:hover {
+  border-color: var(--color-border);
+  box-shadow: var(--shadow);
+}
+
+.card-selected {
+  border-color: var(--color-primary);
+  background: var(--color-selected);
+}
+
+.card-open {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+/* The whole card answers the click; the bookmark sits above it. */
+.card-open::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.card-title {
+  display: grid;
+  font-weight: 600;
+}
+
+.card-text {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  font-size: 0.875rem;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.card-foot {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.card-owner {
+  overflow: hidden;
+  font-size: 0.875rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card-foot .favorite {
+  position: relative;
+  z-index: 1;
+  margin-inline-start: auto;
+}
+
+.card-born {
+  animation: row-born 1.6s var(--ease);
+}
+
+/* The graph: owners on the left, linked to their projects. Rows are 64px, as drawn. */
+.graph {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.graph-legend {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.graph-group {
+  display: grid;
+  grid-template-columns: minmax(9rem, 14rem) minmax(3rem, 6rem) minmax(0, 1fr);
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.graph-owner {
+  display: flex;
+  align-items: center;
+  align-self: center;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+
+.graph-owner-name {
+  display: grid;
+  font-weight: 600;
+}
+
+.graph-owner-name .muted {
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+.graph-links {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.graph-link {
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: 2;
+  stroke-dasharray: 5 5;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.graph-link-live {
+  stroke: var(--color-live-ink);
+  stroke-dasharray: none;
+}
+
+.graph-projects {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.graph-projects li {
+  display: flex;
+  align-items: center;
+  height: 64px;
+}
+
+.graph-node {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-width: 0;
+  padding: var(--space-xs) var(--space-md) var(--space-xs) var(--space-xs);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.graph-node:hover {
+  border-color: var(--color-border);
+}
+
+.graph-node[aria-pressed="true"] {
+  border-color: var(--color-primary);
+  background: var(--color-selected);
+}
+
+.graph-node-name {
+  display: grid;
+  overflow: hidden;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.graph-node-name .muted {
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+/* On a phone the owner heads its list, without links. */
+@media (max-width: 40rem) {
+  .graph-group {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .graph-links {
+    display: none;
+  }
 }

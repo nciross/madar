@@ -12,6 +12,7 @@ import {
   textSizes,
 } from "../ui/Accessibility";
 import { applyLayout, type Layout, storedLayout } from "../ui/Layout";
+import { Segmented } from "../ui/Segmented";
 import { Switch } from "../ui/Switch";
 import { applyTheme, storedTheme, type Theme } from "../ui/Theme";
 
@@ -234,31 +235,6 @@ function Setting({ id, title, hint, className, children }: SettingProps) {
       <fieldset className="setting-control" aria-labelledby={id}>
         {children}
       </fieldset>
-    </div>
-  );
-}
-
-type SegmentedProps<T extends string> = {
-  choices: { value: T; label: string; icon: ReactNode }[];
-  chosen: T;
-  onChoose: (value: T) => void;
-};
-
-/** A few exclusive choices side by side, as in Edge's appearance setting. */
-function Segmented<T extends string>({ choices, chosen, onChoose }: SegmentedProps<T>) {
-  return (
-    <div className="seg">
-      {choices.map((choice) => (
-        <button
-          key={choice.value}
-          type="button"
-          aria-pressed={chosen === choice.value}
-          onClick={() => onChoose(choice.value)}
-        >
-          {choice.icon}
-          {choice.label}
-        </button>
-      ))}
     </div>
   );
 }

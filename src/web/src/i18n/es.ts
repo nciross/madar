@@ -134,9 +134,13 @@ export const es: Messages = {
     viewAll: (count) => `Ver los ${count}`,
     search: (section) => `Buscar en ${section}`,
     searchPlaceholder: "Buscar por nombre o responsable",
-    galaxyView: "Vista galaxia",
+    view: "Vista",
+    list: "Lista",
+    cards: "Tarjetas",
+    graph: "Grafo",
+    graphLabel:
+      "Quién construye qué: cada responsable y sus proyectos. Línea continua: en producción; discontinua: en curso.",
     noMatch: "Ningún proyecto coincide.",
-    galaxy: "Galaxia",
     star: (name, agent, live) =>
       `${name}, ${agent ? "agente" : "aplicación"}, ${live ? "en producción" : "en curso"}`,
   },
