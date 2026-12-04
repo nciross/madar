@@ -172,6 +172,7 @@ public sealed class BuildExecutor(
             item.Id,
             implementation.Changes,
             cancellationToken);
+        await WroteAsync(run, branch, pull.Head, cancellationToken);
         var summary = implementation.Summary;
         for (var repair = 1; await WaitForChecksAsync(run, project, item, pull, cancellationToken) is { } failed; repair++)
         {
@@ -183,13 +184,25 @@ public sealed class BuildExecutor(
             await StepAsync(run, $"#{item.Id} Fixing what the checks found", cancellationToken);
             Apply(files, implementation.Changes);
             implementation = await AskAsync(run, task, files, failed.Problems, cancellationToken);
-            await repositories.UpdatePullRequestAsync(
+            var repaired = await repositories.UpdatePullRequestAsync(
                 project.Slug, branch, $"Repair {task.Title}", implementation.Changes, cancellationToken);
+            await WroteAsync(run, branch, repaired, cancellationToken);
             pull = failed;
             await Task.Delay(MergeCheck, clock, cancellationToken);
         }
 
+        run.TaskEnded();
         await SayAsync(run, $"#{item.Id} {summary}", cancellationToken);
+    }
+
+    // The preview shows the task's branch as soon as the AI has pushed to it, before the checks and the merge.
+    private async Task WroteAsync(BuildRun run, string branch, string? commit, CancellationToken cancellationToken)
+    {
+        if (BuildRun.IsCommit(commit) && branch.Length <= BuildRun.MaxBranchLength)
+        {
+            run.Wrote(branch, commit!);
+            await SaveAsync(run, cancellationToken);
+        }
     }
 
     private async Task<Implementation> AskAsync(

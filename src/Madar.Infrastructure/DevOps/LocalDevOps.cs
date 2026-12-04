@@ -89,6 +89,7 @@ public sealed class LocalDevOps(string root, TimeProvider clock) : IConnections,
         {
             var repository = Repository(slug);
             await Git(repository, cancellationToken, "checkout", "-B", branch, "main");
+            string head;
             try
             {
                 foreach (var change in changes)
@@ -105,6 +106,7 @@ public sealed class LocalDevOps(string root, TimeProvider clock) : IConnections,
 
                 await Git(repository, cancellationToken, "add", "--all", "--force");
                 await Commit(repository, $"{title}\n\nFixes #{workItemId}", cancellationToken);
+                head = (await Git(repository, cancellationToken, "rev-parse", "HEAD")).Trim();
             }
             finally
             {
@@ -116,7 +118,8 @@ public sealed class LocalDevOps(string root, TimeProvider clock) : IConnections,
             await Git(
                 repository, cancellationToken, [.. Identity, "merge", "--no-ff", "-m", $"{title} (#{workItemId})", branch]);
             var board = await LoadAsync(slug, cancellationToken);
-            var pull = new PullRequest(board.Pulls.Count + 1, title, PullRequestState.Merged, Url: null, Problems: []);
+            var pull = new PullRequest(
+                board.Pulls.Count + 1, title, PullRequestState.Merged, Url: null, Problems: [], Head: head);
             board.Pulls.Add(pull);
             SetState(board, workItemId, WorkItemState.Done);
             await SaveAsync(slug, board, cancellationToken);
@@ -124,7 +127,7 @@ public sealed class LocalDevOps(string root, TimeProvider clock) : IConnections,
         });
 
     // A local pull request is merged when it opens, so there is never one to update.
-    public Task UpdatePullRequestAsync(
+    public Task<string?> UpdatePullRequestAsync(
         string slug,
         string branch,
         string message,

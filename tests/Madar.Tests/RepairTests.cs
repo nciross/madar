@@ -46,6 +46,21 @@ public sealed class RepairTests : IDisposable
         Assert.Equal(2, checks.Repairs.Count);
     }
 
+    [Fact]
+    public async Task The_run_shows_each_commit_of_the_task_until_it_ends()
+    {
+        _model.Answer(OneTask).Answer(Change("broken")).Answer(Change("fixed"));
+        var checks = new FailingChecks(failures: 1);
+        checks.Peek = () => _db.BuildRuns.AsNoTracking().Single().PreviewCommit;
+
+        var run = await Build(checks);
+
+        Assert.Equal(BuildStatus.Succeeded, run.Status);
+        Assert.Equal([FailingChecks.Opened, FailingChecks.Repaired], checks.Seen.Distinct());
+        Assert.Null(run.PreviewBranch);
+        Assert.Null(run.PreviewCommit);
+    }
+
     public void Dispose() => _db.Dispose();
 
     private static string Change(string content) =>
@@ -76,9 +91,17 @@ public sealed class RepairTests : IDisposable
 
     private sealed class FailingChecks(int failures) : IRepositories, IBoards, IPlatformProjects
     {
+        public const string Opened = "1111111111111111111111111111111111111111";
+        public const string Repaired = "2222222222222222222222222222222222222222";
+
         private int _failuresLeft = failures;
 
         public List<IReadOnlyList<FileChange>> Repairs { get; } = [];
+
+        /// <summary>Reads the run's preview commit each time the checks are looked at.</summary>
+        public Func<string?>? Peek { get; set; }
+
+        public List<string?> Seen { get; } = [];
 
         public Task<bool> ExistsAsync(string slug, CancellationToken cancellationToken) => Task.FromResult(true);
 
@@ -103,9 +126,10 @@ public sealed class RepairTests : IDisposable
             string title,
             int workItemId,
             IReadOnlyList<FileChange> changes,
-            CancellationToken cancellationToken) => Pull(PullRequestState.Open);
+            CancellationToken cancellationToken) =>
+            Task.FromResult(new PullRequest(1, "T", PullRequestState.Open, null, [], Opened));
 
-        public Task UpdatePullRequestAsync(
+        public Task<string?> UpdatePullRequestAsync(
             string slug,
             string branch,
             string message,
@@ -113,11 +137,20 @@ public sealed class RepairTests : IDisposable
             CancellationToken cancellationToken)
         {
             Repairs.Add(changes);
-            return Task.CompletedTask;
+            return Task.FromResult<string?>(Repaired);
         }
 
-        public Task<PullRequest> GetPullRequestAsync(string slug, int id, CancellationToken cancellationToken) =>
-            _failuresLeft-- > 0 ? Pull(PullRequestState.Open, "error CS1002: ; expected") : Pull(PullRequestState.Merged);
+        public Task<PullRequest> GetPullRequestAsync(string slug, int id, CancellationToken cancellationToken)
+        {
+            if (Peek is not null)
+            {
+                Seen.Add(Peek());
+            }
+
+            return _failuresLeft-- > 0
+                ? Pull(PullRequestState.Open, "error CS1002: ; expected")
+                : Pull(PullRequestState.Merged);
+        }
 
         public Task<WorkItem> CreateAsync(string slug, string title, string description, CancellationToken cancellationToken) =>
             Task.FromResult(new WorkItem(1, title, description, WorkItemState.New, null));

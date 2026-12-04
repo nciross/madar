@@ -94,6 +94,10 @@ public sealed class BuildRun
         Version++;
     }
 
+    /// <summary>A full commit id: 40 lowercase hexadecimal characters.</summary>
+    public static bool IsCommit(string? commit) =>
+        commit is { Length: CommitLength } && commit.All(char.IsAsciiHexDigitLower);
+
     /// <summary>The AI pushed a commit to a task branch: the preview can show it before the merge.</summary>
     public void Wrote(string branch, string commit)
     {
@@ -103,7 +107,7 @@ public sealed class BuildRun
             throw new ArgumentException($"A branch name has at most {MaxBranchLength} characters.", nameof(branch));
         }
 
-        if (commit.Length != CommitLength || !commit.All(char.IsAsciiHexDigitLower))
+        if (!IsCommit(commit))
         {
             throw new ArgumentException("A commit is 40 lowercase hexadecimal characters.", nameof(commit));
         }

@@ -170,7 +170,7 @@ public sealed partial class AzureDevOps(
             $"{Repository(slug, "/refs")}?{Version}",
             new[] { new { name = $"refs/heads/{branch}", oldObjectId = EmptyCommit, newObjectId = main } },
             cancellationToken);
-        await PushAsync(slug, branch, main, $"{title}\n\nFixes #{workItemId}", changes, existing, cancellationToken);
+        var pushed = await PushAsync(slug, branch, main, $"{title}\n\nFixes #{workItemId}", changes, existing, cancellationToken);
 
         var pull = await CallAsync(HttpMethod.Post, $"{Repository(slug, "/pullrequests")}?{Version}", new
         {
@@ -218,10 +218,10 @@ public sealed partial class AzureDevOps(
                 completionOptions = new { deleteSourceBranch = true, transitionWorkItems = true, mergeStrategy = "squash" },
             },
             cancellationToken);
-        return ToPullRequest(slug, pull, [], await RootAsync(cancellationToken));
+        return ToPullRequest(slug, pull, [], await RootAsync(cancellationToken), PushedCommit(pushed));
     }
 
-    public async Task UpdatePullRequestAsync(
+    public async Task<string?> UpdatePullRequestAsync(
         string slug,
         string branch,
         string message,
@@ -236,8 +236,11 @@ public sealed partial class AzureDevOps(
         var tip = Values(refs).First()["objectId"]!.GetValue<string>();
         var existing = (await ListPathsAsync(slug, branch, cancellationToken)).ToHashSet(StringComparer.Ordinal);
         var applicable = changes.Where(change => change.Content is not null || existing.Contains(change.Path)).ToList();
-        await PushAsync(slug, branch, tip, message, applicable, existing, cancellationToken);
+        return PushedCommit(await PushAsync(slug, branch, tip, message, applicable, existing, cancellationToken));
     }
+
+    private static string? PushedCommit(JsonNode push) =>
+        push["refUpdates"]?.AsArray().FirstOrDefault()?["newObjectId"]?.GetValue<string>();
 
     public async Task<PullRequest> GetPullRequestAsync(string slug, int id, CancellationToken cancellationToken)
     {
@@ -455,7 +458,12 @@ public sealed partial class AzureDevOps(
         return Values(pulls).FirstOrDefault();
     }
 
-    private static PullRequest ToPullRequest(string slug, JsonNode pull, IReadOnlyList<string> problems, string root)
+    private static PullRequest ToPullRequest(
+        string slug,
+        JsonNode pull,
+        IReadOnlyList<string> problems,
+        string root,
+        string? head = null)
     {
         var id = pull["pullRequestId"]!.GetValue<int>();
         return new PullRequest(
@@ -468,7 +476,8 @@ public sealed partial class AzureDevOps(
                 _ => PullRequestState.Open,
             },
             $"{root}/_git/{slug}/pullrequest/{id}",
-            problems);
+            problems,
+            head ?? pull["lastMergeSourceCommit"]?["commitId"]?.GetValue<string>());
     }
 
     private Task<JsonNode> PushAsync(
