@@ -1,10 +1,24 @@
-import { type Ref, useEffect, useId, useRef } from "react";
-import { ANTENNA, ANTENNA_WEIGHT, BALL, ELLIPSE, EYES, MOON, RING_WEIGHT } from "../brand/geometry";
+import { type Ref, useEffect, useRef } from "react";
+import {
+  ANTENNA,
+  ANTENNA_WEIGHT,
+  BALL,
+  ELLIPSE,
+  EYES,
+  LOCKUP_WIDTH,
+  MOON,
+  RING_WEIGHT,
+  WORDMARK,
+  WORDMARK_WEIGHT,
+} from "../brand/geometry";
+import { armAngle } from "./layout";
 
 /*
- * The sign-in sky: stars at several depths that lean toward the pointer and brighten around it, an
- * occasional shooting star, and Madar's robot flying after the pointer like a small drone, its eyes
- * on it. Decoration only: hidden from assistive technology, and still when motion is reduced.
+ * The sign-in sky: a spiral galaxy that turns, stars at several depths that lean toward the pointer
+ * and make way around it, a shooting star now and then, and Madar's robot full of energy: it
+ * keeps to the middle, leaning toward the pointer and following it with its eyes, and gets excited
+ * when the person points at Sign in: it bounces, wiggles its antenna and throws sparkles.
+ * Decoration only: hidden from assistive technology, and still when motion is reduced.
  */
 
 type Star = {
@@ -18,14 +32,27 @@ type Star = {
   color: string;
 };
 
+type Grain = { arm: number; distance: number; spread: number; size: number; color: string };
+type Spark = { x: number; y: number; dx: number; dy: number; life: number; color: string };
 type Streak = { x: number; y: number; dx: number; dy: number; life: number };
 
 const PARALLAX = 36;
 const HALO = 150;
+const GALAXY_TURN_MS = 90_000;
+const ROLL_MS = 650;
+const HOP_MS = 520;
+const JOY_MS = 900;
 
-export function Sky() {
+/** excited: the person points at or focuses Sign in, and the robot gets excited. */
+export function Sky({ excited = false }: { excited?: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const robotRef = useRef<SVGSVGElement>(null);
+  const excitedRef = useRef(excited);
+
+  useEffect(() => {
+    excitedRef.current = excited;
+    robotRef.current?.classList.toggle("is-excited", excited);
+  }, [excited]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -38,20 +65,25 @@ export function Sky() {
 
     const style = getComputedStyle(canvas);
     const color = (name: string) => style.getPropertyValue(name).trim();
-    const [dust, light, gold, coral] = [
+    const [dust, light, gold, coral, blue] = [
       "--color-sky-dust",
       "--color-sky-text",
       "--color-app",
       "--color-agent",
-    ].map(color) as [string, string, string, string];
+      "--color-logo-on-sky",
+    ].map(color) as [string, string, string, string, string];
 
     const eyes = robot.querySelector<SVGGElement>(".mascot-eyes");
     const glints = robot.querySelector<SVGGElement>(".mascot-glints");
-    const thrust = robot.querySelector<SVGEllipseElement>(".mascot-thrust");
-    const moon = robot.querySelector<SVGCircleElement>(".mascot-moon");
+    const antenna = robot.querySelector<SVGGElement>(".mascot-antenna-group");
+    let nextCheer = 0;
+    const sun = robot.querySelector<SVGCircleElement>(".mascot-sun");
+    let sunTurn: number = MOON.t;
 
     const still = window.matchMedia("(prefers-reduced-motion: reduce)");
     let stars: Star[] = [];
+    let grains: Grain[] = [];
+    const sparks: Spark[] = [];
     let streak: Streak | undefined;
     let nextStreak = 4000;
     let frame = 0;
@@ -59,15 +91,23 @@ export function Sky() {
     let width = 0;
     let height = 0;
     let scale = 1;
-    // The pointer in the sky's own coordinates, and when it last moved.
+    // The pointer in the sky's own coordinates.
     let pointer: { x: number; y: number } | undefined;
-    let movedAt = -Infinity;
+    // The robot: where it is, how fast it goes, and what trick it is doing.
     const position = { x: 0, y: 0 };
+    const velocity = { x: 0, y: 0 };
     let tilt = 0;
+    let wag = 0;
     let nextBlink = 2500;
+    let rollStart = -Infinity;
+    let rollDirection = 1;
+    let hopStart = -Infinity;
+    let joyStart = -Infinity;
+    let wasFast = false;
+    let calmSince = 0;
 
     function populate() {
-      const count = Math.min(1600, Math.round((width * height) / (420 * scale * scale)));
+      const count = Math.min(1400, Math.round((width * height) / (520 * scale * scale)));
       stars = Array.from({ length: count }, () => {
         const pick = Math.random();
         return {
@@ -78,7 +118,19 @@ export function Sky() {
           alpha: 0.35 + Math.random() * 0.6,
           phase: Math.random() * Math.PI * 2,
           speed: 0.6 + Math.random() * 1.8,
-          color: pick < 0.07 ? gold : pick < 0.11 ? coral : pick < 0.55 ? light : dust,
+          color: pick < 0.06 ? gold : pick < 0.1 ? coral : pick < 0.55 ? light : dust,
+        };
+      });
+      const grainCount = Math.min(2600, Math.round((width * height) / (300 * scale * scale)));
+      grains = Array.from({ length: grainCount }, () => {
+        const distance = Math.random() ** 0.7;
+        const heat = distance + (Math.random() - 0.5) * 0.3;
+        return {
+          arm: Math.random() < 0.5 ? 0 : 1,
+          distance,
+          spread: (Math.random() + Math.random() + Math.random() - 1.5) * 0.85,
+          size: 0.4 + Math.random() ** 4 * 1.4,
+          color: heat < 0.28 ? gold : heat < 0.5 ? coral : dust,
         };
       });
     }
@@ -109,7 +161,33 @@ export function Sky() {
       }
       const box = sky.getBoundingClientRect();
       pointer = { x: event.clientX - box.left, y: event.clientY - box.top };
-      movedAt = performance.now();
+    }
+
+    // A click or tap in the sky: the robot jumps and spins for joy.
+    function onPress(event: PointerEvent) {
+      if (!sky) {
+        return;
+      }
+      const box = sky.getBoundingClientRect();
+      if (event.clientX <= box.right && event.clientY <= box.bottom) {
+        joyStart = performance.now();
+        burst(position.x, position.y, 18);
+      }
+    }
+
+    function burst(x: number, y: number, count: number) {
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 0.08 + Math.random() * 0.18;
+        sparks.push({
+          x,
+          y,
+          dx: Math.cos(angle) * speed,
+          dy: Math.sin(angle) * speed,
+          life: 1,
+          color: [gold, light, blue, coral][i % 4] ?? light,
+        });
+      }
     }
 
     function draw(now: number, step: number) {
@@ -130,8 +208,8 @@ export function Sky() {
       context.globalCompositeOperation = "source-over";
       context.globalAlpha = 1;
       context.clearRect(0, 0, width, height);
-      nebula(context);
       context.globalCompositeOperation = "lighter";
+      galaxy(context, now, lean);
 
       for (const star of stars) {
         if (!still.matches) {
@@ -169,29 +247,72 @@ export function Sky() {
       }
 
       if (!still.matches) {
+        trail(context, step);
         shootingStar(context, step);
       }
     }
 
-    // A faint gold and coral haze, so the night is not flat.
-    function nebula(target: CanvasRenderingContext2D) {
-      for (const [x, y, radius, tint] of [
-        [0.3, 0.35, 0.55, gold],
-        [0.72, 0.62, 0.5, coral],
-      ] as const) {
-        const haze = target.createRadialGradient(
-          x * width,
-          y * height,
+    // A spiral galaxy seen at an angle, turning slowly, leaning a little with the pointer.
+    function galaxy(target: CanvasRenderingContext2D, now: number, lean: { x: number; y: number }) {
+      const cx = width * 0.5 - lean.x * 18 * scale;
+      const cy = height * 0.5 - lean.y * 18 * scale;
+      const radius = Math.min(width, height) * 0.46;
+      const turn = still.matches ? 0 : (now / GALAXY_TURN_MS) * 2 * Math.PI;
+      const squash = 0.62;
+
+      target.save();
+      target.translate(cx, cy);
+      target.scale(radius, radius * squash);
+      const core = target.createRadialGradient(0, 0, 0, 0, 0, 0.9);
+      core.addColorStop(0, gold);
+      core.addColorStop(0.18, coral);
+      core.addColorStop(1, "transparent");
+      target.globalAlpha = 0.26;
+      target.fillStyle = core;
+      target.fillRect(-1, -1, 2, 2);
+      target.restore();
+
+      for (const grain of grains) {
+        const angle = armAngle(grain.arm, grain.distance, 1) + grain.spread + turn;
+        target.globalAlpha = 0.85 - grain.distance * 0.5;
+        target.fillStyle = grain.color;
+        target.beginPath();
+        target.arc(
+          cx + Math.cos(angle) * grain.distance * radius,
+          cy + Math.sin(angle) * grain.distance * radius * squash,
+          grain.size * scale,
           0,
-          x * width,
-          y * height,
-          radius * Math.max(width, height),
+          Math.PI * 2,
         );
-        haze.addColorStop(0, tint);
-        haze.addColorStop(1, "transparent");
-        target.globalAlpha = 0.09;
-        target.fillStyle = haze;
-        target.fillRect(0, 0, width, height);
+        target.fill();
+      }
+    }
+
+    // Sparkles the robot leaves behind it, drifting and fading.
+    function trail(target: CanvasRenderingContext2D, step: number) {
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const spark = sparks[i];
+        if (!spark) {
+          continue;
+        }
+        spark.x += spark.dx * step;
+        spark.y += spark.dy * step;
+        spark.life -= step / 700;
+        if (spark.life <= 0) {
+          sparks.splice(i, 1);
+          continue;
+        }
+        target.globalAlpha = spark.life;
+        target.fillStyle = spark.color;
+        target.beginPath();
+        target.arc(
+          spark.x * scale,
+          spark.y * scale,
+          (0.6 + spark.life * 1.8) * scale,
+          0,
+          Math.PI * 2,
+        );
+        target.fill();
       }
     }
 
@@ -244,31 +365,96 @@ export function Sky() {
       const size = robot.clientWidth;
       const rest = home();
       const time = now / 1000;
-      const idle = now - movedAt > 2500;
-
-      // It follows the pointer while it moves, then wanders back near its place.
-      const goal =
-        pointer && !idle
-          ? pointer
-          : {
-              x: rest.x + Math.sin(time * 0.4) * boxWidth * 0.12,
-              y: rest.y + Math.sin(time * 0.7) * boxHeight * 0.05,
-            };
+      // It keeps its place in the middle, leaning a little toward the pointer.
+      const toward = pointer ?? rest;
+      const away = Math.hypot(toward.x - rest.x, toward.y - rest.y) || 1;
+      const leanBy = Math.min(28, away * 0.08);
+      const goal = {
+        x: rest.x + ((toward.x - rest.x) / away) * leanBy,
+        y: rest.y + ((toward.y - rest.y) / away) * leanBy,
+      };
+      // Pointing at Sign in gets it excited: it bounces and throws sparkles all the while.
+      const excitedNow = excitedRef.current && !still.matches;
+      if (excitedNow && now > nextCheer) {
+        burst(position.x, position.y - size * 0.2, 6);
+        nextCheer = now + 260;
+      }
       const margin = size * 0.55;
-      const bottom = boxHeight - margin;
       const target = {
         x: Math.max(margin, Math.min(boxWidth - margin, goal.x)),
-        y: Math.max(margin * 0.8, Math.min(Math.max(margin, bottom), goal.y)),
+        y: Math.max(margin * 0.8, Math.min(boxHeight - margin, goal.y)),
       };
-      const ease = still.matches ? 1 : 1 - 0.955 ** (step / 16);
-      const dx = (target.x - position.x) * ease;
-      const dy = (target.y - position.y) * ease;
-      position.x += dx;
-      position.y += dy;
-      const speed = Math.hypot(dx, dy) / Math.max(step / 16, 1);
-      tilt += (Math.max(-16, Math.min(16, dx * 2.2)) - tilt) * 0.12;
-      const bob = still.matches ? 0 : Math.sin(time * 2.2) * 5;
-      robot.style.transform = `translate(${position.x - size / 2}px, ${position.y - size / 2 + bob}px) rotate(${tilt}deg)`;
+
+      if (still.matches) {
+        Object.assign(position, rest);
+        velocity.x = 0;
+        velocity.y = 0;
+      } else {
+        // A spring with a little give: it overshoots, then settles.
+        const frames = step / 16;
+        velocity.x += (target.x - position.x) * 0.045 * frames;
+        velocity.y += (target.y - position.y) * 0.045 * frames;
+        const damping = 0.8 ** frames;
+        velocity.x *= damping;
+        velocity.y *= damping;
+        position.x += velocity.x * frames;
+        position.y += velocity.y * frames;
+      }
+      const speed = Math.hypot(velocity.x, velocity.y);
+
+      // A fast swipe sets off a barrel roll; when it calms down, a happy hop.
+      const fast = speed > 22;
+      if (fast && !wasFast && now - rollStart > ROLL_MS * 2) {
+        rollStart = now;
+        rollDirection = velocity.x >= 0 ? 1 : -1;
+        burst(position.x, position.y, 10);
+      }
+      wasFast = fast;
+      if (speed > 6) {
+        calmSince = now;
+      } else if (calmSince && now - calmSince > 250 && now - hopStart > HOP_MS * 3) {
+        hopStart = now;
+        calmSince = 0;
+      }
+      if (speed > 5 && !still.matches && Math.random() < Math.min(0.9, speed / 30)) {
+        sparks.push({
+          x: position.x - velocity.x * 1.5 + (Math.random() - 0.5) * 10,
+          y: position.y - velocity.y * 1.5 + size * 0.15,
+          dx: -velocity.x * 0.004 + (Math.random() - 0.5) * 0.03,
+          dy: -velocity.y * 0.004 + Math.random() * 0.03,
+          life: 1,
+          color: Math.random() < 0.5 ? blue : light,
+        });
+      }
+
+      const roll = Math.min(1, (now - rollStart) / ROLL_MS);
+      const hop = Math.min(1, (now - hopStart) / HOP_MS);
+      const joy = Math.min(1, (now - joyStart) / JOY_MS);
+      const ease = (t: number) => 1 - (1 - t) ** 3;
+      const spin =
+        (roll < 1 ? ease(roll) * 360 * rollDirection : 0) + (joy < 1 ? ease(joy) * 720 : 0);
+      const lift =
+        (hop < 1 ? Math.sin(hop * Math.PI) * 26 : 0) +
+        (joy < 1 ? Math.sin(joy * Math.PI) * 60 : 0) +
+        (excitedNow ? Math.abs(Math.sin(time * 11)) * 16 : 0);
+
+      tilt += (Math.max(-28, Math.min(28, velocity.x * 1.6)) - tilt) * 0.2;
+      // Squash and stretch along the way it moves, and a little bounce when it lands.
+      const stretch = Math.min(0.24, speed * 0.012);
+      const landing = hop < 1 && hop > 0.85 ? (1 - hop) * 1.2 : 0;
+      const sx = 1 + stretch - landing * 0.5;
+      const sy = 1 - stretch * 0.6 + landing * 0.2;
+      const bob = still.matches ? 0 : Math.sin(time * 3.2) * 6;
+      robot.style.transform =
+        `translate(${position.x - size / 2}px, ${position.y - size / 2 + bob - lift}px) ` +
+        `rotate(${tilt + spin}deg) scale(${sx}, ${sy})`;
+
+      // The antenna wags with the moves and keeps swinging a moment after.
+      wag += (-velocity.x * 2.2 + (excitedNow ? Math.sin(time * 24) * 22 : 0) - wag) * 0.3;
+      antenna?.setAttribute(
+        "transform",
+        `rotate(${(wag + Math.sin(time * 9) * Math.min(12, speed)).toFixed(1)} ${BALL.cx} ${ELLIPSE.cy - ELLIPSE.ry})`,
+      );
 
       // Eyes on the pointer, wherever it is on the page; ahead when there is none.
       const look = pointer ?? { x: position.x, y: position.y + 40 };
@@ -281,35 +467,37 @@ export function Sky() {
       eyes?.setAttribute("transform", `translate(${ex} ${ey})`);
       glints?.setAttribute("transform", `translate(${ex * 1.25} ${ey * 1.25})`);
 
-      // A blink every few seconds.
+      // A blink every few seconds; eyes squeezed shut with joy while it spins.
       nextBlink -= step;
       const blink = nextBlink < 140 ? Math.abs(nextBlink - 70) / 70 : 1;
       if (nextBlink <= 0) {
-        nextBlink = 2800 + Math.random() * 3200;
+        nextBlink = 2400 + Math.random() * 2800;
       }
-      eyes?.style.setProperty("--blink", String(Math.max(0.1, blink)));
-      glints?.style.setProperty("opacity", blink < 0.5 ? "0" : "1");
+      const squeeze = joy < 1 || roll < 1 ? 0.25 : 1;
+      eyes?.style.setProperty("--blink", String(Math.max(0.1, Math.min(blink, squeeze))));
+      glints?.style.setProperty("opacity", blink < 0.5 || squeeze < 1 ? "0" : "1");
 
-      thrust?.setAttribute("opacity", String(Math.min(0.95, 0.35 + speed * 0.09)));
-      thrust?.setAttribute("ry", String(9 + Math.min(10, speed * 1.1)));
-
-      // The moon goes round the orbit, the app the robot is building.
-      const turn = MOON.t + (still.matches ? 0 : time * 0.9);
+      // The golden sun goes round the orbit, faster when the robot is on the move.
+      if (!still.matches) {
+        sunTurn += (step / 1000) * (1.1 + Math.min(6, speed * 0.25) + (excitedNow ? 5 : 0));
+      }
       const orbitTilt = (ELLIPSE.tilt * Math.PI) / 180;
-      moon?.setAttribute(
+      const c = Math.cos(sunTurn);
+      const s = Math.sin(sunTurn);
+      sun?.setAttribute(
         "cx",
         (
           ELLIPSE.cx +
-          ELLIPSE.rx * Math.cos(turn) * Math.cos(orbitTilt) -
-          ELLIPSE.ry * Math.sin(turn) * Math.sin(orbitTilt)
+          ELLIPSE.rx * c * Math.cos(orbitTilt) -
+          ELLIPSE.ry * s * Math.sin(orbitTilt)
         ).toFixed(1),
       );
-      moon?.setAttribute(
+      sun?.setAttribute(
         "cy",
         (
           ELLIPSE.cy +
-          ELLIPSE.rx * Math.cos(turn) * Math.sin(orbitTilt) +
-          ELLIPSE.ry * Math.sin(turn) * Math.cos(orbitTilt)
+          ELLIPSE.rx * c * Math.sin(orbitTilt) +
+          ELLIPSE.ry * s * Math.cos(orbitTilt)
         ).toFixed(1),
       );
     }
@@ -317,8 +505,8 @@ export function Sky() {
     function loop(now: number) {
       const step = last === undefined ? 16 : Math.min(now - last, 64);
       last = now;
-      draw(now, step);
       fly(now, step);
+      draw(now, step);
       if (!still.matches) {
         frame = requestAnimationFrame(loop);
       }
@@ -340,6 +528,7 @@ export function Sky() {
     });
     observer.observe(canvas);
     window.addEventListener("pointermove", onPointer, { passive: true });
+    window.addEventListener("pointerdown", onPress, { passive: true });
     document.documentElement.addEventListener("pointerleave", onLeave);
     still.addEventListener("change", restart);
 
@@ -347,6 +536,7 @@ export function Sky() {
       cancelAnimationFrame(frame);
       observer.disconnect();
       window.removeEventListener("pointermove", onPointer);
+      window.removeEventListener("pointerdown", onPress);
       document.documentElement.removeEventListener("pointerleave", onLeave);
       still.removeEventListener("change", restart);
     };
@@ -356,30 +546,28 @@ export function Sky() {
     <div className="sky" aria-hidden="true">
       <canvas ref={canvasRef} className="dust" />
       <Mascot ref={robotRef} />
+      {/* The name, drawn from the logo's wordmark, at the bottom left with the slogan. */}
+      <svg className="sky-word" aria-hidden="true" viewBox={`276 24 ${LOCKUP_WIDTH - 268} 170`}>
+        <path
+          d={WORDMARK}
+          fill="none"
+          strokeWidth={WORDMARK_WEIGHT}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
     </div>
   );
 }
 
-/** The logo's robot, awake: the orbit is its head, its eyes follow the pointer, its moon goes round. */
+/** The logo's robot, awake: its eyes follow the pointer, its antenna wags, its golden sun goes round. */
 function Mascot({ ref }: { ref: Ref<SVGSVGElement> }) {
-  const id = useId();
   return (
     <svg ref={ref} className="mascot" viewBox="0 0 256 256" aria-hidden="true">
-      <defs>
-        <radialGradient id={`${id}thrust`}>
-          <stop offset="0" stopColor="var(--color-app)" />
-          <stop offset="1" stopColor="var(--color-app)" stopOpacity="0" />
-        </radialGradient>
-      </defs>
-      <ellipse
-        className="mascot-thrust"
-        cx={ELLIPSE.cx}
-        cy="240"
-        rx="44"
-        ry="9"
-        fill={`url(#${id}thrust)`}
-        opacity="0.4"
-      />
+      <g className="mascot-antenna-group">
+        <path className="mascot-antenna" d={ANTENNA} strokeWidth={ANTENNA_WEIGHT} />
+        <circle className="mascot-ball" cx={BALL.cx} cy={BALL.cy} r={BALL.r} />
+      </g>
       <ellipse
         className="mascot-head"
         cx={ELLIPSE.cx}
@@ -389,10 +577,8 @@ function Mascot({ ref }: { ref: Ref<SVGSVGElement> }) {
         transform={`rotate(${ELLIPSE.tilt} ${ELLIPSE.cx} ${ELLIPSE.cy})`}
         strokeWidth={RING_WEIGHT}
       />
-      {/* The moon goes behind the antenna and over the orbit, which it cuts with a ring of night. */}
-      <circle className="mascot-moon" cx={MOON.cx} cy={MOON.cy} r={MOON.r} />
-      <path className="mascot-antenna" d={ANTENNA} strokeWidth={ANTENNA_WEIGHT} />
-      <circle className="mascot-ball" cx={BALL.cx} cy={BALL.cy} r={BALL.r} />
+      {/* The golden sun rides the orbit, cutting it with a ring of night. */}
+      <circle className="mascot-sun" cx={MOON.cx} cy={MOON.cy} r={MOON.r + 2} />
       <g className="mascot-eyes">
         {EYES.map((eye) => (
           <rect key={eye.x} {...eye} rx={eye.width / 2} />

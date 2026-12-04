@@ -116,6 +116,13 @@ export const zh: Messages = {
     agentHint: "智能体会随你的想法一起保存，直到其工作流编辑器上线。",
     appHint: "接下来给它起个名字。工作室随后编写它并展示运行效果。",
     start: "开始",
+    try: "或者从一个示例开始：",
+    examples: [
+      { label: "会议室预订", text: "让大家预订培训室，并看到还有谁会来。" },
+      { label: "请假申请", text: "让员工申请休假，并查看主管是否已批准。" },
+      { label: "访客登记", text: "在前台登记访客并打印访客证。" },
+      { label: "设备借用", text: "记录谁借了哪台笔记本或投影仪，以及何时归还。" },
+    ],
   },
   table: {
     name: "名称",
@@ -262,6 +269,8 @@ export const zh: Messages = {
   },
   admin: {
     title: "管理",
+    settingsTitle: "平台设置",
+    settingsHint: "这些设置适用于所有项目。每次保存都会记录在下方的历史中。",
     loading: "正在加载设置",
     forbidden: "只有 Madar 管理员可以打开此页面。",
     fields: {

@@ -1,18 +1,27 @@
 import { LogIn } from "lucide-react";
+import { useState } from "react";
 import { Sky } from "../galaxy/Sky";
 import { useText } from "../i18n";
 import { type Stage, StageIcon } from "../ui/StageIcon";
 import { signIn } from "./auth";
+
+/** Madar's brand line, the same in every language. */
+const SLOGAN = "One place to build";
 
 /** What happens after signing in, in the order it happens, each with its stage icon. */
 const steps = ["idea", "build", "test"] as const satisfies Stage[];
 
 export function Welcome() {
   const t = useText();
+  // Pointing at or focusing Sign in gets the robot excited.
+  const [excited, setExcited] = useState(false);
   return (
     <main className="welcome">
       <div className="welcome-sky">
-        <Sky />
+        <Sky excited={excited} />
+        <p className="sky-slogan" lang="en">
+          {SLOGAN}
+        </p>
       </div>
       <div className="welcome-side">
         <div className="welcome-text">
@@ -26,7 +35,15 @@ export function Welcome() {
             ))}
           </ol>
           <div className="welcome-action">
-            <button type="button" className="button" onClick={signIn}>
+            <button
+              type="button"
+              className="button"
+              onClick={signIn}
+              onPointerEnter={() => setExcited(true)}
+              onPointerLeave={() => setExcited(false)}
+              onFocus={() => setExcited(true)}
+              onBlur={() => setExcited(false)}
+            >
               <LogIn className="flip-rtl" aria-hidden="true" />
               {t.welcome.signIn}
             </button>

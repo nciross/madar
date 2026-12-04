@@ -57,7 +57,11 @@ export function AdminPage() {
       )}
       {saved.data && (
         <>
-          <SettingsForm current={saved.data[0]} />
+          <section className="admin-card" aria-labelledby="settings-title">
+            <h2 id="settings-title">{t.admin.settingsTitle}</h2>
+            <p className="muted">{t.admin.settingsHint}</p>
+            <SettingsForm current={saved.data[0]} />
+          </section>
           <History entries={saved.data} />
         </>
       )}
@@ -211,6 +215,10 @@ function History({ entries }: { entries: Settings[] }) {
           const then = valuesOf(previous);
           return (
             <li key={entry.changedAt}>
+              <div className="muted history-meta">
+                <time dateTime={entry.changedAt}>{when(entry.changedAt)}</time>{" "}
+                {t.admin.by(entry.changedBy)}
+              </div>
               <dl className="changes">
                 {fields
                   .filter((field) => now[field.key])
@@ -227,10 +235,6 @@ function History({ entries }: { entries: Settings[] }) {
                     );
                   })}
               </dl>
-              <div className="muted">
-                <time dateTime={entry.changedAt}>{when(entry.changedAt)}</time>{" "}
-                {t.admin.by(entry.changedBy)}
-              </div>
             </li>
           );
         })}

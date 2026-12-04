@@ -1047,31 +1047,6 @@ textarea {
   color: var(--color-primary);
 }
 
-.skeleton {
-  display: grid;
-  gap: var(--space-sm);
-  width: 100%;
-}
-
-.skeleton-row {
-  height: 56px;
-  border-radius: var(--radius);
-  background: var(--color-line);
-  animation: pulse 1.2s ease-in-out infinite alternate;
-}
-
-.skeleton-row:nth-child(2) {
-  animation-delay: 120ms;
-}
-
-.skeleton-row:nth-child(3) {
-  animation-delay: 240ms;
-}
-
-.skeleton-row:nth-child(4) {
-  animation-delay: 360ms;
-}
-
 .panel {
   display: grid;
   animation: panel-in 320ms var(--ease);
@@ -1166,7 +1141,34 @@ textarea {
 }
 
 /* The moon passes in front of the orbit, with a ring of night around it. */
-.mascot-moon {
+/* Pointing at Sign in: the robot's eyes open wide with excitement. */
+.mascot.is-excited .mascot-eyes rect {
+  scale: 1.2 calc(var(--blink, 1) * 1.2);
+}
+
+/* The name and the slogan, at the bottom left of the sky, where the logo used to sit. */
+.sky-word {
+  position: absolute;
+  bottom: clamp(64px, 9vh, 104px);
+  left: clamp(24px, 4vw, 64px);
+  width: clamp(130px, 12vw, 190px);
+  overflow: visible;
+  pointer-events: none;
+  stroke: var(--color-sky-text);
+}
+
+.sky-slogan {
+  position: absolute;
+  bottom: clamp(24px, 4.5vh, 56px);
+  left: clamp(24px, 4vw, 64px);
+  margin: 0;
+  color: var(--color-sky-dust);
+  font-size: clamp(0.9375rem, 0.6vw + 0.7rem, 1.125rem);
+  letter-spacing: 0.01em;
+  pointer-events: none;
+}
+
+.mascot-sun {
   fill: var(--color-app);
   stroke: var(--color-sky);
   stroke-width: 10;
@@ -1359,9 +1361,25 @@ a.button {
 }
 
 .message-person {
-  justify-self: end;
   background: var(--color-primary);
   color: var(--color-on-primary);
+}
+
+/* The studio speaks with the robot's face; the person's messages sit on the other side. */
+.message-row {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-sm);
+}
+
+.message-row-person {
+  justify-content: flex-end;
+}
+
+.message-mark {
+  flex: none;
+  width: 30px;
+  margin-block-end: 2px;
 }
 
 .run-error {
@@ -1742,6 +1760,44 @@ a.button {
   text-decoration: none;
 }
 
+/* Administration: the settings in one card, the history as cards that lead with when and who. */
+.admin-card {
+  display: grid;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  box-shadow: var(--shadow);
+}
+
+.admin-card > .form-stack {
+  margin-top: var(--space-sm);
+}
+
+.history .list {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.history .list li {
+  display: grid;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-lg);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.history-meta {
+  font-size: 0.875rem;
+}
+
+.changes .changed {
+  padding-inline-start: var(--space-sm);
+  border-inline-start: 3px solid var(--color-primary);
+}
+
 /* On a phone the chat and the app each get the whole screen. */
 .panes {
   display: flex;
@@ -1915,11 +1971,52 @@ a.button {
   padding-top: var(--space-md);
 }
 
+.home-mark {
+  justify-self: center;
+  width: 72px;
+  margin-block-end: calc(-1 * var(--space-sm));
+}
+
 .home h1 {
   text-align: center;
   font-size: clamp(1.75rem, 2.4vw + 1rem, 2.375rem);
   letter-spacing: -0.015em;
   text-wrap: balance;
+}
+
+/* Example ideas under the box: quiet pills, gone as soon as the person types. */
+.idea-examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  margin-top: calc(-1 * var(--space-sm));
+}
+
+.idea-example {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: inherit;
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.idea-example:hover {
+  border-color: var(--color-primary);
+  background: var(--color-selected);
+}
+
+.idea-example .lucide {
+  width: 18px;
+  height: 18px;
 }
 
 .idea-box {
@@ -2844,5 +2941,61 @@ a.button {
   .button-quiet:active,
   .icon-button:active {
     scale: none;
+  }
+}
+
+/* Loading: the golden sun goes round the robot's orbit while the robot bobs and blinks. */
+.loader {
+  display: grid;
+  place-items: center;
+  padding: var(--space-xl) 0;
+}
+
+.loader-mark {
+  overflow: visible;
+  animation: loader-bob 1.6s ease-in-out infinite;
+}
+
+.loader-sun {
+  fill: var(--color-logo-moon);
+  stroke: var(--color-background);
+  stroke-width: 10;
+}
+
+.loader-eyes rect {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: loader-blink 3.2s infinite;
+}
+
+@keyframes loader-bob {
+  50% {
+    translate: 0 -5px;
+  }
+}
+
+@keyframes loader-blink {
+  0%,
+  90%,
+  100% {
+    scale: 1 1;
+  }
+
+  95% {
+    scale: 1 0.1;
+  }
+}
+
+/* Before the app's code arrives, the same robot waits in the middle of the page. */
+#root > .boot {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader-mark,
+  .loader-eyes rect {
+    animation: none;
   }
 }
