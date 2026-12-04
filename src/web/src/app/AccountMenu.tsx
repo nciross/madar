@@ -3,7 +3,7 @@ import { useText } from "../i18n";
 import { AdministrationIcon, HelpIcon, PreferencesIcon, SignOutIcon } from "../icons/MadarIcons";
 import { Avatar } from "./Avatar";
 import { signOut } from "./auth";
-import { navigate } from "./navigation";
+import { navigate, usePath } from "./navigation";
 
 type Props = {
   name: string | undefined;
@@ -22,6 +22,8 @@ type Props = {
 export function AccountMenu({ name, email, isAdmin, placement }: Props) {
   const t = useText();
   const id = `account-menu-${placement}`;
+  const path = usePath();
+  const here = (target: string) => (path === target ? "page" : undefined);
 
   function open(path: string) {
     document.getElementById(id)?.hidePopover();
@@ -51,18 +53,33 @@ export function AccountMenu({ name, email, isAdmin, placement }: Props) {
           </span>
         </div>
         <div className="account-section">
-          <button type="button" className="account-item" onClick={() => open("/preferences")}>
+          <button
+            type="button"
+            className="account-item"
+            aria-current={here("/preferences")}
+            onClick={() => open("/preferences")}
+          >
             <PreferencesIcon aria-hidden="true" />
             {t.account.preferences}
           </button>
           {/* Hides the entry only. The API decides who is an administrator. */}
           {isAdmin && (
-            <button type="button" className="account-item" onClick={() => open("/admin")}>
+            <button
+              type="button"
+              className="account-item"
+              aria-current={here("/admin")}
+              onClick={() => open("/admin")}
+            >
               <AdministrationIcon aria-hidden="true" />
               {t.nav.administration}
             </button>
           )}
-          <button type="button" className="account-item" onClick={() => open("/help")}>
+          <button
+            type="button"
+            className="account-item"
+            aria-current={here("/help")}
+            onClick={() => open("/help")}
+          >
             <HelpIcon aria-hidden="true" />
             {t.account.help}
           </button>

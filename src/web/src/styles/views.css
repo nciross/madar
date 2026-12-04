@@ -290,6 +290,16 @@
     background: var(--color-raised);
   }
 
+  :root:not([data-nav="top"]) .side-marker::before {
+    content: "";
+    position: absolute;
+    inset-block: 12px;
+    inset-inline-start: 0;
+    width: 3px;
+    border-radius: 3px;
+    background: var(--color-primary);
+  }
+
   :root:not([data-nav="top"]) .side-marker {
     border-radius: var(--radius-control);
     background: var(--color-selected);
@@ -521,6 +531,7 @@
   }
 
   .star path,
+  .account-item .micon,
   .switch-thumb,
   .nav a::after,
   .row-chevron,

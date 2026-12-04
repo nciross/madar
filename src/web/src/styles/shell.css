@@ -144,6 +144,16 @@ a {
   --mi-cut: var(--color-surface);
 }
 
+/* Menus that open from the bar sit on a light surface: their icons keep their tones. */
+.bar .account-menu .micon,
+.bar .notify-menu .micon {
+  --mi-l: initial;
+  --mi-b: initial;
+  --mi-d: initial;
+  --mi-moon: initial;
+  --mi-cut: initial;
+}
+
 h2:has(> .lucide),
 h3:has(> .lucide) {
   display: flex;
@@ -530,7 +540,38 @@ h3 > .lucide {
 }
 
 .account-item:hover {
-  background: var(--color-raised);
+  background: var(--color-selected);
+  color: var(--color-primary);
+}
+
+.account-item:active {
+  background: color-mix(in srgb, var(--color-primary) 18%, var(--color-surface));
+}
+
+/* The page the person is on: tinted, with the accent's small bar at its edge, as in Outlook. */
+.account-item[aria-current="page"] {
+  position: relative;
+  background: var(--color-selected);
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.account-item[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  inset-block: 10px;
+  inset-inline-start: 0;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--color-primary);
+}
+
+.account-item .micon {
+  transition: scale 150ms var(--ease);
+}
+
+.account-item:hover .micon {
+  scale: 1.08;
 }
 
 .account-menu > .account-item,
