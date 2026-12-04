@@ -2023,6 +2023,100 @@ a.button {
   padding-top: var(--space-md);
 }
 
+.build-scene {
+  justify-self: center;
+  width: min(400px, 90vw);
+  overflow: visible;
+  margin-block-end: calc(-1 * var(--space-sm));
+}
+
+/* The illustration's own soft shapes, a little deeper in the dark theme. */
+.scene-halo {
+  fill: var(--illus-halo);
+}
+
+.scene-blob-a {
+  fill: var(--illus-lavender);
+}
+
+.scene-blob-b {
+  fill: var(--illus-mint);
+}
+
+.scene-dot-amber {
+  fill: var(--color-logo-moon);
+  opacity: 0.55;
+}
+
+.scene-shadow {
+  fill: var(--illus-shadow);
+}
+
+.scene-bar,
+.scene-ink-fill {
+  fill: var(--color-primary);
+}
+
+/* Small life: the leaves sway, the studio types, the coffee steams. */
+.scene-plant {
+  transform-box: view-box;
+  transform-origin: 520px 0;
+  animation: scene-sway 6s ease-in-out infinite alternate;
+}
+
+.scene-typing circle {
+  animation: scene-typing 1.4s ease-in-out infinite;
+}
+
+.scene-typing circle:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.scene-typing circle:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.scene-steam {
+  animation: scene-steam 3s ease-in-out infinite;
+}
+
+@keyframes scene-sway {
+  from {
+    rotate: -2deg;
+  }
+
+  to {
+    rotate: 3deg;
+  }
+}
+
+@keyframes scene-typing {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes scene-steam {
+  0%,
+  100% {
+    opacity: 0.2;
+    translate: 0 4px;
+  }
+
+  50% {
+    opacity: 0.9;
+    translate: 0 -2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-plant,
+  .scene-typing circle,
+  .scene-steam {
+    animation: none;
+  }
+}
+
 .home h1 {
   text-align: center;
   font-size: clamp(1.75rem, 2.4vw + 1rem, 2.375rem);

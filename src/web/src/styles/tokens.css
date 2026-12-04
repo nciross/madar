@@ -68,6 +68,12 @@
   --color-logo-moon: light-dark(#f2a93b, #f7b955);
   --color-logo-moon-on-header: #ffc65c;
 
+  /* Illustrations: soft background shapes, deeper in the dark theme. */
+  --illus-halo: light-dark(#eef4fc, #182434);
+  --illus-lavender: light-dark(#ebe8fb, #26233f);
+  --illus-mint: light-dark(#e1f4ef, #14312b);
+  --illus-shadow: light-dark(rgb(29 39 64 / 12%), rgb(0 0 0 / 40%));
+
   /* Fixed values for the Preferences page's theme previews, whatever theme is showing. */
   --preview-light-page: #ffffff;
   --preview-light-card: #ffffff;
