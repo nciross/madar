@@ -132,6 +132,45 @@ public sealed partial class AzureDevOps(
         return files;
     }
 
+    public async Task<IReadOnlyList<SourceFile>> ReadFolderAtAsync(
+        string slug,
+        string folder,
+        string commit,
+        CancellationToken cancellationToken)
+    {
+        var at = $"versionDescriptor.version={Uri.EscapeDataString(commit)}&versionDescriptor.versionType=commit";
+        using var listing = await SendAsync(
+            HttpMethod.Get,
+            $"{Items(slug)}?scopePath={Uri.EscapeDataString($"/{folder.TrimEnd('/')}")}&recursionLevel=Full&{at}&{Version}",
+            null,
+            cancellationToken);
+        if (listing.StatusCode == HttpStatusCode.NotFound)
+        {
+            return [];
+        }
+
+        var files = new List<SourceFile>();
+        var items = await ReadJsonAsync(listing, cancellationToken);
+        foreach (var path in Values(items)
+            .Where(item => item["gitObjectType"]?.GetValue<string>() == "blob")
+            .Select(item => item["path"]!.GetValue<string>().TrimStart('/'))
+            .Where(path => path.StartsWith(folder, StringComparison.Ordinal)))
+        {
+            using var response = await SendAsync(
+                HttpMethod.Get,
+                $"{Items(slug)}?path={Uri.EscapeDataString($"/{path}")}&includeContent=true&$format=json&{at}&{Version}",
+                null,
+                cancellationToken);
+            if (response.StatusCode != HttpStatusCode.NotFound
+                && (await ReadJsonAsync(response, cancellationToken))["content"]?.GetValue<string>() is { } content)
+            {
+                files.Add(new SourceFile(path, content));
+            }
+        }
+
+        return files;
+    }
+
     public async Task<IReadOnlyList<Commit>> ListCommitsAsync(string slug, CancellationToken cancellationToken)
     {
         var commits = await CallAsync(

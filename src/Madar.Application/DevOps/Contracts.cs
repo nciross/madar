@@ -58,6 +58,13 @@ public interface IRepositories
     /// <summary>The text files under a folder, with their content.</summary>
     Task<IReadOnlyList<SourceFile>> ReadFolderAsync(string slug, string folder, CancellationToken cancellationToken);
 
+    /// <summary>The text files under a folder as they are at a commit (a full, verified commit id).</summary>
+    Task<IReadOnlyList<SourceFile>> ReadFolderAtAsync(
+        string slug,
+        string folder,
+        string commit,
+        CancellationToken cancellationToken);
+
     Task<IReadOnlyList<Commit>> ListCommitsAsync(string slug, CancellationToken cancellationToken);
 
     /// <summary>Commits the changes to a branch and opens a pull request that closes the work item.</summary>

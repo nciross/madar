@@ -117,6 +117,13 @@ public sealed class RepairTests : IDisposable
         public Task<IReadOnlyList<SourceFile>> ReadFolderAsync(string slug, string folder, CancellationToken cancellationToken) =>
             Task.FromResult<IReadOnlyList<SourceFile>>([]);
 
+        public Task<IReadOnlyList<SourceFile>> ReadFolderAtAsync(
+            string slug,
+            string folder,
+            string commit,
+            CancellationToken cancellationToken) =>
+            Task.FromResult<IReadOnlyList<SourceFile>>([]);
+
         public Task<IReadOnlyList<Commit>> ListCommitsAsync(string slug, CancellationToken cancellationToken) =>
             Task.FromResult<IReadOnlyList<Commit>>([]);
 

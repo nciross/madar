@@ -66,6 +66,34 @@ public sealed class LocalDevOps(string root, TimeProvider clock) : IConnections,
         return files;
     }
 
+    public Task<IReadOnlyList<SourceFile>> ReadFolderAtAsync(
+        string slug,
+        string folder,
+        string commit,
+        CancellationToken cancellationToken)
+    {
+        // Only a full commit id reaches git, so it can never be read as an option or a range.
+        if (!Madar.Domain.Building.BuildRun.IsCommit(commit))
+        {
+            throw new DevOpsException("A commit is 40 lowercase hexadecimal characters.");
+        }
+
+        return Locked<IReadOnlyList<SourceFile>>(slug, async () =>
+        {
+            var repository = Repository(slug);
+            var paths = Lines(
+                await Git(repository, cancellationToken, "ls-tree", "-r", "--name-only", "-z", commit, "--", folder),
+                '\0');
+            var files = new List<SourceFile>();
+            foreach (var path in paths.Where(path => path.StartsWith(folder, StringComparison.Ordinal)))
+            {
+                files.Add(new SourceFile(path, await Git(repository, cancellationToken, "show", $"{commit}:{path}")));
+            }
+
+            return files;
+        });
+    }
+
     public Task<IReadOnlyList<Commit>> ListCommitsAsync(string slug, CancellationToken cancellationToken) =>
         Locked<IReadOnlyList<Commit>>(slug, async () =>
         {

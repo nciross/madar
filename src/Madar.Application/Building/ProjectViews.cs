@@ -1,6 +1,7 @@
 using Madar.Application.Common;
 using Madar.Application.DevOps;
 using Madar.Application.Projects;
+using Madar.Domain.Building;
 using Mediator;
 using Microsoft.EntityFrameworkCore;
 
@@ -25,7 +26,9 @@ public sealed record ListFilesQuery(Guid ProjectId) : IQuery<IReadOnlyList<strin
 
 public sealed record ReadFileQuery(Guid ProjectId, string Path) : IQuery<SourceFile?>;
 
-public sealed record GetPreviewQuery(Guid ProjectId) : IQuery<IReadOnlyList<SourceFile>?>;
+/// <param name="Commit">Null for main; otherwise the commit of the task the AI is writing now. Any other commit is
+/// refused, so the preview can never be used to read an arbitrary version of the repository.</param>
+public sealed record GetPreviewQuery(Guid ProjectId, string? Commit = null) : IQuery<IReadOnlyList<SourceFile>?>;
 
 public sealed record ListCommitsQuery(Guid ProjectId) : IQuery<IReadOnlyList<Commit>?>;
 
@@ -124,16 +127,40 @@ public sealed class ReadFileHandler(ProjectLookup lookup, IRepositories reposito
     }
 }
 
-public sealed class GetPreviewHandler(ProjectLookup lookup, IRepositories repositories)
+public sealed class GetPreviewHandler(IAppDbContext db, ProjectLookup lookup, IRepositories repositories)
     : IQueryHandler<GetPreviewQuery, IReadOnlyList<SourceFile>?>
 {
     private const string Folder = "src/web/src/";
 
     public async ValueTask<IReadOnlyList<SourceFile>?> Handle(
         GetPreviewQuery query,
-        CancellationToken cancellationToken) =>
-        await lookup.ReadAsync(
-            query.ProjectId, slug => repositories.ReadFolderAsync(slug, Folder, cancellationToken), cancellationToken);
+        CancellationToken cancellationToken)
+    {
+        if (query.Commit is null)
+        {
+            return await lookup.ReadAsync(
+                query.ProjectId, slug => repositories.ReadFolderAsync(slug, Folder, cancellationToken), cancellationToken);
+        }
+
+        if (!BuildRun.IsCommit(query.Commit))
+        {
+            return null;
+        }
+
+        var writing = await db.BuildRuns
+            .AsNoTracking()
+            .AnyAsync(
+                run => run.ProjectId == query.ProjectId
+                    && (run.Status == BuildStatus.Queued || run.Status == BuildStatus.Running)
+                    && run.PreviewCommit == query.Commit,
+                cancellationToken);
+        return writing
+            ? await lookup.ReadAsync(
+                query.ProjectId,
+                slug => repositories.ReadFolderAtAsync(slug, Folder, query.Commit, cancellationToken),
+                cancellationToken)
+            : null;
+    }
 }
 
 public sealed class ListCommitsHandler(ProjectLookup lookup, IRepositories repositories)
