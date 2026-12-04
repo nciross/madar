@@ -22,7 +22,7 @@ Generated apps never live in this repository. Madar creates their repositories t
 
 ## Commands
 
-Run from the repository root unless a path is given. Requires the .NET 10 SDK, Bun, and a container runtime (Docker or Podman) for PostgreSQL.
+Run from the repository root unless a path is given. Requires the .NET 11 SDK, Bun, and a container runtime (Docker or Podman) for PostgreSQL.
 
 | Task | Command |
 |---|---|
