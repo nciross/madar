@@ -1,12 +1,59 @@
+using System.Net;
+using System.Net.Http.Json;
+using Madar.Application.Previews;
+using Madar.Application.Projects;
 using Madar.Domain.Building;
+using Madar.Infrastructure.Persistence;
+using Microsoft.Extensions.DependencyInjection;
 using Xunit;
 
 namespace Madar.Tests;
 
-public sealed class PreviewTests
+public sealed class PreviewTests : IDisposable
 {
     private const string Commit = "0123456789abcdef0123456789abcdef01234567";
     private static readonly DateTimeOffset Now = new(2026, 12, 5, 9, 0, 0, TimeSpan.Zero);
+
+    private readonly TestApp _app = new();
+
+    private static CancellationToken Cancellation => TestContext.Current.CancellationToken;
+
+    [Fact]
+    public async Task The_version_follows_the_task_branch_while_the_AI_writes_it()
+    {
+        var (alice, project) = await CreateProject();
+        var runId = await StartRun(project, run => run.Wrote("task/7-add-a-form", Commit));
+
+        var during = await Version(alice, project);
+        await ChangeRun(runId, run => run.Finish(BuildStatus.Succeeded, null, DateTimeOffset.UtcNow));
+        var after = await Version(alice, project);
+
+        Assert.Equal(new PreviewVersionDto("task", "task/7-add-a-form", Commit, true, null), during);
+        Assert.Equal(new PreviewVersionDto("main", null, null, false, null), after);
+    }
+
+    [Fact]
+    public async Task Between_two_tasks_the_version_is_main_and_still_running()
+    {
+        var (alice, project) = await CreateProject();
+        await StartRun(project, _ => { });
+
+        Assert.Equal(new PreviewVersionDto("main", null, null, true, null), await Version(alice, project));
+    }
+
+    [Fact]
+    public async Task Someone_the_project_is_not_shared_with_gets_nothing()
+    {
+        var (_, project) = await CreateProject();
+        await StartRun(project, run => run.Wrote("task/7-add-a-form", Commit));
+        var bob = _app.ClientFor("bob");
+
+        using var response = await bob.GetAsync(Url(project), Cancellation);
+
+        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+    }
+
+    public void Dispose() => _app.Dispose();
 
     [Fact]
     public void A_run_remembers_the_commit_the_AI_wrote_until_the_task_ends()
@@ -55,5 +102,40 @@ public sealed class PreviewTests
         var run = BuildRun.Create(Guid.NewGuid(), "user-1", Now);
 
         Assert.Throws<ArgumentException>(() => run.Wrote(new string('a', BuildRun.MaxBranchLength + 1), Commit));
+    }
+
+    private static string Url(Guid project) => $"/api/projects/{project}/builder/preview/version";
+
+    private static async Task<PreviewVersionDto> Version(HttpClient client, Guid project) =>
+        (await client.GetFromJsonAsync<PreviewVersionDto>(Url(project), TestApp.Json, Cancellation))!;
+
+    // A running run with a lease far ahead, so the worker leaves it alone.
+    private async Task<Guid> StartRun(Guid project, Action<BuildRun> change)
+    {
+        using var scope = _app.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+        var run = BuildRun.Create(project, "alice", DateTimeOffset.UtcNow);
+        run.Take(DateTimeOffset.UtcNow.AddHours(1));
+        change(run);
+        db.BuildRuns.Add(run);
+        await db.SaveChangesAsync(Cancellation);
+        return run.Id;
+    }
+
+    private async Task ChangeRun(Guid id, Action<BuildRun> change)
+    {
+        using var scope = _app.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+        change(db.BuildRuns.Single(run => run.Id == id));
+        await db.SaveChangesAsync(Cancellation);
+    }
+
+    private async Task<(HttpClient Client, Guid Project)> CreateProject()
+    {
+        var alice = _app.ClientFor("alice");
+        using var registered = await alice.PutAsync("/api/me", null, Cancellation);
+        using var response = await alice.PostAsJsonAsync(
+            "/api/projects", new { name = "Room booking", description = "Book a room.", kind = "App" }, Cancellation);
+        return (alice, (await response.Content.ReadFromJsonAsync<ProjectDto>(TestApp.Json, Cancellation))!.Id);
     }
 }
