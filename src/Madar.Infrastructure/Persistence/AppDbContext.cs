@@ -1,6 +1,7 @@
 using Madar.Application.Common;
 using Madar.Domain.Administration;
 using Madar.Domain.Building;
+using Madar.Domain.Previews;
 using Madar.Domain.Projects;
 using Madar.Domain.Users;
 using Microsoft.EntityFrameworkCore;
@@ -25,6 +26,8 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
     public DbSet<UserAccount> Users => Set<UserAccount>();
 
     public DbSet<PlatformSettings> PlatformSettings => Set<PlatformSettings>();
+
+    public DbSet<PreviewTicket> PreviewTickets => Set<PreviewTicket>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

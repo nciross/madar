@@ -32,6 +32,7 @@ public static class BuildingServices
         // studio previews the screens only (specs/005-live-preview).
         services.AddSingleton<IPreviewStore, UnavailablePreviewStore>();
         services.AddSingleton<IPreviewSessions, UnavailablePreviewSessions>();
+        services.AddHostedService<PreviewWorker>();
 
         if (configuration["DevOps:Mode"] == "Local")
         {

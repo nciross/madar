@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261204230613_AddPreviewCommit";
+    public override string LastMigrationId => "20261204234344_AddPreviewTickets";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -168,6 +168,32 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("build_runs", "madar");
             });
 
+        modelBuilder.Entity("Madar.Domain.Previews.PreviewTicket", b =>
+            {
+                b.Property<byte[]>("Hash")
+                    .HasMaxLength(32)
+                    .HasColumnType("bytea");
+
+                b.Property<DateTimeOffset>("ExpiresAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<Guid>("ProjectId")
+                    .HasColumnType("uuid");
+
+                b.Property<string>("UserId")
+                    .IsRequired()
+                    .HasMaxLength(64)
+                    .HasColumnType("character varying(64)");
+
+                b.HasKey("Hash");
+
+                b.HasIndex("ExpiresAt");
+
+                b.HasIndex("ProjectId");
+
+                b.ToTable("preview_tickets", "madar");
+            });
+
         modelBuilder.Entity("Madar.Domain.Projects.Project", b =>
             {
                 b.Property<Guid>("Id")
@@ -285,6 +311,15 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
             });
 
         modelBuilder.Entity("Madar.Domain.Building.BuildRun", b =>
+            {
+                b.HasOne("Madar.Domain.Projects.Project", null)
+                    .WithMany()
+                    .HasForeignKey("ProjectId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+            });
+
+        modelBuilder.Entity("Madar.Domain.Previews.PreviewTicket", b =>
             {
                 b.HasOne("Madar.Domain.Projects.Project", null)
                     .WithMany()
