@@ -17,6 +17,8 @@ internal sealed class BuildRunConfiguration : IEntityTypeConfiguration<BuildRun>
         builder.Property(run => run.Step).HasMaxLength(BuildRun.MaxStepLength);
         builder.Property(run => run.Error).HasMaxLength(BuildRun.MaxErrorLength);
         builder.Property(run => run.Model).HasMaxLength(100);
+        builder.Property(run => run.PreviewBranch).HasMaxLength(BuildRun.MaxBranchLength);
+        builder.Property(run => run.PreviewCommit).HasMaxLength(BuildRun.CommitLength).IsFixedLength();
         builder.Property(run => run.CreatedAt);
         builder.Property(run => run.Version).IsConcurrencyToken();
         builder.HasOne<Project>().WithMany().HasForeignKey(run => run.ProjectId).OnDelete(DeleteBehavior.Cascade);

@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261204142955_AddProjectLogo";
+    public override string LastMigrationId => "20261204230613_AddPreviewCommit";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -122,6 +122,15 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<int>("OutputTokens")
                     .HasColumnType("integer");
+
+                b.Property<string>("PreviewBranch")
+                    .HasMaxLength(200)
+                    .HasColumnType("character varying(200)");
+
+                b.Property<string>("PreviewCommit")
+                    .HasMaxLength(40)
+                    .HasColumnType("character(40)")
+                    .IsFixedLength();
 
                 b.Property<Guid>("ProjectId")
                     .HasColumnType("uuid");
