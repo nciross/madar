@@ -70,7 +70,7 @@ One versioned template generates two repositories for every app. Madar is built 
 
 | Layer | Choice |
 |---|---|
-| API | .NET 10, ASP.NET Core, EF Core, FluentValidation, Clean Architecture with one file per use case |
+| API | .NET 11, ASP.NET Core, EF Core, FluentValidation, Clean Architecture with one file per use case |
 | Web | React 19, TypeScript, Bun, Vite, TanStack Query, esbuild-wasm for the live preview |
 | Data | PostgreSQL, one schema and one database role per app |
 | Local development | .NET Aspire |
@@ -95,7 +95,7 @@ Dependencies point inward, `Api` → `Infrastructure` → `Application` → `Dom
 
 ## Run it locally
 
-Requirements: the .NET 10 SDK, Bun, and Docker or Podman for PostgreSQL.
+Requirements: the .NET 11 SDK, Bun, and Docker or Podman for PostgreSQL.
 
 ```bash
 dotnet tool restore
