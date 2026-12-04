@@ -548,22 +548,11 @@ h3 > .lucide {
   background: color-mix(in srgb, var(--color-primary) 18%, var(--color-surface));
 }
 
-/* The page the person is on: tinted, with the accent's small bar at its edge, as in Outlook. */
+/* The page the person is on: tinted in the accent, its words bolder. */
 .account-item[aria-current="page"] {
-  position: relative;
   background: var(--color-selected);
   color: var(--color-primary);
   font-weight: 600;
-}
-
-.account-item[aria-current="page"]::before {
-  content: "";
-  position: absolute;
-  inset-block: 10px;
-  inset-inline-start: 0;
-  width: 3px;
-  border-radius: 3px;
-  background: var(--color-primary);
 }
 
 .account-item .micon {
@@ -769,6 +758,13 @@ h3 > .lucide {
   box-shadow: 0 1px 3px rgb(0 0 0 / 18%);
   color: var(--color-primary-strong);
   font-weight: 600;
+}
+
+/* Comfortable for a finger on a touch screen. */
+@media (pointer: coarse) {
+  .seg button {
+    min-height: 44px;
+  }
 }
 
 .seg .lucide {
@@ -1018,7 +1014,6 @@ h3 > .lucide {
   padding: 0 var(--space-md);
   border-radius: 0;
   font-size: 0.875rem;
-  opacity: 0.86;
 }
 
 .bar-slot .side-nav a {
@@ -1029,13 +1024,11 @@ h3 > .lucide {
 
 .bar-slot .side-nav a:hover {
   background: color-mix(in srgb, var(--color-on-header) 12%, transparent);
-  opacity: 1;
 }
 
 .bar-slot .side-nav a[aria-current="page"] {
   color: inherit;
   font-weight: 600;
-  opacity: 1;
 }
 
 .bar-slot .side-marker {

@@ -10,6 +10,7 @@ body {
 }
 
 .boot {
+  --boot-accent: #0f6cbd;
   position: fixed;
   inset: 0;
   z-index: 100;
@@ -37,13 +38,42 @@ body {
   animation: boot-bob 1.6s ease-in-out infinite;
 }
 
+/* The person's colour, set by boot.js before the app's tokens arrive. Same values as the swatches. */
+:root[data-accent="indigo"] .boot {
+  --boot-accent: #3b55d6;
+}
+
+:root[data-accent="purple"] .boot {
+  --boot-accent: #5c2e91;
+}
+
+:root[data-accent="pink"] .boot {
+  --boot-accent: #af33a1;
+}
+
+:root[data-accent="orange"] .boot {
+  --boot-accent: #b0470b;
+}
+
+:root[data-accent="green"] .boot {
+  --boot-accent: #107c10;
+}
+
+:root[data-accent="teal"] .boot {
+  --boot-accent: #03787c;
+}
+
+:root[data-accent="graphite"] .boot {
+  --boot-accent: #424242;
+}
+
 .boot-bar {
   position: relative;
   width: 132px;
   height: 4px;
   overflow: hidden;
   border-radius: 4px;
-  background: rgb(15 108 189 / 16%);
+  background: color-mix(in srgb, var(--boot-accent) 16%, transparent);
 }
 
 .boot-bar::after {
@@ -52,7 +82,7 @@ body {
   inset: 0 auto 0 0;
   width: 40%;
   border-radius: inherit;
-  background: var(--color-primary, #0f6cbd);
+  background: var(--boot-accent);
   animation: boot-run 1.3s cubic-bezier(0.65, 0, 0.35, 1) infinite;
 }
 
