@@ -535,6 +535,23 @@ export function Sky({ excited = false }: { excited?: boolean }) {
       pointer = undefined;
     }
 
+    // The browser can drop the canvas's drawing memory (graphics driver reset, sleep, low memory):
+    // hide it so the night sky shows through, and draw again once the browser gives it back.
+    function onContextLost() {
+      if (canvas) {
+        canvas.hidden = true;
+      }
+      cancelAnimationFrame(frame);
+    }
+
+    function onContextRestored() {
+      if (canvas) {
+        canvas.hidden = false;
+      }
+      resize();
+      restart();
+    }
+
     const observer = new ResizeObserver(() => {
       resize();
       restart();
@@ -544,8 +561,12 @@ export function Sky({ excited = false }: { excited?: boolean }) {
     window.addEventListener("pointerdown", onPress, { passive: true });
     document.documentElement.addEventListener("pointerleave", onLeave);
     still.addEventListener("change", restart);
+    canvas.addEventListener("contextlost", onContextLost);
+    canvas.addEventListener("contextrestored", onContextRestored);
 
     return () => {
+      canvas.removeEventListener("contextlost", onContextLost);
+      canvas.removeEventListener("contextrestored", onContextRestored);
       cancelAnimationFrame(frame);
       observer.disconnect();
       window.removeEventListener("pointermove", onPointer);
