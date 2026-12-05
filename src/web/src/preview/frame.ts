@@ -40,6 +40,10 @@ window.addEventListener("message", (event: MessageEvent<Bundle>) => {
   document.head.append(nextStyle);
   style?.remove();
   style = nextStyle;
+  // A saved version carries its styles inside its script (template 0.5.0): they go with it.
+  for (const saved of document.querySelectorAll("style[data-madar]")) {
+    saved.remove();
+  }
   const nextScript = document.createElement("script");
   nextScript.textContent = event.data.js;
   script?.remove();
