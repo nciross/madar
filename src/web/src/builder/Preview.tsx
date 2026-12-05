@@ -8,7 +8,12 @@ import { Empty } from "../ui/Empty";
 import { Skeleton } from "../ui/Skeleton";
 import { Switch } from "../ui/Switch";
 import type { Builder } from "./types";
-import { useBuilderAction, usePreviewSources, usePreviewVersion } from "./useBuilder";
+import {
+  useBuilderAction,
+  usePreviewFrame,
+  usePreviewSources,
+  usePreviewVersion,
+} from "./useBuilder";
 
 type Built = { bundle?: Bundle; problem?: string };
 
@@ -26,6 +31,7 @@ export function Preview({ builder }: { builder: Builder }) {
   const [problem, setProblem] = useState<string>();
   const [round, setRound] = useState(0);
   const [phone, setPhone] = useState(false);
+  const page = usePreviewFrame(builder.id, round);
   const fix = useBuilderAction<{ text: string }>(builder.id, "messages");
   const frame = useRef<HTMLIFrameElement>(null);
   const ready = useRef(false);
@@ -90,10 +96,10 @@ export function Preview({ builder }: { builder: Builder }) {
     return () => window.removeEventListener("message", receive);
   }, [bundle]);
 
-  if (version.isPending || sources.isPending) {
+  if (version.isPending || sources.isPending || page.isPending) {
     return <Skeleton label={t.preview.loading} shape="preview" />;
   }
-  const failure = version.error ?? sources.error;
+  const failure = version.error ?? sources.error ?? page.error;
   if (failure) {
     return (
       <p className="error" role="alert">
@@ -169,7 +175,7 @@ export function Preview({ builder }: { builder: Builder }) {
             ref={frame}
             className="preview-frame"
             title={t.preview.title(builder.name)}
-            src="/preview/index.html"
+            src={page.data}
             sandbox="allow-scripts allow-forms"
           />
         </figure>

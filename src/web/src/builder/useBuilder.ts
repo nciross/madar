@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { request } from "../app/api";
-import { getAccessToken } from "../app/auth";
+import { getAccessToken, previewOrigin } from "../app/auth";
 import { type Builder, type Conversation, isWorking } from "./types";
 
 const POLL_MS = 1500;
@@ -52,6 +52,31 @@ export const usePreviewSources = <T>(
       ),
     enabled,
     placeholderData: (previous) => previous,
+  });
+
+/**
+ * Where the preview frame comes from: the preview host, opened with a ticket for this person and project,
+ * or, without a preview host, the sandboxed page on Madar's own origin. A new ticket for each new frame.
+ */
+export const usePreviewFrame = (id: string, round: number) =>
+  useQuery({
+    queryKey: ["preview-frame", id, round],
+    queryFn: async () => {
+      const origin = previewOrigin();
+      if (!origin) {
+        return "/preview/index.html";
+      }
+      const { ticket } = await request<{ ticket: string }>(
+        url(id, "/preview/ticket"),
+        getAccessToken,
+        {
+          method: "POST",
+        },
+      );
+      return `${origin}/p/${encodeURIComponent(ticket)}/`;
+    },
+    staleTime: Number.POSITIVE_INFINITY,
+    gcTime: 0,
   });
 
 export function useConversation(id: string) {

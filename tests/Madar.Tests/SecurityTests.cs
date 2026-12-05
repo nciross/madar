@@ -68,6 +68,54 @@ public class SecurityTests
     }
 
     [Fact]
+    public async Task Without_a_preview_host_the_preview_frame_is_sandboxed_on_Madar()
+    {
+        await using var app = new TestApp();
+        var client = app.CreateClient();
+
+        using var config = await client.GetAsync("/api/config", TestContext.Current.CancellationToken);
+        using var frame = await client.GetAsync("/preview/index.html", TestContext.Current.CancellationToken);
+
+        Assert.Contains("frame-src 'self' https://login.microsoftonline.com", Policy(config), StringComparison.Ordinal);
+        Assert.Contains("\"previewOrigin\":null", await config.Content.ReadAsStringAsync(TestContext.Current.CancellationToken), StringComparison.Ordinal);
+        Assert.StartsWith("sandbox allow-scripts allow-forms;", Policy(frame), StringComparison.Ordinal);
+        Assert.Contains("connect-src 'none'", Policy(frame), StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task With_a_preview_host_Madar_frames_only_it_and_serves_no_preview_itself()
+    {
+        await using var app = new TestApp();
+        var client = app.WithWebHostBuilder(host => host.UseSetting("Preview:HostOrigin", "https://preview.example.com"))
+            .CreateClient();
+
+        using var config = await client.GetAsync("/api/config", TestContext.Current.CancellationToken);
+        using var frame = await client.GetAsync("/preview/index.html", TestContext.Current.CancellationToken);
+
+        Assert.Contains("frame-src https://preview.example.com https://login.microsoftonline.com;", Policy(config), StringComparison.Ordinal);
+        Assert.Contains("\"previewOrigin\":\"https://preview.example.com\"", await config.Content.ReadAsStringAsync(TestContext.Current.CancellationToken), StringComparison.Ordinal);
+        Assert.Equal(HttpStatusCode.NotFound, frame.StatusCode);
+    }
+
+    [Theory]
+    [InlineData("http://preview.example.com")]
+    [InlineData("https://preview.example.com/path")]
+    [InlineData("javascript:alert(1)")]
+    [InlineData("*")]
+    public async Task A_preview_host_that_is_not_a_safe_origin_is_ignored(string origin)
+    {
+        await using var app = new TestApp();
+        var client = app.WithWebHostBuilder(host => host.UseSetting("Preview:HostOrigin", origin)).CreateClient();
+
+        using var config = await client.GetAsync("/api/config", TestContext.Current.CancellationToken);
+
+        Assert.Contains("frame-src 'self' https://login.microsoftonline.com", Policy(config), StringComparison.Ordinal);
+    }
+
+    private static string Policy(HttpResponseMessage response) =>
+        response.Headers.GetValues("Content-Security-Policy").Single();
+
+    [Fact]
     public async Task Startup_fails_outside_development_without_key_vault()
     {
         await using var app = new WebApplicationFactory<Program>()
