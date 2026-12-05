@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261204234344_AddPreviewTickets";
+    public override string LastMigrationId => "20261205000652_AddPreviewVersions";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -194,6 +194,59 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("preview_tickets", "madar");
             });
 
+        modelBuilder.Entity("Madar.Domain.Previews.PreviewVersion", b =>
+            {
+                b.Property<Guid>("Id")
+                    .HasColumnType("uuid");
+
+                b.Property<string>("Commit")
+                    .IsRequired()
+                    .HasMaxLength(40)
+                    .HasColumnType("character(40)")
+                    .IsFixedLength();
+
+                b.Property<DateTimeOffset>("CreatedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<string>("Error")
+                    .HasMaxLength(500)
+                    .HasColumnType("character varying(500)");
+
+                b.Property<string>("Kind")
+                    .IsRequired()
+                    .HasMaxLength(16)
+                    .HasColumnType("character varying(16)");
+
+                b.Property<string>("PictureBlob")
+                    .HasMaxLength(300)
+                    .HasColumnType("character varying(300)");
+
+                b.Property<Guid>("ProjectId")
+                    .HasColumnType("uuid");
+
+                b.Property<string>("ScreensBlob")
+                    .HasMaxLength(300)
+                    .HasColumnType("character varying(300)");
+
+                b.Property<string>("ServerBlob")
+                    .HasMaxLength(300)
+                    .HasColumnType("character varying(300)");
+
+                b.Property<string>("State")
+                    .IsRequired()
+                    .HasMaxLength(16)
+                    .HasColumnType("character varying(16)");
+
+                b.HasKey("Id");
+
+                b.HasIndex("ProjectId", "Commit")
+                    .IsUnique();
+
+                b.HasIndex("ProjectId", "Kind", "State", "CreatedAt");
+
+                b.ToTable("preview_versions", "madar");
+            });
+
         modelBuilder.Entity("Madar.Domain.Projects.Project", b =>
             {
                 b.Property<Guid>("Id")
@@ -320,6 +373,15 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
             });
 
         modelBuilder.Entity("Madar.Domain.Previews.PreviewTicket", b =>
+            {
+                b.HasOne("Madar.Domain.Projects.Project", null)
+                    .WithMany()
+                    .HasForeignKey("ProjectId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+            });
+
+        modelBuilder.Entity("Madar.Domain.Previews.PreviewVersion", b =>
             {
                 b.HasOne("Madar.Domain.Projects.Project", null)
                     .WithMany()

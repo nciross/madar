@@ -29,6 +29,8 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
 
     public DbSet<PreviewTicket> PreviewTickets => Set<PreviewTicket>();
 
+    public DbSet<PreviewVersion> PreviewVersions => Set<PreviewVersion>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.HasDefaultSchema(Schema);

@@ -23,14 +23,14 @@ description: "Tasks for the live preview, always available"
 
 ## Phase 1: Setup
 
-- [ ] T001 (#68) Add the `Previews` folders and register empty `IPreviewStore` and `IPreviewSessions` ports with a not-configured implementation that answers "not available" in `src/Madar.Application/Previews/` and `src/Madar.Infrastructure/DependencyInjection.cs`
+- [x] T001 (#68) Add the `Previews` folders and register empty `IPreviewStore` and `IPreviewSessions` ports with a not-configured implementation that answers "not available" in `src/Madar.Application/Previews/` and `src/Madar.Infrastructure/DependencyInjection.cs`
 
 ---
 
 ## Phase 2: Foundational
 
-- [ ] T002 (#69) Add `PreviewBranch` and `PreviewCommit` to `BuildRun` (data-model.md `BuildRun.PreviewBranch`, `BuildRun.PreviewCommit`), its EF configuration, and migration `AddPreviewCommit` in `src/Madar.Domain/Building/BuildRun.cs`, `src/Madar.Infrastructure/Persistence/`
-- [ ] T003 (#70) Record the branch and commit after each commit to a task branch (first attempt and repairs) and clear them when the task ends, with tests in `BuilderTests`, in `src/Madar.Application/Building/BuildExecutor.cs`; `IRepositories.OpenPullRequestAsync` and `UpdatePullRequestAsync` return the commit id in `src/Madar.Application/DevOps/` and both implementations in `src/Madar.Infrastructure/DevOps/`
+- [x] T002 (#69) Add `PreviewBranch` and `PreviewCommit` to `BuildRun` (data-model.md `BuildRun.PreviewBranch`, `BuildRun.PreviewCommit`), its EF configuration, and migration `AddPreviewCommit` in `src/Madar.Domain/Building/BuildRun.cs`, `src/Madar.Infrastructure/Persistence/`
+- [x] T003 (#70) Record the branch and commit after each commit to a task branch (first attempt and repairs) and clear them when the task ends, with tests in `BuilderTests`, in `src/Madar.Application/Building/BuildExecutor.cs`; `IRepositories.OpenPullRequestAsync` and `UpdatePullRequestAsync` return the commit id in `src/Madar.Application/DevOps/` and both implementations in `src/Madar.Infrastructure/DevOps/`
 
 **Checkpoint**: a run knows which commit of which branch the AI last wrote.
 
@@ -42,11 +42,11 @@ description: "Tasks for the live preview, always available"
 
 **Independent Test**: quickstart.md, Phase A.
 
-- [ ] T004 (#71) [US1] `GetPreviewVersion` query and `GET /api/projects/{id}/builder/preview/version` (contracts/preview-api.md), reading only the database through `ProjectsVisibleTo`, with tests: task commit shown during a run, `main` otherwise, 404 for a project not shared; in `src/Madar.Application/Previews/GetPreviewVersion.cs`, `src/Madar.Api/Endpoints/PreviewEndpoints.cs`, `tests/Madar.Tests/PreviewTests.cs`
-- [ ] T005 (#72) [US1] Optional `commit` on `GET /api/projects/{id}/builder/preview`: accepted only when it is the run's `PreviewCommit` (data-model.md `BuildRun.PreviewCommit`) or a stored version, else 404; `IRepositories.ReadFolderAsync` reads at a commit; tests in `tests/Madar.Tests/PreviewTests.cs`; code in `src/Madar.Application/Building/ProjectViews.cs`, `src/Madar.Infrastructure/DevOps/`
-- [ ] T006 (#73) [P] [US1] Keep one esbuild-wasm context alive and rebundle only changed files; keep the last working bundle when a bundle fails; `bun test` cases in `src/web/src/preview/bundle.ts`, `src/web/src/preview/bundle.test.ts`
-- [ ] T007 (#74) [US1] Poll the version every second while a run is active and every 15 seconds otherwise, refetch sources only on a new commit, keep the frame's current page across updates, and show "Building: task in progress" beside the preview in `src/web/src/builder/Preview.tsx`, `src/web/src/builder/useBuilder.ts`, i18n keys in the five catalogues under `src/web/src/i18n/`
-- [ ] T008 (#75) [US1] When a task ends, show exactly the merged commit (FR-004), and the error panel with "Ask to fix" keeps working on task commits, in `src/web/src/builder/Preview.tsx`
+- [x] T004 (#71) [US1] `GetPreviewVersion` query and `GET /api/projects/{id}/builder/preview/version` (contracts/preview-api.md), reading only the database through `ProjectsVisibleTo`, with tests: task commit shown during a run, `main` otherwise, 404 for a project not shared; in `src/Madar.Application/Previews/GetPreviewVersion.cs`, `src/Madar.Api/Endpoints/PreviewEndpoints.cs`, `tests/Madar.Tests/PreviewTests.cs`
+- [x] T005 (#72) [US1] Optional `commit` on `GET /api/projects/{id}/builder/preview`: accepted only when it is the run's `PreviewCommit` (data-model.md `BuildRun.PreviewCommit`) or a stored version, else 404; `IRepositories.ReadFolderAsync` reads at a commit; tests in `tests/Madar.Tests/PreviewTests.cs`; code in `src/Madar.Application/Building/ProjectViews.cs`, `src/Madar.Infrastructure/DevOps/`
+- [x] T006 (#73) [P] [US1] Keep one esbuild-wasm context alive and rebundle only changed files; keep the last working bundle when a bundle fails; `bun test` cases in `src/web/src/preview/bundle.ts`, `src/web/src/preview/bundle.test.ts`
+- [x] T007 (#74) [US1] Poll the version every second while a run is active and every 15 seconds otherwise, refetch sources only on a new commit, keep the frame's current page across updates, and show "Building: task in progress" beside the preview in `src/web/src/builder/Preview.tsx`, `src/web/src/builder/useBuilder.ts`, i18n keys in the five catalogues under `src/web/src/i18n/`
+- [x] T008 (#75) [US1] When a task ends, show exactly the merged commit (FR-004), and the error panel with "Ask to fix" keeps working on task commits, in `src/web/src/builder/Preview.tsx`
 
 **Checkpoint**: US1 works locally with `DevOps:Mode=Local`.
 
@@ -61,7 +61,7 @@ description: "Tasks for the live preview, always available"
 - [ ] T009 (#76) [US2] *madar-template* v0.5.0: a preview-mode build of the screens (sign-in stub and temporary API, as Madar's in-browser bundler uses) and a 390×844 picture of the first screen with the agent's headless Chrome; `pipelines/ci.yml` publishes the `preview` artifact (`screens.js`, `picture.png`, `commit.txt`) from a job without credentials (contracts/preview-api.md); release the version
 - [ ] T010 (#77) [US2] Take template v0.5.0: replace the zip and the name in `src/Madar.Infrastructure/Templates/` and `TemplateGenerator`
 - [ ] T011 (#78) [US2] *madar-gitops*, **after the owner approves**: Storage account with shared keys turned off, one private container, Madar's identity as *Storage Blob Data Contributor* on that container only, in `platform/`
-- [ ] T012 (#79) [US2] `PreviewVersion` entity (data-model.md `PreviewVersion.Commit`, `PreviewVersion.Kind`, `PreviewVersion.State`, `PreviewVersion.ScreensBlob`, `PreviewVersion.PictureBlob`, `PreviewVersion.Error`), configuration and migration `AddPreviewVersions` in `src/Madar.Domain/Previews/PreviewVersion.cs`, `src/Madar.Infrastructure/Persistence/`
+- [x] T012 (#79) [US2] `PreviewVersion` entity (data-model.md `PreviewVersion.Commit`, `PreviewVersion.Kind`, `PreviewVersion.State`, `PreviewVersion.ScreensBlob`, `PreviewVersion.PictureBlob`, `PreviewVersion.Error`), configuration and migration `AddPreviewVersions` in `src/Madar.Domain/Previews/PreviewVersion.cs`, `src/Madar.Infrastructure/Persistence/`
 - [ ] T013 (#80) [US2] `BlobPreviewStore` (managed identity) and a local folder store for Development in `src/Madar.Infrastructure/Previews/`
 - [ ] T014 (#81) [US2] `StorePreviewVersion` command: after a merge, download the run's `preview` artifact with Madar's identity, store it, mark `Ready`, or `Failed` after 30 minutes (data-model.md `PreviewVersion.State`); keep 3 merged versions per project and delete the rest with their blobs; tests for transitions and retention; in `src/Madar.Application/Previews/StorePreviewVersion.cs`, `src/Madar.Application/Building/BuildExecutor.cs`, `tests/Madar.Tests/PreviewTests.cs`
 - [ ] T015 (#82) [US2] `GET /api/projects/{id}/builder/preview/saved` and `GET /api/projects/{id}/builder/picture` with `ETag` = commit, 404 when none or not shared, tests in `tests/Madar.Tests/PreviewTests.cs`, code in `src/Madar.Application/Previews/`, `src/Madar.Api/Endpoints/PreviewEndpoints.cs`
@@ -78,10 +78,10 @@ description: "Tasks for the live preview, always available"
 
 **Independent Test**: quickstart.md, Phase C, steps 3 and 4 (with the temporary in-memory API until US3).
 
-- [ ] T018 (#85) [US4] `PreviewTicket` (data-model.md `PreviewTicket.Hash`, `PreviewTicket.ProjectId`, `PreviewTicket.UserId`, `PreviewTicket.ExpiresAt`), migration `AddPreviewTickets`, `IssuePreviewTicket` command for the signed-in person only, hourly clean-up in the worker; tests: expiry, scope to one person and project, unshared project refused; in `src/Madar.Domain/Previews/`, `src/Madar.Application/Previews/`, `tests/Madar.Tests/PreviewTests.cs`
-- [ ] T019 (#86) [US4] `preview-host` command of `Madar.Api`: serves the frame and `frame.js` under `/p/{ticket}/` with the policy of contracts/preview-api.md, checks the ticket and `ProjectsVisibleTo` (cached 60 seconds) on every request, answers 404 to everything else; `SecurityTests` cases for the host; in `src/Madar.Api/PreviewHost/`, `tests/Madar.Tests/SecurityTests.cs`
-- [ ] T020 (#87) [US4] Madar's page frames only the preview host (`frame-src`), the studio loads the frame from the ticket address, and `SecurityHeaders.PreviewPolicy` moves to the host; reword the preview rule in `AGENTS.md` with the owner's decision; in `src/Madar.Api/Security/SecurityHeaders.cs`, `src/web/src/builder/Preview.tsx`, `AGENTS.md`
-- [ ] T021 (#88) [US4] Aspire runs the preview host as a second resource on its own port in `src/Madar.AppHost/Program.cs`
+- [x] T018 (#85) [US4] `PreviewTicket` (data-model.md `PreviewTicket.Hash`, `PreviewTicket.ProjectId`, `PreviewTicket.UserId`, `PreviewTicket.ExpiresAt`), migration `AddPreviewTickets`, `IssuePreviewTicket` command for the signed-in person only, hourly clean-up in the worker; tests: expiry, scope to one person and project, unshared project refused; in `src/Madar.Domain/Previews/`, `src/Madar.Application/Previews/`, `tests/Madar.Tests/PreviewTests.cs`
+- [x] T019 (#86) [US4] `preview-host` command of `Madar.Api`: serves the frame and `frame.js` under `/p/{ticket}/` with the policy of contracts/preview-api.md, checks the ticket and `ProjectsVisibleTo` (cached 60 seconds) on every request, answers 404 to everything else; `SecurityTests` cases for the host; in `src/Madar.Api/PreviewHost/`, `tests/Madar.Tests/SecurityTests.cs`
+- [x] T020 (#87) [US4] Madar's page frames only the preview host (`frame-src`), the studio loads the frame from the ticket address, and `SecurityHeaders.PreviewPolicy` moves to the host; reword the preview rule in `AGENTS.md` with the owner's decision; in `src/Madar.Api/Security/SecurityHeaders.cs`, `src/web/src/builder/Preview.tsx`, `AGENTS.md`
+- [x] T021 (#88) [US4] Aspire runs the preview host as a second resource on its own port in `src/Madar.AppHost/Program.cs`
 
 **Checkpoint**: the preview of screens runs on its own origin; Madar's origin never serves generated code.
 

@@ -135,6 +135,50 @@ public sealed class PreviewTests : IDisposable
         Assert.Matches("^[A-Za-z0-9_-]{43}$", first);
     }
 
+    [Fact]
+    public void A_saved_version_is_ready_with_its_files()
+    {
+        var version = PreviewVersion.Create(Guid.NewGuid(), Commit, PreviewVersionKind.Merged, Now);
+
+        version.Saved("p/c/screens.js", "p/c/picture.png", null);
+
+        Assert.Equal(PreviewVersionState.Ready, version.State);
+        Assert.Equal(("p/c/screens.js", "p/c/picture.png"), (version.ScreensBlob, version.PictureBlob));
+        Assert.Throws<InvalidOperationException>(() => version.Fail("late"));
+    }
+
+    [Fact]
+    public void A_version_still_pending_after_half_an_hour_is_overdue()
+    {
+        var version = PreviewVersion.Create(Guid.NewGuid(), Commit, PreviewVersionKind.Merged, Now);
+
+        Assert.False(version.IsOverdue(Now.AddMinutes(29)));
+        Assert.True(version.IsOverdue(Now.AddMinutes(31)));
+
+        version.Fail(new string('x', 900));
+
+        Assert.Equal(PreviewVersionState.Failed, version.State);
+        Assert.Equal(PreviewVersion.MaxErrorLength, version.Error!.Length);
+        Assert.False(version.IsOverdue(Now.AddHours(2)));
+    }
+
+    [Theory]
+    [InlineData("../other-project/screens.js")]
+    [InlineData("")]
+    public void A_stored_file_stays_inside_its_folder(string path)
+    {
+        var version = PreviewVersion.Create(Guid.NewGuid(), Commit, PreviewVersionKind.Merged, Now);
+
+        Assert.Throws<ArgumentException>(() => version.Saved(path, null, null));
+        Assert.Equal(PreviewVersionState.Pending, version.State);
+    }
+
+    [Fact]
+    public void A_version_needs_a_full_commit()
+    {
+        Assert.Throws<ArgumentException>(() => PreviewVersion.Create(Guid.NewGuid(), "main", PreviewVersionKind.Merged, Now));
+    }
+
     public void Dispose() => _app.Dispose();
 
     private sealed record TicketBody(string Ticket);
