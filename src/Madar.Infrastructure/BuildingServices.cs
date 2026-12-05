@@ -28,9 +28,25 @@ public static class BuildingServices
             .ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler { AllowAutoRedirect = false });
         services.AddHostedService<BuildWorker>();
 
-        // Saved previews and the whole-app sandboxes come with their Azure resources; until then the
-        // studio previews the screens only (specs/005-live-preview).
-        services.AddSingleton<IPreviewStore, UnavailablePreviewStore>();
+        // Saved previews: Blob Storage with the managed identity when Preview:StorageUrl names a container,
+        // a folder on this machine in development, otherwise none and the studio bundles the screens itself.
+        if (Uri.TryCreate(configuration["Preview:StorageUrl"], UriKind.Absolute, out var storage)
+            && storage.Scheme == Uri.UriSchemeHttps)
+        {
+            services.AddSingleton<IPreviewStore>(provider =>
+                new BlobPreviewStore(storage, provider.GetRequiredService<TokenCredential>()));
+        }
+        else if (isDevelopment)
+        {
+            services.AddSingleton<IPreviewStore>(new LocalPreviewStore(Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "madar-dev", "previews")));
+        }
+        else
+        {
+            services.AddSingleton<IPreviewStore, UnavailablePreviewStore>();
+        }
+
+        // The whole-app sandboxes come with their Azure resources (specs/005-live-preview, US3).
         services.AddSingleton<IPreviewSessions, UnavailablePreviewSessions>();
         services.AddHostedService<PreviewWorker>();
 
