@@ -244,7 +244,35 @@ public sealed class PreviewTests : IDisposable
         Assert.Equal(Commit, Assert.Single(after!).Picture);
     }
 
+    [Fact]
+    public async Task Starting_the_whole_app_answers_unavailable_without_a_pool_and_404_when_not_shared()
+    {
+        var (alice, project) = await CreateProject();
+        var bob = _app.ClientFor("bob");
+
+        using var started = await alice.PostAsync(ServerUrl(project), null, Cancellation);
+        using var hidden = await bob.PostAsync(ServerUrl(project), null, Cancellation);
+
+        var server = await started.Content.ReadFromJsonAsync<PreviewServer>(TestApp.Json, Cancellation);
+        Assert.Equal(PreviewServerState.Unavailable, server!.State);
+        Assert.Equal(HttpStatusCode.NotFound, hidden.StatusCode);
+    }
+
+    [Fact]
+    public async Task Starting_the_whole_app_is_limited_to_one_call_every_5_seconds_per_person_and_project()
+    {
+        var (alice, project) = await CreateProject();
+
+        using var first = await alice.PostAsync(ServerUrl(project), null, Cancellation);
+        using var second = await alice.PostAsync(ServerUrl(project), null, Cancellation);
+
+        Assert.Equal(HttpStatusCode.OK, first.StatusCode);
+        Assert.Equal(HttpStatusCode.TooManyRequests, second.StatusCode);
+    }
+
     public void Dispose() => _app.Dispose();
+
+    private static string ServerUrl(Guid project) => $"/api/projects/{project}/builder/preview/server";
 
     private sealed record TicketBody(string Ticket);
 

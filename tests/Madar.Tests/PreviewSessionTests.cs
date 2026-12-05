@@ -1,6 +1,7 @@
 using System.Net;
 using System.Text;
 using Azure.Core;
+using Madar.Application.Common;
 using Madar.Application.Previews;
 using Madar.Domain.Previews;
 using Madar.Domain.Projects;
@@ -178,7 +179,121 @@ public sealed class PreviewSessionTests : IDisposable
         Assert.Equal(PreviewServerState.Released, (await sessions.GetAsync(project, Cancellation)).State);
     }
 
+    [Fact]
+    public async Task The_first_call_sends_the_latest_server_package_and_later_calls_report_its_health()
+    {
+        var (project, store) = await ProjectWithVersion(Commit);
+        var pool = new ScriptedSessions(started: PreviewServerState.Starting, health: PreviewServerState.Ready);
+
+        var first = await StartServer(project, pool, store, Now);
+        var second = await StartServer(project, pool, store, Now.AddSeconds(5));
+
+        Assert.Equal((PreviewServerState.Starting, Commit), (first!.State, first.Commit));
+        Assert.Equal(PreviewServerState.Ready, second!.State);
+        Assert.Equal([(project, Commit, "package of " + Commit)], pool.Started);
+        Assert.Equal(PreviewSessionState.Ready, (await _db.PreviewSessions.SingleAsync(Cancellation)).State);
+    }
+
+    [Fact]
+    public async Task A_newer_version_replaces_the_running_one()
+    {
+        var (project, store) = await ProjectWithVersion(Commit);
+        var pool = new ScriptedSessions(started: PreviewServerState.Starting, health: PreviewServerState.Ready);
+        await StartServer(project, pool, store, Now);
+        var newer = new string('b', 40);
+        await AddVersion(project, store, newer, Now.AddMinutes(1));
+
+        var server = await StartServer(project, pool, store, Now.AddMinutes(2));
+
+        Assert.Equal(newer, server!.Commit);
+        Assert.Equal([Commit, newer], pool.Started.Select(started => started.Commit));
+    }
+
+    [Fact]
+    public async Task A_full_pool_puts_the_project_in_the_queue_with_its_place()
+    {
+        var (project, store) = await ProjectWithVersion(Commit);
+
+        var server = await StartServer(project, new ScriptedSessions(started: PreviewServerState.Waiting), store, Now);
+
+        Assert.Equal((PreviewServerState.Waiting, (int?)1), (server!.State, server.Position));
+    }
+
+    [Fact]
+    public async Task A_sandbox_the_pool_gave_back_starts_again_with_the_same_version()
+    {
+        var (project, store) = await ProjectWithVersion(Commit);
+        var pool = new ScriptedSessions(started: PreviewServerState.Starting, health: PreviewServerState.Released);
+        await StartServer(project, pool, store, Now);
+
+        var server = await StartServer(project, pool, store, Now.AddMinutes(20));
+
+        Assert.Equal(PreviewServerState.Starting, server!.State);
+        Assert.Equal(2, pool.Started.Count);
+    }
+
+    [Fact]
+    public async Task A_failed_app_stays_failed_until_a_new_version_and_says_why()
+    {
+        var (project, store) = await ProjectWithVersion(Commit);
+        var pool = new ScriptedSessions(started: PreviewServerState.Failed, error: "The app stopped while starting: it used too much memory.");
+        await StartServer(project, pool, store, Now);
+
+        var server = await StartServer(project, pool, store, Now.AddSeconds(5));
+
+        Assert.Equal((PreviewServerState.Failed, "The app stopped while starting: it used too much memory."), (server!.State, server.Error));
+        Assert.Single(pool.Started);
+    }
+
+    [Fact]
+    public async Task Without_a_server_package_the_preview_keeps_its_screens_only()
+    {
+        var project = Project.Create("rooms", "Rooms", "Book a room.", ProjectKind.App, "alice", Now);
+        _db.Projects.Add(project);
+        await _db.SaveChangesAsync(Cancellation);
+
+        var server = await StartServer(project.Id, new ScriptedSessions(), new MemoryStore(), Now);
+
+        Assert.Equal(PreviewServerState.Unavailable, server!.State);
+        Assert.Empty(_db.PreviewSessions);
+    }
+
+    [Fact]
+    public async Task Someone_the_project_is_not_shared_with_starts_nothing()
+    {
+        var (project, store) = await ProjectWithVersion(Commit);
+        var pool = new ScriptedSessions(started: PreviewServerState.Starting);
+
+        var server = await new StartPreviewServerHandler(_db, new Person("mallory"), pool, store, new FixedClock(Now))
+            .Handle(new StartPreviewServerCommand(project), Cancellation);
+
+        Assert.Null(server);
+        Assert.Empty(pool.Started);
+    }
+
     public void Dispose() => _db.Dispose();
+
+    private async Task<PreviewServer?> StartServer(Guid project, IPreviewSessions pool, IPreviewStore store, DateTimeOffset now) =>
+        await new StartPreviewServerHandler(_db, new Person("alice"), pool, store, new FixedClock(now))
+            .Handle(new StartPreviewServerCommand(project), Cancellation);
+
+    private async Task<(Guid Project, MemoryStore Store)> ProjectWithVersion(string commit)
+    {
+        var project = Project.Create("rooms", "Rooms", "Book a room.", ProjectKind.App, "alice", Now);
+        _db.Projects.Add(project);
+        var store = new MemoryStore();
+        await AddVersion(project.Id, store, commit, Now.AddMinutes(-1));
+        return (project.Id, store);
+    }
+
+    private async Task AddVersion(Guid project, MemoryStore store, string commit, DateTimeOffset at)
+    {
+        var version = PreviewVersion.Create(project, commit, PreviewVersionKind.Merged, at);
+        version.Saved($"{project:N}/{commit}/screens.js", null, $"{project:N}/{commit}/server.zip");
+        _db.PreviewVersions.Add(version);
+        await _db.SaveChangesAsync(Cancellation);
+        store.Files[(project, commit, "server.zip")] = "package of " + commit;
+    }
 
     private static AzureSessions Sessions(FakePool pool) => new(new HttpClient(pool), Pool, new PoolCredential());
 
@@ -238,6 +353,57 @@ public sealed class PreviewSessionTests : IDisposable
             Released.Add(projectId);
             return Task.CompletedTask;
         }
+    }
+
+    private sealed class Person(string id) : ICurrentUser
+    {
+        public string Id => id;
+
+        public string Email => $"{id}@example.test";
+
+        public string Name => id;
+    }
+
+    private sealed class MemoryStore : IPreviewStore
+    {
+        public Dictionary<(Guid, string, string), string> Files { get; } = [];
+
+        public bool IsAvailable => true;
+
+        public Task SaveAsync(Guid projectId, string commit, string name, Stream content, CancellationToken cancellationToken) =>
+            throw new NotSupportedException();
+
+        public Task<Stream?> OpenAsync(Guid projectId, string commit, string name, CancellationToken cancellationToken) =>
+            Task.FromResult<Stream?>(Files.TryGetValue((projectId, commit, name), out var text)
+                ? new MemoryStream(Encoding.UTF8.GetBytes(text))
+                : null);
+
+        public Task DeleteAsync(Guid projectId, string commit, CancellationToken cancellationToken) => Task.CompletedTask;
+    }
+
+    /// <summary>A pool that answers a package with <c>started</c> and a health check with <c>health</c>.</summary>
+    private sealed class ScriptedSessions(
+        PreviewServerState started = PreviewServerState.Starting,
+        PreviewServerState health = PreviewServerState.Starting,
+        string? error = null) : IPreviewSessions
+    {
+        public List<(Guid Project, string Commit, string Package)> Started { get; } = [];
+
+        public bool IsAvailable => true;
+
+        public Task<PreviewServer> GetAsync(Guid projectId, CancellationToken cancellationToken) =>
+            Task.FromResult(new PreviewServer(health, null, null, error));
+
+        public async Task<PreviewServer> StartAsync(Guid projectId, string commit, Stream package, CancellationToken cancellationToken)
+        {
+            Started.Add((projectId, commit, await new StreamReader(package).ReadToEndAsync(cancellationToken)));
+            return new PreviewServer(started, null, null, error);
+        }
+
+        public Task<HttpResponseMessage> SendAsync(Guid projectId, HttpRequestMessage request, CancellationToken cancellationToken) =>
+            throw new NotSupportedException();
+
+        public Task ReleaseAsync(Guid projectId, CancellationToken cancellationToken) => Task.CompletedTask;
     }
 
     private sealed class FixedClock(DateTimeOffset now) : TimeProvider

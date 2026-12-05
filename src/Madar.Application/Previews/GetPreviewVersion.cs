@@ -46,7 +46,12 @@ public sealed class GetPreviewVersionHandler(IAppDbContext db, ICurrentUser user
                 && (saved.Status == BuildStatus.Queued || saved.Status == BuildStatus.Running))
             .Select(saved => new { saved.PreviewBranch, saved.PreviewCommit })
             .FirstOrDefaultAsync(cancellationToken);
-        var server = sessions.IsAvailable ? await sessions.GetAsync(query.ProjectId, cancellationToken) : null;
+        // Madar's own record only: asking the pool here would hand out a sandbox on every poll.
+        var server = sessions.IsAvailable
+            ? StartPreviewServerHandler.Describe(await db.PreviewSessions
+                .AsNoTracking()
+                .FirstOrDefaultAsync(session => session.ProjectId == query.ProjectId, cancellationToken))
+            : null;
         var saved = await db.PreviewVersions
             .AsNoTracking()
             .Where(version => version.ProjectId == query.ProjectId && version.Kind == PreviewVersionKind.Merged)
