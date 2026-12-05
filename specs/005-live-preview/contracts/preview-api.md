@@ -70,7 +70,7 @@ Answers to an invalid or expired ticket: 404, the same as for a project that doe
 | Route | Does |
 |---|---|
 | `PUT /package` | Body: the server package (zip, at most 100 MB). Stops any running app, unpacks, migrates a fresh database, seeds sample data, starts. |
-| `GET /health` | `{ "state": "Ready" \| "Starting" \| "Failed", "error": "…" }` |
+| `GET /health` | `{ "state": "Empty" \| "Starting" \| "Ready" \| "Failed", "error": "…" }`; `Empty` before any package, which Madar reads as `Released` |
 | `ANY /app/*` | The app's API |
 
 ## App pipeline (template `pipelines/ci.yml`)

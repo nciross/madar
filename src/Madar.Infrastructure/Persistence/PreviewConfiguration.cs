@@ -40,3 +40,20 @@ internal sealed class PreviewTicketConfiguration : IEntityTypeConfiguration<Prev
         builder.HasIndex(ticket => ticket.ExpiresAt);
     }
 }
+
+internal sealed class PreviewSessionConfiguration : IEntityTypeConfiguration<PreviewSession>
+{
+    public void Configure(EntityTypeBuilder<PreviewSession> builder)
+    {
+        builder.ToTable("preview_sessions");
+        builder.HasKey(session => session.ProjectId);
+        builder.Property(session => session.ProjectId).ValueGeneratedNever();
+        builder.Property(session => session.Commit).HasMaxLength(BuildRun.CommitLength).IsFixedLength();
+        builder.Property(session => session.State).HasConversion<string>().HasMaxLength(16);
+        builder.Property(session => session.StartedAt);
+        builder.Property(session => session.LastUsedAt);
+        builder.Property(session => session.Error).HasMaxLength(PreviewSession.MaxErrorLength);
+        builder.HasOne<Project>().WithOne().HasForeignKey<PreviewSession>(session => session.ProjectId).OnDelete(DeleteBehavior.Cascade);
+        builder.HasIndex(session => new { session.State, session.LastUsedAt });
+    }
+}

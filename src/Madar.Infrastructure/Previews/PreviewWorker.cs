@@ -6,15 +6,18 @@ using Microsoft.Extensions.Logging;
 
 namespace Madar.Infrastructure.Previews;
 
-/// <summary>Saves versions waiting for their pipeline every 30 seconds, and removes expired preview tickets every hour.</summary>
+/// <summary>Saves versions waiting for their pipeline every 30 seconds, gives back idle sandboxes every minute, and
+/// removes expired preview tickets every hour.</summary>
 public sealed partial class PreviewWorker(IServiceScopeFactory scopes, ILogger<PreviewWorker> logger) : BackgroundService
 {
     private static readonly TimeSpan Saving = TimeSpan.FromSeconds(30);
+    private static readonly TimeSpan Releasing = TimeSpan.FromMinutes(1);
     private static readonly TimeSpan Cleaning = TimeSpan.FromHours(1);
 
     protected override Task ExecuteAsync(CancellationToken stoppingToken) =>
         Task.WhenAll(
             EveryAsync(Saving, new SavePendingPreviewsCommand(), stoppingToken),
+            EveryAsync(Releasing, new ReleaseIdleSessionsCommand(), stoppingToken),
             EveryAsync(Cleaning, new RemoveExpiredTicketsCommand(), stoppingToken));
 
     private async Task EveryAsync(TimeSpan every, ICommand<int> command, CancellationToken stoppingToken)

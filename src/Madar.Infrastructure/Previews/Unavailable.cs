@@ -32,4 +32,9 @@ internal sealed class UnavailablePreviewSessions : IPreviewSessions
         Stream package,
         CancellationToken cancellationToken) =>
         Task.FromResult(Unavailable);
+
+    public Task<HttpResponseMessage> SendAsync(Guid projectId, HttpRequestMessage request, CancellationToken cancellationToken) =>
+        Task.FromResult(new HttpResponseMessage(System.Net.HttpStatusCode.NotFound));
+
+    public Task ReleaseAsync(Guid projectId, CancellationToken cancellationToken) => Task.CompletedTask;
 }
