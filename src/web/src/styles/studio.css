@@ -551,6 +551,7 @@ a.button {
 /* Administration: the settings in one card, the history as cards that lead with when and who. */
 .admin-card {
   display: grid;
+  justify-self: stretch;
   gap: var(--space-sm);
   padding: var(--space-lg);
   border: 1px solid var(--color-line);
@@ -561,6 +562,31 @@ a.button {
 
 .admin-card > .form-stack {
   margin-top: var(--space-sm);
+}
+
+/* The previews card: four figures, two per row on phones, one row from tablets up. */
+.admin-figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+  margin: 0;
+}
+
+.admin-figures dt {
+  color: var(--color-text-muted);
+}
+
+.admin-figures dd {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 640px) {
+  .admin-figures {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 .history .list {

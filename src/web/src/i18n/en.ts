@@ -335,6 +335,17 @@ export const en = {
   },
   admin: {
     title: "Administration",
+    previews: {
+      title: "Previews",
+      hint: "Apps running with sample data in the sandbox pool.",
+      none: "No sandbox pool yet: previews show the screens with temporary data.",
+      loading: "Loading previews",
+      running: "Running now",
+      waiting: "Waiting for a place",
+      ready: "Kept ready",
+      max: "At most",
+      idle: (minutes: number) => `Given back after ${minutes} minutes unused`,
+    },
     settingsTitle: "Platform settings",
     settingsHint: "They apply to every project. Each save is kept in the history below.",
     loading: "Loading settings",

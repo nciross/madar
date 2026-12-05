@@ -116,6 +116,9 @@ public static class BuildingServices
             && pool.Scheme == Uri.UriSchemeHttps)
         {
             AddSessionClient(services);
+            // Mirrors the pool in madar-gitops (5 ready, 30 at most); set both when the pool changes.
+            services.TryAddSingleton(new PreviewPoolSize(
+                configuration.GetValue("Preview:ReadySessions", 5), configuration.GetValue("Preview:MaxSessions", 30)));
             services.AddTransient<IPreviewSessions>(provider => new AzureSessions(
                 SessionClient(provider), pool, provider.GetRequiredService<TokenCredential>()));
         }
@@ -124,12 +127,15 @@ public static class BuildingServices
             var engine = configuration["Preview:ContainerEngine"] ?? "docker";
             var max = configuration.GetValue("Preview:MaxSessions", 3);
             AddSessionClient(services);
+            services.TryAddSingleton(new PreviewPoolSize(0, max));
             services.AddTransient<IPreviewSessions>(provider => new LocalSessions(SessionClient(provider), engine, image, max));
         }
         else
         {
             services.AddSingleton<IPreviewSessions, UnavailablePreviewSessions>();
+            services.TryAddSingleton(new PreviewPoolSize(0, 0));
         }
+
         return services;
     }
 }

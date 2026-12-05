@@ -313,6 +313,17 @@ export const zh: Messages = {
   },
   admin: {
     title: "管理",
+    previews: {
+      title: "预览",
+      hint: "在沙盒池中使用示例数据运行的应用。",
+      none: "尚未配置沙盒池：预览使用临时数据显示界面。",
+      loading: "正在加载预览",
+      running: "正在运行",
+      waiting: "等待空位",
+      ready: "预先就绪",
+      max: "最多",
+      idle: (minutes: number) => `闲置 ${minutes} 分钟后释放`,
+    },
     settingsTitle: "平台设置",
     settingsHint: "这些设置适用于所有项目。每次保存都会记录在下方的历史中。",
     loading: "正在加载设置",

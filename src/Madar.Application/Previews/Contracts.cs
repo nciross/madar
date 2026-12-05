@@ -29,6 +29,9 @@ public enum PreviewServerState
 /// <param name="Error">Why it failed, in plain words.</param>
 public sealed record PreviewServer(PreviewServerState State, string? Commit, int? Position, string? Error);
 
+/// <summary>How many sandboxes the pool keeps ready and how many it runs at most, as configured for it.</summary>
+public sealed record PreviewPoolSize(int Ready, int Max);
+
 /// <summary>Where a project's whole app runs for its preview: a sandbox from the pool in Azure, the runner
 /// image in the local container runtime during development.</summary>
 public interface IPreviewSessions

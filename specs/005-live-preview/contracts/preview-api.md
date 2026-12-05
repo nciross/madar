@@ -51,8 +51,10 @@ Starts or joins the project's session with the server package of the latest read
 ### `GET /api/admin/previews` (Phase C, `Policies.Admin`)
 
 ```json
-{ "running": 12, "ready": 5, "max": 30, "idleMinutes": 15 }
+{ "available": true, "running": 12, "waiting": 2, "ready": 5, "max": 30, "idleMinutes": 15 }
 ```
+
+`running` and `waiting` come from Madar's `PreviewSession` records; `ready` and `max` from `Preview:ReadySessions` and `Preview:MaxSessions`, which mirror the pool in `madar-gitops`. `available` is false without a pool.
 
 ## Preview host (`ca-madar-preview`, `preview-host` command)
 

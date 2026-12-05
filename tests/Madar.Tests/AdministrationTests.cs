@@ -1,6 +1,11 @@
 using System.Net;
 using System.Net.Http.Json;
 using Madar.Application.Administration;
+using Madar.Application.Previews;
+using Madar.Domain.Previews;
+using Madar.Domain.Projects;
+using Madar.Infrastructure.Persistence;
+using Microsoft.Extensions.DependencyInjection;
 using Xunit;
 
 namespace Madar.Tests;
@@ -85,6 +90,49 @@ public sealed class AdministrationTests : IDisposable
             Url, new { azureSubscriptionId = Guid.Empty, devOpsOrganization = "contoso" }, Cancellation);
 
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("Madar.Reader")]
+    public async Task Only_admins_see_how_previews_use_the_sandboxes(string? role)
+    {
+        using var response = await _app.ClientFor("employee", role is null ? [] : [role])
+            .GetAsync("/api/admin/previews", Cancellation);
+
+        Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task Admins_see_running_and_waiting_previews_and_the_pool_size()
+    {
+        using (var scope = _app.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+            var now = DateTimeOffset.UtcNow;
+            foreach (var state in new[] { "Ready", "Starting", "Waiting", "Released", "Failed" })
+            {
+                var project = Project.Create("p" + state.ToLowerInvariant(), state, "A test project.", ProjectKind.App, "alice", now);
+                var session = PreviewSession.Start(project.Id, new string('a', 40), now);
+                switch (state)
+                {
+                    case "Ready": session.Ready(); break;
+                    case "Waiting": session.Wait(); break;
+                    case "Released": session.Release(); break;
+                    case "Failed": session.Fail("It stopped."); break;
+                }
+
+                db.Projects.Add(project);
+                db.PreviewSessions.Add(session);
+            }
+
+            await db.SaveChangesAsync(Cancellation);
+        }
+
+        var capacity = await Admin.GetFromJsonAsync<PreviewCapacityDto>("/api/admin/previews", TestApp.Json, Cancellation);
+
+        // Without a configured pool (as in tests), the counts still come from Madar's records.
+        Assert.Equal(new PreviewCapacityDto(false, 2, 1, 0, 0, 15), capacity);
     }
 
     public void Dispose() => _app.Dispose();

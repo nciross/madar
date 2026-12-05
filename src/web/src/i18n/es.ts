@@ -344,6 +344,17 @@ export const es: Messages = {
   },
   admin: {
     title: "Administración",
+    previews: {
+      title: "Vistas previas",
+      hint: "Aplicaciones en marcha con datos de ejemplo en el grupo de entornos aislados.",
+      none: "Aún no hay grupo de entornos aislados: las vistas previas muestran las pantallas con datos temporales.",
+      loading: "Cargando las vistas previas",
+      running: "En marcha",
+      waiting: "Esperando un lugar",
+      ready: "Listos de antemano",
+      max: "Como máximo",
+      idle: (minutes: number) => `Se liberan tras ${minutes} minutos sin uso`,
+    },
     settingsTitle: "Configuración de la plataforma",
     settingsHint: "Se aplica a todos los proyectos. Cada guardado queda en el historial de abajo.",
     loading: "Cargando la configuración",
