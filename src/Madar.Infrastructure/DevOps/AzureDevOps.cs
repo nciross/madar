@@ -516,7 +516,45 @@ public sealed partial class AzureDevOps(
             },
             $"{root}/_git/{slug}/pullrequest/{id}",
             problems,
-            head ?? pull["lastMergeSourceCommit"]?["commitId"]?.GetValue<string>());
+            head ?? pull["lastMergeSourceCommit"]?["commitId"]?.GetValue<string>(),
+            pull["status"]?.GetValue<string>() == "completed"
+                ? pull["lastMergeCommit"]?["commitId"]?.GetValue<string>()
+                : null);
+    }
+
+    public async Task<Stream?> DownloadArtifactAsync(
+        string slug,
+        string commit,
+        string artifact,
+        CancellationToken cancellationToken)
+    {
+        var repository = await CallAsync(HttpMethod.Get, $"{Repository(slug)}?{Version}", null, cancellationToken);
+        var builds = await CallAsync(
+            HttpMethod.Get,
+            $"build/builds?repositoryId={repository["id"]}&repositoryType=TfsGit&branchName=refs/heads/main"
+                + $"&statusFilter=completed&resultFilter=succeeded&queryOrder=finishTimeDescending&$top=20&{Version}",
+            null,
+            cancellationToken);
+        var build = Values(builds)
+            .FirstOrDefault(candidate => candidate["sourceVersion"]?.GetValue<string>() == commit);
+        if (build is null)
+        {
+            return null;
+        }
+
+        var response = await SendAsync(
+            HttpMethod.Get,
+            $"build/builds/{build["id"]}/artifacts?artifactName={Uri.EscapeDataString(artifact)}&$format=zip&{Version}",
+            null,
+            cancellationToken);
+        if (response.StatusCode == HttpStatusCode.NotFound)
+        {
+            response.Dispose();
+            return null;
+        }
+
+        await SucceededAsync(response, cancellationToken);
+        return await response.Content.ReadAsStreamAsync(cancellationToken);
     }
 
     private Task<JsonNode> PushAsync(

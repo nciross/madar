@@ -25,13 +25,15 @@ public enum PullRequestState
 
 /// <param name="Problems">Why its latest checks failed. Empty while they run or when they passed.</param>
 /// <param name="Head">The last commit of its branch, when known.</param>
+/// <param name="Merged">The commit it made on main, once merged and when known.</param>
 public sealed record PullRequest(
     int Id,
     string Title,
     PullRequestState State,
     string? Url,
     IReadOnlyList<string> Problems,
-    string? Head = null);
+    string? Head = null,
+    string? Merged = null);
 
 public sealed record PipelineRun(string Name, string Version, string Status, DateTimeOffset StartedAt, string? Url);
 
@@ -105,6 +107,10 @@ public interface IPipelines
 
     /// <summary>Asks the GitOps repository to run a version. Returns the pull request, or null when nothing can deploy.</summary>
     Task<PullRequest?> DeployAsync(string slug, string version, CancellationToken cancellationToken);
+
+    /// <summary>A zip of an artifact published by the successful run of the app's pipeline on main for a commit,
+    /// or null while there is none (still running, failed, or no pipelines here).</summary>
+    Task<Stream?> DownloadArtifactAsync(string slug, string commit, string artifact, CancellationToken cancellationToken);
 }
 
 /// <summary>The platform repository, which gives each project its identity, database schema and sign-in.</summary>

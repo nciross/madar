@@ -145,9 +145,10 @@ public sealed class LocalDevOps(string root, TimeProvider clock) : IConnections,
             // Nobody reviews on this machine, so the pull request is merged at once and its work item is closed.
             await Git(
                 repository, cancellationToken, [.. Identity, "merge", "--no-ff", "-m", $"{title} (#{workItemId})", branch]);
+            var merged = (await Git(repository, cancellationToken, "rev-parse", "HEAD")).Trim();
             var board = await LoadAsync(slug, cancellationToken);
             var pull = new PullRequest(
-                board.Pulls.Count + 1, title, PullRequestState.Merged, Url: null, Problems: [], Head: head);
+                board.Pulls.Count + 1, title, PullRequestState.Merged, Url: null, Problems: [], Head: head, Merged: merged);
             board.Pulls.Add(pull);
             SetState(board, workItemId, WorkItemState.Done);
             await SaveAsync(slug, board, cancellationToken);
@@ -204,6 +205,14 @@ public sealed class LocalDevOps(string root, TimeProvider clock) : IConnections,
 
     public Task<PullRequest?> DeployAsync(string slug, string version, CancellationToken cancellationToken) =>
         Task.FromResult<PullRequest?>(null);
+
+    // No pipelines run on this machine, so none publishes an artifact.
+    public Task<Stream?> DownloadArtifactAsync(
+        string slug,
+        string commit,
+        string artifact,
+        CancellationToken cancellationToken) =>
+        Task.FromResult<Stream?>(null);
 
     private static readonly string[] Identity =
         ["-c", "user.name=Madar builder", "-c", "user.email=builder@madar.invalid"];
