@@ -17,10 +17,11 @@ namespace Madar.Api.PreviewHost;
 /// </summary>
 internal static class PreviewHostApp
 {
-    /// <summary>The frame runs generated code: no same-origin, no network, no navigation, framed only by Madar.</summary>
+    /// <summary>The frame runs generated code: no same-origin, no navigation, framed only by Madar. Its only network
+    /// is its own preview host, which relays to the project's sandbox (the owner's exception, specs/005-live-preview FR-013).</summary>
     internal static string Policy(string madarOrigin) =>
         "sandbox allow-scripts allow-forms; default-src 'none'; script-src 'self' 'unsafe-inline'; " +
-        "style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'none'; " +
+        "style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'self'; " +
         $"frame-ancestors {madarOrigin}; base-uri 'none'; form-action 'none'";
 
     private static readonly TimeSpan Remembered = TimeSpan.FromSeconds(60);
@@ -41,6 +42,8 @@ internal static class PreviewHostApp
         builder.Services.AddInfrastructure(builder.Configuration, allowDatabasePassword: builder.Environment.IsDevelopment());
         builder.Services.TryAddSingleton(TimeProvider.System);
         builder.Services.AddSingleton<TicketCache>();
+        builder.Services.AddSingleton<Relay.UseNotes>();
+        builder.Services.AddPreviewSessions(builder.Configuration, builder.Environment.IsDevelopment());
         builder.Services.AddHealthChecks();
     }
 
@@ -88,6 +91,7 @@ internal static class PreviewHostApp
                 ? Results.File(path, name.EndsWith(".js", StringComparison.Ordinal) ? "text/javascript" : "text/html")
                 : Results.NotFound();
         });
+        Relay.Map(app);
         app.MapFallback(() => Results.NotFound());
     }
 

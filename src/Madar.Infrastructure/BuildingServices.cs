@@ -9,6 +9,7 @@ using Madar.Infrastructure.Previews;
 using Madar.Infrastructure.Templates;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace Madar.Infrastructure;
 
@@ -50,28 +51,7 @@ public static class BuildingServices
             services.AddSingleton<IPreviewStore, UnavailablePreviewStore>();
         }
 
-        // The whole app in a sandbox (specs/005-live-preview, US3): the session pool with the managed identity when
-        // Preview:SessionPoolUrl names its management endpoint; in development, the runner image in the local
-        // container runtime when Preview:RunnerImage names it; otherwise none, and the preview shows the screens
-        // with their temporary data.
-        if (Uri.TryCreate(configuration["Preview:SessionPoolUrl"], UriKind.Absolute, out var pool)
-            && pool.Scheme == Uri.UriSchemeHttps)
-        {
-            AddSessionClient(services);
-            services.AddTransient<IPreviewSessions>(provider => new AzureSessions(
-                SessionClient(provider), pool, provider.GetRequiredService<TokenCredential>()));
-        }
-        else if (isDevelopment && configuration["Preview:RunnerImage"] is { Length: > 0 } image)
-        {
-            var engine = configuration["Preview:ContainerEngine"] ?? "docker";
-            var max = configuration.GetValue("Preview:MaxSessions", 3);
-            AddSessionClient(services);
-            services.AddTransient<IPreviewSessions>(provider => new LocalSessions(SessionClient(provider), engine, image, max));
-        }
-        else
-        {
-            services.AddSingleton<IPreviewSessions, UnavailablePreviewSessions>();
-        }
+        services.AddPreviewSessions(configuration, isDevelopment);
 
         services.AddHostedService<PreviewWorker>();
 
@@ -120,4 +100,36 @@ public static class BuildingServices
 
     private static HttpClient SessionClient(IServiceProvider provider) =>
         provider.GetRequiredService<IHttpClientFactory>().CreateClient(nameof(IPreviewSessions));
+
+    /// <summary>Where projects' whole apps run for their preview. Also used alone by the preview host, which relays to them.</summary>
+    public static IServiceCollection AddPreviewSessions(
+        this IServiceCollection services,
+        IConfiguration configuration,
+        bool isDevelopment)
+    {
+        services.TryAddSingleton<TokenCredential>(_ => new DefaultAzureCredential());
+        // The whole app in a sandbox (specs/005-live-preview, US3): the session pool with the managed identity when
+        // Preview:SessionPoolUrl names its management endpoint; in development, the runner image in the local
+        // container runtime when Preview:RunnerImage names it; otherwise none, and the preview shows the screens
+        // with their temporary data.
+        if (Uri.TryCreate(configuration["Preview:SessionPoolUrl"], UriKind.Absolute, out var pool)
+            && pool.Scheme == Uri.UriSchemeHttps)
+        {
+            AddSessionClient(services);
+            services.AddTransient<IPreviewSessions>(provider => new AzureSessions(
+                SessionClient(provider), pool, provider.GetRequiredService<TokenCredential>()));
+        }
+        else if (isDevelopment && configuration["Preview:RunnerImage"] is { Length: > 0 } image)
+        {
+            var engine = configuration["Preview:ContainerEngine"] ?? "docker";
+            var max = configuration.GetValue("Preview:MaxSessions", 3);
+            AddSessionClient(services);
+            services.AddTransient<IPreviewSessions>(provider => new LocalSessions(SessionClient(provider), engine, image, max));
+        }
+        else
+        {
+            services.AddSingleton<IPreviewSessions, UnavailablePreviewSessions>();
+        }
+        return services;
+    }
 }
