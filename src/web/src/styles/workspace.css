@@ -929,6 +929,18 @@
   -webkit-line-clamp: 2;
 }
 
+/* The app as it last looked: the top of its first screen, framed like a window. */
+.card-picture {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-subtle);
+}
+
 .card-foot {
   display: flex;
   align-items: center;

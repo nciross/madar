@@ -1,4 +1,5 @@
 using Madar.Application.Common;
+using Madar.Domain.Previews;
 using Mediator;
 using Microsoft.EntityFrameworkCore;
 
@@ -31,7 +32,15 @@ public sealed class ListProjectsHandler(IAppDbContext db, ICurrentUser user)
                 db.Users.Where(owner => owner.Id == project.OwnerId).Select(owner => owner.Name).FirstOrDefault(),
                 project.CreatedAt,
                 project.LiveSince,
-                project.Logo ?? string.Empty))
+                project.Logo ?? string.Empty,
+                db.PreviewVersions
+                    .Where(version => version.ProjectId == project.Id
+                        && version.Kind == PreviewVersionKind.Merged
+                        && version.State == PreviewVersionState.Ready
+                        && version.PictureBlob != null)
+                    .OrderByDescending(version => version.CreatedAt)
+                    .Select(version => version.Commit)
+                    .FirstOrDefault()))
             .ToListAsync(cancellationToken);
 
         // Projects from before logos were chosen get one from their words.

@@ -19,9 +19,10 @@ internal static class SecurityHeaders
                 : null;
 
     // WebAssembly compiles the preview; it cannot evaluate JavaScript text. Frames: sign-in, and the
-    // preview, which comes from its own host when there is one.
+    // preview, which comes from its own host when there is one. Images may also be blob: addresses,
+    // which only ever hold the app pictures Madar's own page fetched with the person's sign-in.
     private static string Policy(string? previewHost) =>
-        "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; " +
+        "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' blob:; " +
         "connect-src 'self' https://login.microsoftonline.com; " +
         $"frame-src {previewHost ?? "'self'"} https://login.microsoftonline.com; " +
         "frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'";

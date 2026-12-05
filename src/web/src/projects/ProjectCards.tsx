@@ -1,6 +1,6 @@
 import { useText } from "../i18n";
 import { FavoriteButton } from "./FavoriteButton";
-import { ProjectAvatar } from "./ProjectAvatar";
+import { ProjectAvatar, ProjectPicture } from "./ProjectAvatar";
 import { StatusBadge } from "./StatusBadge";
 import type { Project } from "./types";
 
@@ -41,6 +41,7 @@ export function ProjectCards({ projects, selectedId, bornId, onSelect }: Props) 
               </span>
             </span>
           </button>
+          <ProjectPicture project={project} />
           <p className="card-text muted">{project.description}</p>
           <div className="card-foot">
             <StatusBadge project={project} />
