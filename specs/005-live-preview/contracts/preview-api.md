@@ -38,13 +38,15 @@ The picture of the latest `Ready` merged version, `image/png`, `ETag` = commit. 
 
 ### `POST /api/projects/{id}/builder/preview/server` (Phase C)
 
-Starts or joins the project's session for the latest version and issues a ticket for the caller.
+Starts or joins the project's session with the server package of the latest ready merged version, or reports how it is doing. The studio calls it every 5 seconds while the preview is open; each call counts as a use. The frame keeps the ticket it was opened with (`POST /preview/ticket`), so this call issues none.
 
 ```json
-{ "state": "Starting", "frame": "https://<preview-host>/p/<ticket>/", "position": null }
+{ "state": "Starting", "commit": "<sha>", "position": null, "error": null }
 ```
 
-`state` is `Waiting` with a `position` when the pool is full. Validator: none (no input besides the route). Rate: one call per person and project every 5 seconds.
+- `state`: `Unavailable` (no pool, or no version with a server package yet, with `error` saying so), `Starting`, `Ready`, `Waiting` with a `position` when the pool is full, `Failed` with `error` in plain words. A failed version stays failed until a newer one.
+- 404 when the person may not see the project. Validator: none (no input besides the route). Rate: one call per person and project every 5 seconds (429 otherwise).
+- `GET /preview/version`'s `server` comes from Madar's database only, so polling it never asks the pool for a sandbox.
 
 ### `GET /api/admin/previews` (Phase C, `Policies.Admin`)
 

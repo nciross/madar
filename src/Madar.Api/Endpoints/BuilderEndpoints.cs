@@ -37,6 +37,9 @@ internal static class BuilderEndpoints
             await sender.Send(new IssuePreviewTicketCommand(id), cancellationToken) is { } ticket
                 ? Results.Ok(new TicketResponse(ticket))
                 : Results.NotFound());
+        group.MapPost("/preview/server", (Guid id, ISender sender, CancellationToken cancellationToken) =>
+            Found(sender.Send(new StartPreviewServerCommand(id), cancellationToken)))
+            .RequireRateLimiting(PreviewServerLimit.Policy);
         group.MapGet("/files", (Guid id, ISender sender, CancellationToken cancellationToken) =>
             Found(sender.Send(new ListFilesQuery(id), cancellationToken)));
         group.MapGet("/file", (Guid id, string path, ISender sender, CancellationToken cancellationToken) =>
