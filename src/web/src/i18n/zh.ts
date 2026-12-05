@@ -305,6 +305,10 @@ export const zh: Messages = {
     restart: "重新启动预览",
     writing: "正在显示进行中的任务",
     fixLater: "工作室完成本次运行后，你可以请求修复。",
+    wholeApp: " · 使用示例数据的完整应用",
+    starting: "正在启动完整应用",
+    waiting: (position: number | null) =>
+      position ? `正在等待空位（队列第 ${position} 位）` : "正在等待空位",
     title: (name) => `${name} 的预览`,
   },
   admin: {

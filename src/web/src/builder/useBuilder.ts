@@ -28,7 +28,31 @@ export type PreviewVersion = {
   commit: string | null;
   running: boolean;
   saved?: { commit: string; state: "Pending" | "Ready" | "Failed" } | null;
+  /** The project's whole-app sandbox; null when no sandbox pool is configured. */
+  server?: PreviewServer | null;
 };
+
+export type PreviewServer = {
+  state: "Unavailable" | "Starting" | "Ready" | "Waiting" | "Failed" | "Released";
+  commit: string | null;
+  position: number | null;
+  error: string | null;
+};
+
+/**
+ * Starts the project's whole app with sample data, or reports how it is doing. Asked every 6 seconds while the
+ * preview is open (Madar accepts one call every 5); each call keeps the sandbox from being given back.
+ */
+export const usePreviewServer = (id: string, enabled: boolean) =>
+  useQuery({
+    queryKey: ["builder", id, "preview-server"],
+    queryFn: () =>
+      request<PreviewServer>(url(id, "/preview/server"), getAccessToken, { method: "POST" }),
+    enabled,
+    refetchInterval: 6000,
+    retry: false,
+    placeholderData: (previous) => previous,
+  });
 
 /** The screens bundle Madar saved for a merged commit: text to pass into the preview frame. */
 export const useSavedScreens = (id: string, commit: string | undefined) =>
