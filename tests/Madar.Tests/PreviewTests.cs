@@ -224,6 +224,26 @@ public sealed class PreviewTests : IDisposable
         }
     }
 
+    [Fact]
+    public async Task A_project_with_a_saved_picture_names_it_in_the_list()
+    {
+        var (alice, project) = await CreateProject();
+        var before = await alice.GetFromJsonAsync<List<ProjectDto>>("/api/projects", TestApp.Json, Cancellation);
+        using (var scope = _app.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+            var version = PreviewVersion.Create(project, Commit, PreviewVersionKind.Merged, DateTimeOffset.UtcNow);
+            version.Saved($"{project:N}/{Commit}/screens.js", $"{project:N}/{Commit}/picture.png", null);
+            db.PreviewVersions.Add(version);
+            await db.SaveChangesAsync(Cancellation);
+        }
+
+        var after = await alice.GetFromJsonAsync<List<ProjectDto>>("/api/projects", TestApp.Json, Cancellation);
+
+        Assert.Null(Assert.Single(before!).Picture);
+        Assert.Equal(Commit, Assert.Single(after!).Picture);
+    }
+
     public void Dispose() => _app.Dispose();
 
     private sealed record TicketBody(string Ticket);

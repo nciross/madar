@@ -13,6 +13,8 @@ export type Project = {
   liveSince: string | null;
   /** The emblem the AI chose from the description; see icons/ProjectEmblems. */
   logo?: string;
+  /** The commit of the app's latest picture, when Madar keeps one. */
+  picture?: string | null;
 };
 
 export type Share = { userId: string; name: string; email: string };

@@ -12,4 +12,5 @@ public sealed record ProjectDto(
     string? OwnerName,
     DateTimeOffset CreatedAt,
     DateTimeOffset? LiveSince,
-    string Logo);
+    string Logo,
+    string? Picture = null);

@@ -1,3 +1,5 @@
+import { useQuery } from "@tanstack/react-query";
+import { getAccessToken } from "../app/auth";
 import { AgentIcon } from "../icons/MadarIcons";
 import { Emblem, emblemNames } from "../icons/ProjectEmblems";
 import type { Project } from "./types";
@@ -20,6 +22,28 @@ function initialsOf(name: string) {
     .slice(0, 2)
     .map((word) => word[0]?.toUpperCase())
     .join("");
+}
+
+/**
+ * A picture of the app as it last looked, fetched with the person's sign-in and shown from a blob:
+ * address; the logo while it loads and whenever there is none.
+ */
+export function ProjectPicture({ project }: { project: Pick<Project, "id" | "picture" | "name"> }) {
+  const picture = useQuery({
+    queryKey: ["project-picture", project.id, project.picture],
+    queryFn: async () => {
+      const response = await fetch(`/api/projects/${project.id}/builder/picture`, {
+        headers: { Authorization: `Bearer ${await getAccessToken()}` },
+      });
+      return response.ok ? URL.createObjectURL(await response.blob()) : null;
+    },
+    enabled: Boolean(project.picture),
+    staleTime: Number.POSITIVE_INFINITY,
+  });
+  if (!picture.data) {
+    return null;
+  }
+  return <img className="card-picture" src={picture.data} alt="" loading="lazy" />;
 }
 
 /**
