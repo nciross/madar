@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261205000652_AddPreviewVersions";
+    public override string LastMigrationId => "20261205074437_AddPreviewSessions";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -166,6 +166,39 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.HasIndex("Status", "CreatedAt");
 
                 b.ToTable("build_runs", "madar");
+            });
+
+        modelBuilder.Entity("Madar.Domain.Previews.PreviewSession", b =>
+            {
+                b.Property<Guid>("ProjectId")
+                    .HasColumnType("uuid");
+
+                b.Property<string>("Commit")
+                    .IsRequired()
+                    .HasMaxLength(40)
+                    .HasColumnType("character(40)")
+                    .IsFixedLength();
+
+                b.Property<string>("Error")
+                    .HasMaxLength(500)
+                    .HasColumnType("character varying(500)");
+
+                b.Property<DateTimeOffset>("LastUsedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<DateTimeOffset>("StartedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<string>("State")
+                    .IsRequired()
+                    .HasMaxLength(16)
+                    .HasColumnType("character varying(16)");
+
+                b.HasKey("ProjectId");
+
+                b.HasIndex("State", "LastUsedAt");
+
+                b.ToTable("preview_sessions", "madar");
             });
 
         modelBuilder.Entity("Madar.Domain.Previews.PreviewTicket", b =>
@@ -368,6 +401,15 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.HasOne("Madar.Domain.Projects.Project", null)
                     .WithMany()
                     .HasForeignKey("ProjectId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+            });
+
+        modelBuilder.Entity("Madar.Domain.Previews.PreviewSession", b =>
+            {
+                b.HasOne("Madar.Domain.Projects.Project", null)
+                    .WithOne()
+                    .HasForeignKey("Madar.Domain.Previews.PreviewSession", "ProjectId")
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
             });

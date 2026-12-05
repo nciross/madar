@@ -39,4 +39,11 @@ public interface IPreviewSessions
 
     /// <summary>Starts the project's sandbox, or replaces what runs in it, with the server package of a commit.</summary>
     Task<PreviewServer> StartAsync(Guid projectId, string commit, Stream package, CancellationToken cancellationToken);
+
+    /// <summary>Sends a request to the app running in the project's sandbox. The request's relative address is the
+    /// app's own, such as <c>/api/notes?take=20</c>.</summary>
+    Task<HttpResponseMessage> SendAsync(Guid projectId, HttpRequestMessage request, CancellationToken cancellationToken);
+
+    /// <summary>Gives the project's sandbox back to the pool.</summary>
+    Task ReleaseAsync(Guid projectId, CancellationToken cancellationToken);
 }

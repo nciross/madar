@@ -29,7 +29,7 @@ public sealed class SavePendingPreviewsHandler(
     {
         ["screens.js"] = 10L * 1024 * 1024,
         ["picture.png"] = 5L * 1024 * 1024,
-        ["server.zip"] = 120L * 1024 * 1024,
+        ["server.zip"] = 100L * 1024 * 1024, // what the session runner accepts
     };
 
     public async ValueTask<int> Handle(SavePendingPreviewsCommand command, CancellationToken cancellationToken)

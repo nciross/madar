@@ -31,6 +31,8 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
 
     public DbSet<PreviewVersion> PreviewVersions => Set<PreviewVersion>();
 
+    public DbSet<PreviewSession> PreviewSessions => Set<PreviewSession>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.HasDefaultSchema(Schema);
