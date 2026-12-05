@@ -30,7 +30,7 @@ Unchanged shape (the `src/web/src` sources). New optional `commit`: reads that c
 
 ### `GET /api/projects/{id}/builder/preview/saved`
 
-The screens bundle of the latest `Ready` merged version, `application/javascript`, cacheable by commit (`ETag` = commit). 404 when there is none.
+The screens bundle of the latest `Ready` merged version, as `text/plain` (Madar's origin never serves it as a script; the studio passes it into the frame), `ETag` = commit, `Cache-Control: private, no-cache`. 404 when there is none. The bundle includes its own styles.
 
 ### `GET /api/projects/{id}/builder/picture`
 
