@@ -348,6 +348,17 @@ export const fr: Messages = {
   },
   admin: {
     title: "Administration",
+    previews: {
+      title: "Aperçus",
+      hint: "Applications lancées avec des données d'exemple dans le pool de bacs à sable.",
+      none: "Pas encore de pool de bacs à sable : les aperçus montrent les écrans avec des données temporaires.",
+      loading: "Chargement des aperçus",
+      running: "En cours",
+      waiting: "En attente d'une place",
+      ready: "Gardés prêts",
+      max: "Au plus",
+      idle: (minutes: number) => `Rendus après ${minutes} minutes sans usage`,
+    },
     settingsTitle: "Paramètres de la plateforme",
     settingsHint:
       "Ils s'appliquent à tous les projets. Chaque enregistrement est gardé dans l'historique ci-dessous.",

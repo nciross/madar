@@ -107,7 +107,7 @@ description: "Tasks for the live preview, always available"
 
 ## Phase 7: Polish & cross-cutting
 
-- [ ] T029 (#96) [P] `GET /api/admin/previews` and a "Previews" card in administration (running, ready, at most, idle minutes) under `Policies.Admin`, in `src/Madar.Api/Endpoints/`, `src/web/src/admin/`
+- [x] T029 (#96) [P] `GET /api/admin/previews` and a "Previews" card in administration (running, ready, at most, idle minutes) under `Policies.Admin`, in `src/Madar.Api/Endpoints/`, `src/web/src/admin/`
 - [ ] T030 (#97) Security review of the whole feature (`/security-review`), Impeccable audit of the studio, then the quickstart end to end on Azure
 
 ---

@@ -62,10 +62,67 @@ export function AdminPage() {
             <p className="muted">{t.admin.settingsHint}</p>
             <SettingsForm current={saved.data[0]} />
           </section>
+          <Previews />
           <History entries={saved.data} />
         </>
       )}
     </main>
+  );
+}
+
+type Capacity = {
+  available: boolean;
+  running: number;
+  waiting: number;
+  ready: number;
+  max: number;
+  idleMinutes: number;
+};
+
+/** How whole-app previews use the sandbox pool: what runs, what waits, and the pool's size. */
+function Previews() {
+  const t = useText();
+  const capacity = useQuery({
+    queryKey: ["admin", "previews"],
+    queryFn: () => request<Capacity>("/api/admin/previews", getAccessToken),
+    refetchInterval: 30_000,
+  });
+  const data = capacity.data;
+  return (
+    <section className="admin-card" aria-labelledby="previews-title">
+      <h2 id="previews-title">{t.admin.previews.title}</h2>
+      {capacity.isPending && <Skeleton label={t.admin.previews.loading} shape="form" />}
+      {capacity.isError && (
+        <p className="error" role="alert">
+          {capacity.error.message}
+        </p>
+      )}
+      {data && !data.available && <p className="muted">{t.admin.previews.none}</p>}
+      {data?.available && (
+        <>
+          <p className="muted">{t.admin.previews.hint}</p>
+          <dl className="admin-figures">
+            <div>
+              <dt>{t.admin.previews.running}</dt>
+              <dd>{data.running}</dd>
+            </div>
+            <div>
+              <dt>{t.admin.previews.waiting}</dt>
+              <dd>{data.waiting}</dd>
+            </div>
+            <div>
+              <dt>{t.admin.previews.ready}</dt>
+              <dd>{data.ready}</dd>
+            </div>
+            <div>
+              <dt>{t.admin.previews.max}</dt>
+              <dd>{data.max}</dd>
+            </div>
+          </dl>
+          <p className="muted">{t.admin.previews.idle(data.idleMinutes)}</p>
+        </>
+      )}
+    </section>
   );
 }
 

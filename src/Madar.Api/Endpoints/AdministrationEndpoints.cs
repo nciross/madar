@@ -1,5 +1,6 @@
 using Madar.Api.Security;
 using Madar.Application.Administration;
+using Madar.Application.Previews;
 using Mediator;
 
 namespace Madar.Api.Endpoints;
@@ -18,5 +19,8 @@ internal static class AdministrationEndpoints
             ISender sender,
             CancellationToken cancellationToken) =>
             TypedResults.Ok(await sender.Send(command, cancellationToken)));
+
+        group.MapGet("/previews", async (ISender sender, CancellationToken cancellationToken) =>
+            TypedResults.Ok(await sender.Send(new GetPreviewCapacityQuery(), cancellationToken)));
     }
 }
