@@ -5,6 +5,7 @@ using Madar.Application.Projects;
 using Madar.Domain.Building;
 using Madar.Domain.Previews;
 using Madar.Infrastructure.Persistence;
+using Madar.Infrastructure.Previews;
 using Mediator;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -177,6 +178,50 @@ public sealed class PreviewTests : IDisposable
     public void A_version_needs_a_full_commit()
     {
         Assert.Throws<ArgumentException>(() => PreviewVersion.Create(Guid.NewGuid(), "main", PreviewVersionKind.Merged, Now));
+    }
+
+    [Fact]
+    public async Task The_latest_saved_version_is_served_with_its_commit_as_etag()
+    {
+        var root = Directory.CreateTempSubdirectory("madar-saved-api").FullName;
+        try
+        {
+            var store = new LocalPreviewStore(root);
+            _app.PreviewStore = store;
+            var app = _app;
+            var alice = app.ClientFor("alice");
+            using var registered = await alice.PutAsync("/api/me", null, Cancellation);
+            using var created = await alice.PostAsJsonAsync(
+                "/api/projects", new { name = "Rooms", description = "Book a room.", kind = "App" }, Cancellation);
+            var project = (await created.Content.ReadFromJsonAsync<ProjectDto>(TestApp.Json, Cancellation))!.Id;
+            await store.SaveAsync(project, Commit, "screens.js", new MemoryStream("render()"u8.ToArray()), Cancellation);
+            using (var scope = app.Services.CreateScope())
+            {
+                var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+                var saved = PreviewVersion.Create(project, Commit, PreviewVersionKind.Merged, DateTimeOffset.UtcNow);
+                saved.Saved($"{project:N}/{Commit}/screens.js", null, null);
+                db.PreviewVersions.Add(saved);
+                await db.SaveChangesAsync(Cancellation);
+            }
+
+            using var screens = await alice.GetAsync($"/api/projects/{project}/builder/preview/saved", Cancellation);
+            using var picture = await alice.GetAsync($"/api/projects/{project}/builder/picture", Cancellation);
+            var bob = app.ClientFor("bob");
+            using var hidden = await bob.GetAsync($"/api/projects/{project}/builder/preview/saved", Cancellation);
+            var version = await alice.GetFromJsonAsync<PreviewVersionDto>(
+                $"/api/projects/{project}/builder/preview/version", TestApp.Json, Cancellation);
+
+            Assert.Equal("render()", await screens.Content.ReadAsStringAsync(Cancellation));
+            Assert.Equal("text/plain", screens.Content.Headers.ContentType!.MediaType);
+            Assert.Equal($"\"{Commit}\"", screens.Headers.ETag!.Tag);
+            Assert.Equal(HttpStatusCode.NotFound, picture.StatusCode);
+            Assert.Equal(HttpStatusCode.NotFound, hidden.StatusCode);
+            Assert.Equal(new SavedVersionDto(Commit, PreviewVersionState.Ready), version!.Saved);
+        }
+        finally
+        {
+            Directory.Delete(root, recursive: true);
+        }
     }
 
     public void Dispose() => _app.Dispose();

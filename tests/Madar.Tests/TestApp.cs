@@ -37,6 +37,9 @@ public sealed class TestApp : WebApplicationFactory<Program>
 
     public ScriptedModel Model { get; } = new();
 
+    /// <summary>Saved previews for the test, set before the first client; none otherwise, as with local folders.</summary>
+    public Madar.Application.Previews.IPreviewStore? PreviewStore { get; set; }
+
     public HttpClient ClientFor(string userId, params string[] roles) =>
         ClientWithToken(Token(_key, ClientId, userId, roles));
 
@@ -59,6 +62,10 @@ public sealed class TestApp : WebApplicationFactory<Program>
             services.AddSingleton<IChatModel>(Model);
             // The scripted answers are for the builder; logos come from the words, as without AI.
             services.AddSingleton<ILogoChooser, GuessedLogos>();
+            if (PreviewStore is { } store)
+            {
+                services.AddSingleton(store);
+            }
             services.AddDbContext<AppDbContext>(options => options.UseInMemoryDatabase(_database));
             services.PostConfigure<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme, options =>
             {
