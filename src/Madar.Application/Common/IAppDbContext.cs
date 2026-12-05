@@ -25,5 +25,7 @@ public interface IAppDbContext
 
     DbSet<PreviewTicket> PreviewTickets { get; }
 
+    DbSet<PreviewVersion> PreviewVersions { get; }
+
     Task<int> SaveChangesAsync(CancellationToken cancellationToken);
 }

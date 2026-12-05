@@ -1,9 +1,31 @@
+using Madar.Domain.Building;
 using Madar.Domain.Previews;
 using Madar.Domain.Projects;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace Madar.Infrastructure.Persistence;
+
+internal sealed class PreviewVersionConfiguration : IEntityTypeConfiguration<PreviewVersion>
+{
+    public void Configure(EntityTypeBuilder<PreviewVersion> builder)
+    {
+        builder.ToTable("preview_versions");
+        builder.HasKey(version => version.Id);
+        builder.Property(version => version.Id).ValueGeneratedNever();
+        builder.Property(version => version.Commit).HasMaxLength(BuildRun.CommitLength).IsFixedLength();
+        builder.Property(version => version.Kind).HasConversion<string>().HasMaxLength(16);
+        builder.Property(version => version.State).HasConversion<string>().HasMaxLength(16);
+        builder.Property(version => version.ScreensBlob).HasMaxLength(PreviewVersion.MaxBlobLength);
+        builder.Property(version => version.PictureBlob).HasMaxLength(PreviewVersion.MaxBlobLength);
+        builder.Property(version => version.ServerBlob).HasMaxLength(PreviewVersion.MaxBlobLength);
+        builder.Property(version => version.Error).HasMaxLength(PreviewVersion.MaxErrorLength);
+        builder.Property(version => version.CreatedAt);
+        builder.HasOne<Project>().WithMany().HasForeignKey(version => version.ProjectId).OnDelete(DeleteBehavior.Cascade);
+        builder.HasIndex(version => new { version.ProjectId, version.Commit }).IsUnique();
+        builder.HasIndex(version => new { version.ProjectId, version.Kind, version.State, version.CreatedAt });
+    }
+}
 
 internal sealed class PreviewTicketConfiguration : IEntityTypeConfiguration<PreviewTicket>
 {
