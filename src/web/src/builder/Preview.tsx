@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useText } from "../i18n";
 import { AppSpot } from "../icons/MadarSpots";
 import type { Bundle, SourceFile } from "../preview/bundle";
+import { cachedBundle, keepBundle } from "../preview/cache";
 import { Empty } from "../ui/Empty";
 import { Skeleton } from "../ui/Skeleton";
 import { Switch } from "../ui/Switch";
@@ -13,6 +14,7 @@ import {
   usePreviewFrame,
   usePreviewSources,
   usePreviewVersion,
+  useSavedScreens,
 } from "./useBuilder";
 
 type Built = { bundle?: Bundle; problem?: string };
@@ -35,6 +37,25 @@ export function Preview({ builder }: { builder: Builder }) {
   const fix = useBuilderAction<{ text: string }>(builder.id, "messages");
   const frame = useRef<HTMLIFrameElement>(null);
   const ready = useRef(false);
+  // Once the studio has bundled the sources itself, nothing older replaces that bundle.
+  const live = useRef(false);
+
+  // Something at once: the last bundle kept on this device, then the version Madar saved.
+  useEffect(() => {
+    cachedBundle(builder.id).then((kept) => {
+      if (kept && !live.current) {
+        setBuilt((previous) => previous ?? { bundle: kept });
+      }
+    });
+  }, [builder.id]);
+  const saved = version.data?.saved?.state === "Ready" ? version.data.saved.commit : undefined;
+  const savedScreens = useSavedScreens(builder.id, saved);
+  useEffect(() => {
+    const js = savedScreens.data;
+    if (js && !live.current) {
+      setBuilt({ bundle: { js, css: "" } });
+    }
+  }, [savedScreens.data]);
 
   // Back on main after a task: main has moved, so read it again.
   const following = `${version.data?.source}:${commit}`;
@@ -54,8 +75,10 @@ export function Preview({ builder }: { builder: Builder }) {
       try {
         const next = await bundle(files);
         if (current) {
+          live.current = true;
           setBuilt({ bundle: next });
           setProblem(undefined);
+          keepBundle(builder.id, next);
         }
       } catch (error) {
         // The last working version stays on screen, with what went wrong above it.
@@ -96,18 +119,20 @@ export function Preview({ builder }: { builder: Builder }) {
     return () => window.removeEventListener("message", receive);
   }, [bundle]);
 
-  if (version.isPending || sources.isPending || page.isPending) {
+  // A kept or saved version shows while the rest loads; only with nothing to show is there a wait.
+  const shownEarly = Boolean(built?.bundle) && !page.isPending;
+  if (!shownEarly && (version.isPending || sources.isPending || page.isPending)) {
     return <Skeleton label={t.preview.loading} shape="preview" />;
   }
   const failure = version.error ?? sources.error ?? page.error;
-  if (failure) {
+  if (failure && !shownEarly) {
     return (
       <p className="error" role="alert">
         {failure.message}
       </p>
     );
   }
-  if (!sources.data?.length) {
+  if (!shownEarly && !sources.data?.length) {
     return <Empty icon={AppSpot} text={t.preview.empty} />;
   }
 

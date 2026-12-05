@@ -27,7 +27,22 @@ export type PreviewVersion = {
   branch: string | null;
   commit: string | null;
   running: boolean;
+  saved?: { commit: string; state: "Pending" | "Ready" | "Failed" } | null;
 };
+
+/** The screens bundle Madar saved for a merged commit: text to pass into the preview frame. */
+export const useSavedScreens = (id: string, commit: string | undefined) =>
+  useQuery({
+    queryKey: ["builder", id, "preview-saved", commit],
+    queryFn: async () => {
+      const response = await fetch(url(id, "/preview/saved"), {
+        headers: { Authorization: `Bearer ${await getAccessToken()}` },
+      });
+      return response.ok ? response.text() : null;
+    },
+    enabled: Boolean(commit),
+    staleTime: Number.POSITIVE_INFINITY,
+  });
 
 /** What the preview should show: asked every second while the AI works, every 15 seconds otherwise. */
 export const usePreviewVersion = (id: string) =>
