@@ -1,6 +1,8 @@
 using Madar.Application.Common;
 using Madar.Application.DevOps;
+using Madar.Application.Previews;
 using Madar.Domain.Building;
+using Madar.Domain.Previews;
 using Madar.Domain.Projects;
 using Microsoft.EntityFrameworkCore;
 
@@ -14,6 +16,7 @@ public sealed class BuildExecutor(
     IPlatformProjects platform,
     ITemplates templates,
     BuilderAgent agent,
+    IPreviewStore previews,
     TimeProvider clock)
 {
     private const int Remembered = 20;
@@ -192,7 +195,27 @@ public sealed class BuildExecutor(
         }
 
         run.TaskEnded();
+        await KeepPreviewAsync(project, pull.Id, cancellationToken);
         await SayAsync(run, $"#{item.Id} {summary}", cancellationToken);
+    }
+
+    // The merge's commit gets a saved preview once the app's pipeline has built it (SavePendingPreviews).
+    private async Task KeepPreviewAsync(Project project, int pullRequest, CancellationToken cancellationToken)
+    {
+        if (!previews.IsAvailable)
+        {
+            return;
+        }
+
+        var merged = (await repositories.GetPullRequestAsync(project.Slug, pullRequest, cancellationToken)).Merged;
+        if (!BuildRun.IsCommit(merged)
+            || await db.PreviewVersions.AnyAsync(
+                version => version.ProjectId == project.Id && version.Commit == merged, cancellationToken))
+        {
+            return;
+        }
+
+        db.PreviewVersions.Add(PreviewVersion.Create(project.Id, merged!, PreviewVersionKind.Merged, clock.GetUtcNow()));
     }
 
     // The preview shows the task's branch as soon as the AI has pushed to it, before the checks and the merge.

@@ -75,11 +75,24 @@ public sealed class RepairTests : IDisposable
         _db.BuildRuns.Add(BuildRun.Create(project.Id, "alice", now));
         await _db.SaveChangesAsync(TestContext.Current.CancellationToken);
         var executor = new BuildExecutor(
-            _db, checks, checks, checks, new TemplateGenerator(), new BuilderAgent(_model), new ImpatientClock());
+            _db, checks, checks, checks, new TemplateGenerator(), new BuilderAgent(_model), new NoSavedPreviews(), new ImpatientClock());
 
         var run = await executor.TakeNextAsync(TestContext.Current.CancellationToken);
         await executor.ExecuteAsync(run!, TestContext.Current.CancellationToken);
         return run!;
+    }
+
+    private sealed class NoSavedPreviews : Madar.Application.Previews.IPreviewStore
+    {
+        public bool IsAvailable => false;
+
+        public Task SaveAsync(Guid projectId, string commit, string name, Stream content, CancellationToken cancellationToken) =>
+            Task.CompletedTask;
+
+        public Task<Stream?> OpenAsync(Guid projectId, string commit, string name, CancellationToken cancellationToken) =>
+            Task.FromResult<Stream?>(null);
+
+        public Task DeleteAsync(Guid projectId, string commit, CancellationToken cancellationToken) => Task.CompletedTask;
     }
 
     /// <summary>A clock whose waits are over at once.</summary>

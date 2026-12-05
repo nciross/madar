@@ -29,14 +29,15 @@ public static class BuildingServices
         services.AddHostedService<BuildWorker>();
 
         // Saved previews: Blob Storage with the managed identity when Preview:StorageUrl names a container,
-        // a folder on this machine in development, otherwise none and the studio bundles the screens itself.
+        // a folder on this machine in development against Azure DevOps (local folders have no pipeline to
+        // build them), otherwise none and the studio bundles the screens itself.
         if (Uri.TryCreate(configuration["Preview:StorageUrl"], UriKind.Absolute, out var storage)
             && storage.Scheme == Uri.UriSchemeHttps)
         {
             services.AddSingleton<IPreviewStore>(provider =>
                 new BlobPreviewStore(storage, provider.GetRequiredService<TokenCredential>()));
         }
-        else if (isDevelopment)
+        else if (isDevelopment && configuration["DevOps:Mode"] != "Local")
         {
             services.AddSingleton<IPreviewStore>(new LocalPreviewStore(Path.Combine(
                 Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "madar-dev", "previews")));
