@@ -338,6 +338,12 @@ export const fr: Messages = {
     restart: "Relancer l'aperçu",
     writing: "Affiche la tâche en cours",
     fixLater: "Vous pourrez demander une correction quand le studio aura fini.",
+    wholeApp: " · application complète avec des données d'exemple",
+    starting: "Démarrage de l'application complète",
+    waiting: (position: number | null) =>
+      position
+        ? `En attente d'une place libre (position ${position} dans la file)`
+        : "En attente d'une place libre",
     title: (name) => `Aperçu de ${name}`,
   },
   admin: {

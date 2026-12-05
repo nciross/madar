@@ -334,6 +334,12 @@ export const es: Messages = {
     restart: "Reiniciar la vista previa",
     writing: "Muestra la tarea en curso",
     fixLater: "Podrás pedir una corrección cuando el estudio termine.",
+    wholeApp: " · aplicación completa con datos de ejemplo",
+    starting: "Iniciando la aplicación completa",
+    waiting: (position: number | null) =>
+      position
+        ? `Esperando un lugar libre (posición ${position} en la cola)`
+        : "Esperando un lugar libre",
     title: (name) => `Vista previa de ${name}`,
   },
   admin: {

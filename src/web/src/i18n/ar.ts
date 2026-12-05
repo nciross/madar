@@ -315,6 +315,10 @@ export const ar: Messages = {
     restart: "إعادة تشغيل المعاينة",
     writing: "يعرض المهمة الجارية",
     fixLater: "يمكنك طلب الإصلاح عندما ينتهي الاستوديو من هذا العمل.",
+    wholeApp: " · التطبيق الكامل ببيانات تجريبية",
+    starting: "جارٍ تشغيل التطبيق الكامل",
+    waiting: (position: number | null) =>
+      position ? `بانتظار مكان شاغر (الترتيب ${position} في الطابور)` : "بانتظار مكان شاغر",
     title: (name) => `معاينة ${name}`,
   },
   admin: {

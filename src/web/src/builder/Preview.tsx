@@ -1,6 +1,7 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { LoaderCircle, RotateCw, TriangleAlert, Wrench } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { previewOrigin } from "../app/auth";
 import { useText } from "../i18n";
 import { AppSpot } from "../icons/MadarSpots";
 import type { Bundle, SourceFile } from "../preview/bundle";
@@ -12,6 +13,7 @@ import type { Builder } from "./types";
 import {
   useBuilderAction,
   usePreviewFrame,
+  usePreviewServer,
   usePreviewSources,
   usePreviewVersion,
   useSavedScreens,
@@ -39,6 +41,23 @@ export function Preview({ builder }: { builder: Builder }) {
   const ready = useRef(false);
   // Once the studio has bundled the sources itself, nothing older replaces that bundle.
   const live = useRef(false);
+
+  // The whole app with sample data, when a sandbox pool exists and the preview has its own host to reach it.
+  // Only for main: a task in progress may call what the running version doesn't have yet.
+  const followsMain = version.data?.source === "main";
+  const server = usePreviewServer(
+    builder.id,
+    Boolean(previewOrigin()) && version.data?.server != null && followsMain,
+  );
+  const whole = followsMain ? server.data : undefined;
+  const serverReady = whole?.state === "Ready";
+  const tellsServer = useRef(false);
+  tellsServer.current = serverReady;
+  useEffect(() => {
+    if (ready.current) {
+      frame.current?.contentWindow?.postMessage({ type: "madar:server", ready: serverReady }, "*");
+    }
+  }, [serverReady]);
 
   // Something at once: the last bundle kept on this device, then the version Madar saved.
   useEffect(() => {
@@ -108,6 +127,10 @@ export function Preview({ builder }: { builder: Builder }) {
       }
       if (event.data.type === "madar:ready") {
         ready.current = true;
+        frame.current?.contentWindow?.postMessage(
+          { type: "madar:server", ready: tellsServer.current },
+          "*",
+        );
         if (bundle) {
           frame.current?.contentWindow?.postMessage({ type: "madar:render", ...bundle }, "*");
         }
@@ -136,7 +159,10 @@ export function Preview({ builder }: { builder: Builder }) {
     return <Empty icon={AppSpot} text={t.preview.empty} />;
   }
 
-  const shown = built?.problem ?? problem;
+  const shown =
+    built?.problem ??
+    problem ??
+    (whole?.state === "Failed" ? (whole.error ?? undefined) : undefined);
   const fixRequest = `The preview shows this error. Fix it: ${shown}`;
   // The studio takes one request at a time: while it works, the fix waits for the end of the run.
   const busy = version.data?.running ?? false;
@@ -168,13 +194,24 @@ export function Preview({ builder }: { builder: Builder }) {
           <figcaption className="preview-caption">
             <span>
               <strong>{builder.name}</strong>
-              <span className="muted">{t.preview.temporary}</span>
+              <span className="muted">
+                {serverReady ? t.preview.wholeApp : t.preview.temporary}
+              </span>
             </span>
-            {commit && (
+            {commit ? (
               <span className="preview-progress" role="status">
                 <LoaderCircle className="spin" aria-hidden="true" />
                 {t.preview.writing}
               </span>
+            ) : (
+              (whole?.state === "Starting" || whole?.state === "Waiting") && (
+                <span className="preview-progress" role="status">
+                  <LoaderCircle className="spin" aria-hidden="true" />
+                  {whole.state === "Starting"
+                    ? t.preview.starting
+                    : t.preview.waiting(whole.position)}
+                </span>
+              )
             )}
             <span className="preview-controls">
               <span className="preview-width">

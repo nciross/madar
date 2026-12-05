@@ -7,8 +7,25 @@ import * as client from "react-dom/client";
 import { createTemporaryApi } from "./temporaryApi";
 
 type Bundle = { type: "madar:render"; js: string; css: string };
+type Server = { type: "madar:server"; ready: boolean };
 
 const tell = (type: string, message = "") => window.parent.postMessage({ type, message }, "*");
+
+// Until the studio says the project's whole app is ready, calls go to temporary data in this page. Then
+// they go to the app itself, through this frame's own preview host (/p/{ticket}/api/...), the only address
+// its policy lets it reach. A frame served by Madar itself never gets there.
+const temporary = createTemporaryApi();
+const network = window.fetch.bind(window);
+const base = location.pathname.startsWith("/p/") ? location.pathname.replace(/\/$/, "") : undefined;
+let server = false;
+
+function previewFetch(input: RequestInfo | URL, init?: RequestInit): Promise<Response> {
+  const url = new URL(input instanceof Request ? input.url : String(input), location.href);
+  if (server && base && url.origin === location.origin && url.pathname.startsWith("/api/")) {
+    return network(`${base}${url.pathname}${url.search}`, init);
+  }
+  return temporary(input, init);
+}
 
 Object.assign(window, {
   madarVendor: {
@@ -18,7 +35,7 @@ Object.assign(window, {
     "react/jsx-runtime": jsx,
     "@tanstack/react-query": query,
   },
-  fetch: createTemporaryApi(),
+  fetch: previewFetch,
 });
 
 window.addEventListener("error", (event) => tell("madar:error", event.message));
@@ -30,8 +47,21 @@ window.addEventListener("unhandledrejection", (event) =>
 let style: HTMLStyleElement | undefined;
 let script: HTMLScriptElement | undefined;
 
-window.addEventListener("message", (event: MessageEvent<Bundle>) => {
-  if (event.source !== window.parent || event.data?.type !== "madar:render") {
+window.addEventListener("message", (event: MessageEvent<Bundle | Server>) => {
+  if (event.source !== window.parent) {
+    return;
+  }
+  if (event.data?.type === "madar:server") {
+    if (server !== event.data.ready) {
+      server = Boolean(event.data.ready) && base !== undefined;
+      // The screens read their data again, now from the other source.
+      (
+        window as { madarQueries?: { invalidateQueries(): unknown } }
+      ).madarQueries?.invalidateQueries();
+    }
+    return;
+  }
+  if (event.data?.type !== "madar:render") {
     return;
   }
 

@@ -327,6 +327,10 @@ export const en = {
     restart: "Restart the preview",
     writing: "Showing the task in progress",
     fixLater: "You can ask for a fix when the studio has finished this run.",
+    wholeApp: " · whole app with sample data",
+    starting: "Starting the whole app",
+    waiting: (position: number | null) =>
+      position ? `Waiting for a free place (${position} in line)` : "Waiting for a free place",
     title: (name: string) => `Preview of ${name}`,
   },
   admin: {
