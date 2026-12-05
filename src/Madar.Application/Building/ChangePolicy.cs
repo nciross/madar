@@ -59,6 +59,8 @@ public static partial class ChangePolicy
     [GeneratedRegex(
         @"\A(?:src/[A-Za-z0-9]+\.(?:Domain|Application|Infrastructure)/(?:[A-Za-z0-9_]+/)*[A-Za-z0-9_]+\.cs"
         + @"|src/[A-Za-z0-9]+\.Api/Endpoints/[A-Za-z0-9_]+\.cs"
+        // The preview's made-up sample data; never the preview host's sign-in or start-up.
+        + @"|src/[A-Za-z0-9]+\.PreviewHost/SampleData/[A-Za-z0-9_]+\.cs"
         + @"|src/web/src/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_.-]+\.(?:tsx?|css)"
         + @"|tests/[A-Za-z0-9]+\.Tests/[A-Za-z0-9_]+\.cs)\z")]
     private static partial Regex Allowed();
